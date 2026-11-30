@@ -148,7 +148,7 @@
       (mijn.length ? '<ul class="kg-fotos">' + mijn.map(function (x) { var i = FILES.indexOf(x); return '<li>' + (x.preview ? '<img src="' + x.preview + '" alt="">' : '') + '<span>' + esc(x.naam) + (x.file ? '' : ' (bezig…)') + '</span><button type="button" class="kg-link" data-wisfoto="' + i + '">Verwijderen</button></li>'; }).join('') + '</ul>' : '') + '</div>';
   }
   function stapGegevens(r) {
-    return '<h3 class="kg-titel" tabindex="-1">Offerte aanvragen</h3><p class="kg-intro">Vrijblijvend: u betaalt nu niets. Wij controleren uw gegevens en foto’s en sturen u een offerte.</p>' +
+    return '<h3 class="kg-titel" tabindex="-1">Offerte aanvragen</h3><p class="kg-intro">Vrijblijvend aanvragen, zonder betaalverplichting. Wij controleren uw gegevens en foto’s en sturen u een offerte.</p>' +
       overzicht(r) +
       '<div class="kg-velden">' + veld('voornaam', 'Voornaam', 'text', { ac: 'given-name' }) + veld('achternaam', 'Achternaam', 'text', { ac: 'family-name' }) +
       veld('email', 'E-mailadres', 'email', { ac: 'email', im: 'email' }) + veld('telefoon', 'Telefoonnummer', 'tel', { ac: 'tel', im: 'tel' }) +
