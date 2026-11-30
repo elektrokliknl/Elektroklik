@@ -26,7 +26,11 @@ async function nieuw(b, opts, failCall) {
 const leads = p => p.evaluate(() => (window.dataLayer || []).filter(x => x && x.event === 'generate_lead').length);
 const kies = (p, q, v) => p.click(`#q-${q} input[value="${v}"] + span`);
 async function gegevens(p) {
-  for (const [k, v] of Object.entries({ voornaam: 'Test', achternaam: 'Klant', email: 'test@voorbeeld.nl', telefoon: '06 12345678', postcode: '3811 AB', huisnummer: '12', straat: 'Teststraat', plaats: 'Amersfoort' })) await p.fill('#f-' + k, v);
+  for (const [k, v] of Object.entries({ voornaam: 'Test', achternaam: 'Klant', email: 'test@voorbeeld.nl', telefoon: '06 12345678', postcode: '3811 AB', huisnummer: '12' })) await p.fill('#f-' + k, v);
+  // straat en plaats blijven verborgen zolang het adres automatisch is gevonden
+  await p.waitForSelector('#adresGevonden:not([hidden]), #adresVelden:not([hidden])');
+  if (await p.isVisible('#adresGevonden')) assert((await p.textContent('#adresGevonden')).includes('Stationsplein 12, Amersfoort'), 'gevonden adres getoond');
+  else { await p.fill('#f-straat', 'Teststraat'); await p.fill('#f-plaats', 'Amersfoort'); }
   await p.check('#f-akkoord');
 }
 
