@@ -246,7 +246,7 @@
     var ins = C.instellingen;
     var besluit = '<div class="ov-besluit">' +
       '<div class="ovb-prijs"><span>Uw prijsindicatie</span><b>' + EK.euro(r.totaal) + '</b><small>Inclusief laadpaal, standaardinstallatie, load balancing en ' + ins.btwPercentage + '% btw</small></div>' +
-      '<ul class="checks ovb-zeker"><li>Vrijblijvend: u betaalt nu niets</li><li>U ontvangt eerst een definitieve offerte</li><li>2 jaar garantie op de installatie</li></ul>' +
+      '<ul class="checks ovb-zeker"><li>Vrijblijvend aanvragen, zonder betaalverplichting</li><li>U ontvangt eerst een definitieve offerte</li><li>2 jaar garantie op de installatie</li></ul>' +
       (ins.reviewScore ? '<p class="ovb-review"><span aria-hidden="true">★★★★★</span> Beoordeeld met een ' + esc(ins.reviewScore) + ' op ' + esc(ins.reviewBronnen) + '</p>' : '') +
       '<div class="ovb-knoppen"><button type="button" class="btn btn-main" data-actie="aanvragen">Vraag uw definitieve prijs aan</button>' +
       (emailjsKlaar() ? '<button type="button" class="btn btn-ghost" data-actie="mailprijs" aria-expanded="false" aria-controls="mailPrijs">Ontvang uw prijs per e-mail</button>' : '') + '</div>' +

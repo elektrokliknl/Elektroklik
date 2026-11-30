@@ -40,7 +40,7 @@ const veld = (post, naam) => { const m = post.match(new RegExp('name="' + naam.r
   // 1) Zonder EmailJS-instellingen: geen e-mailknop, wel beslisblok en terugbelverzoek
   { const { ctx, p, st } = await nieuw(b);
     const blok = await p.textContent('.ov-besluit');
-    for (const t of ['Uw prijsindicatie', 'Vrijblijvend: u betaalt nu niets', 'U ontvangt eerst een definitieve offerte', '2 jaar garantie op de installatie', 'Beoordeeld met een 5,0 op Google, Zoofy en Trustoo', 'Vraag uw definitieve prijs aan', 'Liever persoonlijk advies?', 'Vraag een terugbelverzoek aan.'])
+    for (const t of ['Uw prijsindicatie', 'Vrijblijvend aanvragen, zonder betaalverplichting', 'U ontvangt eerst een definitieve offerte', '2 jaar garantie op de installatie', 'Beoordeeld met een 5,0 op Google, Zoofy en Trustoo', 'Vraag uw definitieve prijs aan', 'Liever persoonlijk advies?', 'Vraag een terugbelverzoek aan.'])
       assert(blok.includes(t), 'beslisblok mist: ' + t);
     assert(!(await p.$('[data-actie="mailprijs"]')), 'geen e-mailknop zonder EmailJS');
     assert(await p.isHidden('#terugbel'));
