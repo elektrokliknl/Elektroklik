@@ -48,7 +48,7 @@ const GEGEVENS = { voornaam: 'A', achternaam: 'Bee', email: 'a@b.nl', telefoon: 
   await p.goto(link(STAAT)); await p.waitForSelector('.price-table');
   console.log('overzicht via link:', (await p.textContent('.price-table tr.total')).replace(/\s+/g, ' '));
   await p.click('#btnNext');
-  for (const [k, v] of Object.entries(GEGEVENS)) await p.fill('#f-' + k, v);
+  await p.click('#q-moment input[value="zsm"] + span'); for (const [k, v] of Object.entries(GEGEVENS)) await p.fill('#f-' + k, v);
   await p.check('#f-akkoord');
   wijzig = true; await p.click('#btnNext');
   await p.waitForSelector('#sendError .notice'); console.log('prijswijziging:', (await p.textContent('#sendError')).trim().slice(0, 80));
@@ -59,7 +59,7 @@ const GEGEVENS = { voornaam: 'A', achternaam: 'Bee', email: 'a@b.nl', telefoon: 
   // 3) Formulierdienst onbereikbaar → foutmelding, e-mailalternatief, gegevens bewaard
   p = await nieuw(r => { const u = r.request().url(); if (u.includes('formspree')) return r.abort(); return u.startsWith(BASE) ? r.continue() : r.abort(); });
   await p.goto(link(STAAT)); await p.waitForSelector('.price-table'); await p.click('#btnNext');
-  for (const [k, v] of Object.entries(GEGEVENS)) await p.fill('#f-' + k, v);
+  await p.click('#q-moment input[value="zsm"] + span'); for (const [k, v] of Object.entries(GEGEVENS)) await p.fill('#f-' + k, v);
   await p.check('#f-akkoord'); await p.click('#btnNext');
   await p.waitForSelector('#sendError .notice'); console.log('storing:', (await p.textContent('#sendError')).trim().slice(0, 60), '| mailto:', await p.isVisible('#sendError a[href^=mailto]'));
   await p.reload(); await p.waitForTimeout(600);

@@ -194,6 +194,13 @@
       if (antw.zakelijk === 'ja') {
         if (p.midGecertificeerd) { s[p.id] += 2; redenen[p.id].push('een MID-gecertificeerde meter heeft voor zakelijke verrekening'); }
         else s[p.id] -= 100;
+      } else if (antw.zakelijk === 'weet' && p.midGecertificeerd) {
+        s[p.id] += 0.5; redenen[p.id].push('een MID-gecertificeerde meter heeft, voor als u later zakelijk wilt verrekenen');
+      }
+      if (antw.kabel === 'vast') {
+        if (p.vasteKabel) { s[p.id] += 4; redenen[p.id].push('een vaste laadkabel heeft'); } else s[p.id] -= 2;
+      } else if (antw.kabel === 'los') {
+        if (p.vasteKabel) s[p.id] -= 4; else { s[p.id] += 1; redenen[p.id].push('een contactdoos heeft voor de laadkabel van uw auto'); }
       }
       ['prioriteit', 'bediening'].forEach(function (v) {
         var pt = PUNTEN[v][antw[v]] && PUNTEN[v][antw[v]][p.id];
@@ -201,10 +208,11 @@
       });
     });
     var volgorde = config.producten.map(function (p) { return p.id; });
-    var best = volgorde.slice().sort(function (a, b) { return s[b] - s[a] || volgorde.indexOf(a) - volgorde.indexOf(b); })[0];
+    var lijst = volgorde.slice().sort(function (a, b) { return s[b] - s[a] || volgorde.indexOf(a) - volgorde.indexOf(b); });
+    var best = lijst[0], alt = lijst[1] && s[lijst[1]] > -50 ? lijst[1] : null;
     var tips = [];
     if (antw.zonnepanelen === 'ja' || antw.zonnepanelen === 'gepland') tips.push('Load balancing is bij al onze laadpalen inbegrepen. Wij adviseren u graag over laden met zonne-energie.');
-    return { aanbevolen: best, scores: s, redenen: redenen[best], tips: tips };
+    return { aanbevolen: best, alternatief: alt, scores: s, redenen: redenen[best], redenenAlternatief: alt ? redenen[alt] : [], tips: tips };
   }
 
   /** Controleert de configuratie op fouten die tot een verkeerde prijs zouden leiden. */

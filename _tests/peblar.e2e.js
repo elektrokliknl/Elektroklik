@@ -54,7 +54,7 @@ const totaal = async p => (await p.textContent('#summary .summary-total b')).rep
     assert(tot.includes('1.940'), 'verwacht 1850 + 90 (kabelroute 10-20 m): ' + tot);
     assert((await p.textContent('#stepHost')).includes('Vaste laadkabel 7,5 meter'));
     await p.click('#btnNext');
-    for (const [k, v] of Object.entries({ voornaam: 'Test', achternaam: 'Klant', email: 'test@voorbeeld.nl', telefoon: '06 12345678', postcode: '3811 AB', huisnummer: '12', straat: 'Teststraat', plaats: 'Amersfoort' })) await p.fill('#f-' + k, v);
+    await p.click('#q-moment input[value="zsm"] + span'); for (const [k, v] of Object.entries({ voornaam: 'Test', achternaam: 'Klant', email: 'test@voorbeeld.nl', telefoon: '06 12345678', postcode: '3811 AB', huisnummer: '12', straat: 'Teststraat', plaats: 'Amersfoort' })) await p.fill('#f-' + k, v);
     await p.check('#f-akkoord'); await p.click('#btnNext'); // aanvraag versturen
     await p.waitForSelector('#stepHost .notice-ok .ref');
     await p.click('#btnNext'); await p.waitForURL('**/bedankt/'); // afronden zonder foto's await p.waitForSelector('.ref');

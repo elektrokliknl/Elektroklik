@@ -95,14 +95,26 @@ t('ongeldige configuratie wordt gedetecteerd', () => {
   assert.ok(P.valideerConfig(k2).length > 0);
 });
 t('keuzehulp', () => {
-  const A = (z, p, b) => P.adviseer(config, { zakelijk: z, prioriteit: p, bediening: b }).aanbevolen;
-  assert.strictEqual(A('nee', 'prijs', 'app'), 'easee-up');
-  assert.strictEqual(A('ja', 'prijs', 'app'), 'easee-max');
-  assert.strictEqual(A('ja', 'design', 'app'), 'zaptec');
-  assert.strictEqual(A('ja', 'uitgebreid', 'backoffice'), 'peblar-business');
-  assert.strictEqual(A('weet', 'uitgebreid', 'eenvoud'), 'peblar-home');
-  for (const p of ['prijs', 'design', 'uitgebreid']) for (const b of ['app', 'eenvoud', 'backoffice'])
-    assert.ok(P.product(config, A('ja', p, b)).midGecertificeerd);
+  const A = (z, p, k) => P.adviseer(config, { zakelijk: z, prioriteit: p, kabel: k });
+  assert.strictEqual(A('nee', 'prijs', 'geen').aanbevolen, 'easee-up');
+  assert.strictEqual(A('ja', 'prijs', 'geen').aanbevolen, 'easee-max');
+  assert.strictEqual(A('ja', 'design', 'geen').aanbevolen, 'zaptec');
+  assert.strictEqual(A('ja', 'uitgebreid', 'vast').aanbevolen, 'peblar-business');
+  assert.strictEqual(A('nee', 'prijs', 'vast').aanbevolen, 'peblar-home');
+  // vaste kabel: beide adviezen hebben een vaste kabel; losse kabel: geen Peblar
+  const v = A('nee', 'design', 'vast'); assert.ok(P.product(config, v.aanbevolen).vasteKabel && P.product(config, v.alternatief).vasteKabel);
+  for (const p of ['prijs', 'design', 'uitgebreid']) {
+    const l = A('nee', p, 'los'); assert.ok(!P.product(config, l.aanbevolen).vasteKabel && !P.product(config, l.alternatief).vasteKabel, p);
+    for (const k of ['vast', 'los', 'geen']) {
+      const r = A('ja', p, k);
+      assert.ok(P.product(config, r.aanbevolen).midGecertificeerd, p + k);
+      assert.ok(!r.alternatief || P.product(config, r.alternatief).midGecertificeerd, 'alternatief ook MID ' + p + k);
+      assert.notStrictEqual(r.aanbevolen, r.alternatief);
+      assert.ok(r.redenen.length > 0);
+    }
+  }
+  // oude aanroep met bediening blijft werken
+  assert.strictEqual(P.adviseer(config, { zakelijk: 'ja', prioriteit: 'uitgebreid', bediening: 'backoffice' }).aanbevolen, 'peblar-business');
 });
 t('Peblar: vier prijzen met vaste laadkabel van 5 of 7,5 meter', () => {
   assert.strictEqual(tot({ product: 'peblar-home', kabelLengte: '5m' }), 1475);

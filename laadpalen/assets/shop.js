@@ -108,7 +108,11 @@
     EK.loadConfig().then(function (c) { el.innerHTML = EK.inclTegels(c.standaardInstallatie.inbegrepen); });
   };
   EK.productUrl = function (p) { return BASE + p.slug + '/'; };
-  EK.configUrl = function (pid) { return BASE + 'samenstellen/' + (pid ? '?laadpaal=' + encodeURIComponent(pid) : ''); };
+  EK.configUrl = function (pid, extra) {
+    var q = pid ? ['laadpaal=' + encodeURIComponent(pid)] : [];
+    Object.keys(extra || {}).forEach(function (k) { if (extra[k]) q.push(k + '=' + encodeURIComponent(extra[k])); });
+    return BASE + 'samenstellen/' + (q.length ? '?' + q.join('&') : '');
+  };
 
   EK.productCard = function (p, opt) {
     opt = opt || {};
@@ -195,29 +199,42 @@
   /* ---------- Keuzehulp ---------- */
   EK.initHelper = function (form, out, gridEl) {
     if (!form) return;
-    var gestart = false;
+    var gestart = false, VRAGEN = ['zakelijk', 'kabel', 'prioriteit', 'zonnepanelen'];
     form.addEventListener('change', function () {
       if (!gestart) { gestart = true; EK.track('keuzehulp_start'); }
+      form.querySelector('.field-error').hidden = true;
     });
     form.addEventListener('submit', function (e) {
       e.preventDefault();
-      var fd = new FormData(form);
-      var antw = { zakelijk: fd.get('zakelijk'), prioriteit: fd.get('prioriteit'), bediening: fd.get('bediening'), zonnepanelen: fd.get('zonnepanelen') };
-      var mist = Object.keys(antw).filter(function (k) { return !antw[k]; });
+      var fd = new FormData(form), antw = {};
+      VRAGEN.forEach(function (k) { antw[k] = fd.get(k); });
+      var mist = VRAGEN.filter(function (k) { return !antw[k]; });
       var err = form.querySelector('.field-error');
       if (mist.length) { err.hidden = false; err.textContent = 'Beantwoord alle vragen, dan geven wij een passend advies.'; var f = form.querySelector('[name="' + mist[0] + '"]'); if (f) f.focus(); return; }
       err.hidden = true;
       EK.loadConfig().then(function (c) {
         var r = EKPricing.adviseer(c, antw);
-        var p = EKPricing.product(c, r.aanbevolen);
+        // antwoorden die de configurator ook vraagt, gaan mee
+        var mee = { zakelijk: antw.zakelijk === 'ja' || antw.zakelijk === 'nee' ? antw.zakelijk : '', zon: antw.zonnepanelen };
+        var kaart = function (pid, redenen, hoofd) {
+          var p = EKPricing.product(c, pid);
+          return '<article class="advies-kaart' + (hoofd ? ' is-best' : '') + '">' +
+            '<span class="advies-label">' + (hoofd ? 'Ons advies' : 'Ook een goede keuze') + '</span>' +
+            '<h4>' + EK.esc(p.naam) + '</h4>' +
+            '<p>' + (redenen.length ? 'Past bij u, omdat deze ' + EK.esc(redenen.length > 1 ? redenen.slice(0, -1).join(', ') + ' en ' + redenen[redenen.length - 1] : redenen[0]) + '.' : EK.esc(p.kort)) + '</p>' +
+            '<p class="advies-prijs">Vanaf <b>' + EK.euro(p.vanafprijs) + '</b> inclusief installatie</p>' +
+            '<div class="advies-ctas"><a class="btn ' + (hoofd ? 'btn-main' : 'btn-ghost') + '" href="' + EK.configUrl(p.id, mee) + '" data-track="keuzehulp_samenstellen">Stel deze laadpaal samen</a>' +
+            '<a class="btn-link" href="' + EK.productUrl(p) + '">Meer over de ' + EK.esc(p.naam) + '</a></div></article>';
+        };
         out.hidden = false;
-        out.innerHTML = '<h4>Ons advies: ' + EK.esc(p.naam) + '</h4><p>Op basis van uw antwoorden past de ' + EK.esc(p.naam) + ' het best bij u, omdat deze ' + EK.esc(r.redenen.join(' en ') || 'goed aansluit bij uw wensen') + '.</p>' +
-          (r.tips.length ? '<p style="margin-top:.5rem">' + EK.esc(r.tips.join(' ')) + '</p>' : '') +
-          '<div class="hero-ctas" style="margin-top:12px"><a class="btn btn-main" href="' + EK.configUrl(p.id) + '" data-track="stel_samen">Stel uw ' + EK.esc(p.merk) + ' samen</a><a class="btn btn-ghost" href="' + EK.productUrl(p) + '">Bekijk de ' + EK.esc(p.merk) + '</a></div>' +
-          '<p class="price-note" style="margin-top:10px">Dit is een advies op basis van uw voorkeuren. ElektroKlik controleert altijd uw technische situatie.</p>';
-        out.setAttribute('tabindex', '-1'); out.focus();
-        if (gridEl) EK.renderProductGrid(gridEl, p.id);
-        EK.track('keuzehulp_advies', { aanbevolen: p.id });
+        out.innerHTML = '<h3 class="advies-titel" tabindex="-1">Uw advies</h3>' +
+          '<div class="advies-kaarten">' + kaart(r.aanbevolen, r.redenen, true) + (r.alternatief ? kaart(r.alternatief, r.redenenAlternatief, false) : '') + '</div>' +
+          (r.tips.length ? '<p class="advies-tip">' + EK.icon('check') + ' ' + EK.esc(r.tips.join(' ')) + '</p>' : '') +
+          '<p class="price-note">Dit advies is gebaseerd op uw voorkeuren. Wij controleren altijd uw technische situatie voordat de installatie wordt ingepland. Twijfelt u? Bel <a href="tel:+31850600572">085 060 05 72</a> of <a href="https://wa.me/31850600572" target="_blank" rel="noopener">stuur een WhatsApp-bericht</a>.</p>';
+        var t = out.querySelector('.advies-titel'); t.focus({ preventScroll: true });
+        out.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        if (gridEl) EK.renderProductGrid(gridEl, r.aanbevolen);
+        EK.track('keuzehulp_advies', { aanbevolen: r.aanbevolen, alternatief: r.alternatief || undefined, kabel: antw.kabel, zakelijk: antw.zakelijk });
       });
     });
   };

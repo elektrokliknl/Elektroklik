@@ -252,6 +252,7 @@
       data.items[a.ref] = Object.assign({ status: 'Nieuw', notities: '' }, bestaand || {}, a, bestaand ? { status: bestaand.status, notities: bestaand.notities } : {});
     }
     /* --- weergave --- */
+    function moment(a) { return (a.tech && a.tech.klant && a.tech.klant.moment) || (a.velden && a.velden['Gewenste installatie']) || ''; }
     function label(v, id) { var k = EKPricing.keuze(CFG, v, id); return k ? k.label : (id || '–'); }
     function lijst() {
       var el = $('#regLijst'); if (!el) return;
@@ -262,7 +263,7 @@
       if (!items.length) { el.innerHTML = '<p class="hint">Nog geen aanvragen in dit overzicht. Importeer de CSV-export uit Formspree.</p>'; return; }
       el.innerHTML = '<table><thead><tr><th>Aanvraag</th><th>Klant</th><th>Laadpaal / werk</th><th>Route</th><th class="num">Prijsindicatie</th><th>Status</th><th></th></tr></thead><tbody>' + items.map(function (a) {
         var st = a.tech && a.tech.staat || {}, p = EKPricing.product(CFG, st.product), kgA = isKg(a);
-        return '<tr><td><b>' + esc(a.ref) + '</b><br><small>' + esc(String(a.datum).slice(0, 16)) + '</small></td><td>' + esc(a.naam) + '<br><small>' + esc(a.adres) + '</small></td><td>' + esc(kgA ? kgWat(a) : (p ? p.naam : (a.velden && a.velden.Laadpaal) || '–')) + '</td><td>' + (kgA ? 'Kookgroep / Perilex' : (a.tech && a.tech.route === 'offerte' ? 'Offerte (meterkast)' : 'Standaard')) + '</td><td class="num">' + (kgA ? esc(kgPrijs(a)) : (a.tech && a.tech.route !== 'offerte' ? eur(a.tech.totaal) : '–')) + '</td>' +
+        return '<tr><td><b>' + esc(a.ref) + '</b><br><small>' + esc(String(a.datum).slice(0, 16)) + '</small></td><td>' + esc(a.naam) + '<br><small>' + esc(a.adres) + '</small>' + (moment(a) ? '<br><small><b>Installatie:</b> ' + esc(moment(a).toLowerCase()) + '</small>' : '') + '</td><td>' + esc(kgA ? kgWat(a) : (p ? p.naam : (a.velden && a.velden.Laadpaal) || '–')) + '</td><td>' + (kgA ? 'Kookgroep / Perilex' : (a.tech && a.tech.route === 'offerte' ? 'Offerte (meterkast)' : 'Standaard')) + '</td><td class="num">' + (kgA ? esc(kgPrijs(a)) : (a.tech && a.tech.route !== 'offerte' ? eur(a.tech.totaal) : '–')) + '</td>' +
           '<td><select data-status="' + esc(a.ref) + '">' + STATUSSEN.map(function (x) { return '<option' + (x === a.status ? ' selected' : '') + '>' + x + '</option>'; }).join('') + '</select></td><td style="white-space:nowrap"><button class="btn light" type="button" data-open="' + esc(a.ref) + '">Details</button> <button class="btn light" type="button" data-regwis="' + esc(a.ref) + '" title="Verwijderen">✕</button></td></tr>';
       }).join('') + '</tbody></table>';
     }
@@ -271,7 +272,7 @@
       if (isKg(a)) return detailKg(a, el);
       var t = a.tech || {}, st = t.staat || {}, p = EKPricing.product(CFG, st.product);
       var r = function (k, v) { return '<tr><th>' + k + '</th><td>' + esc(v == null || v === '' ? '–' : v) + '</td></tr>'; };
-      var rows = r('Aanvraagnummer', a.ref) + r('Datum', a.datum) + r('Naam', a.naam) + r('E-mail', a.email) + r('Telefoon', a.telefoon) + r('Installatieadres', a.adres) +
+      var rows = r('Aanvraagnummer', a.ref) + r('Datum', a.datum) + r('Naam', a.naam) + r('E-mail', a.email) + r('Telefoon', a.telefoon) + r('Installatieadres', a.adres) + r('Gewenste installatie', moment(a)) +
         r('Laadpaal', p ? p.naam : (a.velden && a.velden.Laadpaal)) + r('Route', t.route === 'offerte' ? 'Vrijblijvende offerte (meterkast verouderd of onbekend)' : 'Standaard') +
         r('Meterkast', label('meterkast', st.meterkast)) + r('Kabelafstand', label('afstand', st.afstand) + (st.afstandMeters ? ' (circa ' + st.afstandMeters + ' m)' : '')) +
         r('Kruipruimte', label('kruipruimte', st.kruipruimte)) + r('Graafwerk', label('graafwerk', st.graafwerk) + (st.graafMeters ? ' (circa ' + st.graafMeters + ' m)' : '')) +

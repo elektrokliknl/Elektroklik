@@ -8,7 +8,9 @@
   'use strict';
   var C = null;
   var S = EKPricing.leegeStaat();
-  var G = { voornaam: '', achternaam: '', email: '', telefoon: '', postcode: '', huisnummer: '', straat: '', plaats: '', opmerkingen: '', akkoord: false };
+  var G = { voornaam: '', achternaam: '', email: '', telefoon: '', postcode: '', huisnummer: '', straat: '', plaats: '', opmerkingen: '', moment: '', akkoord: false };
+  var MOMENTEN = [['zsm', 'Zo snel mogelijk'], ['1maand', 'Binnen 1 maand'], ['3maanden', 'Binnen 3 maanden'], ['orienteren', 'Ik ben mij nog aan het oriënteren']];
+  function momentLabel(id) { var m = MOMENTEN.filter(function (x) { return x[0] === id; })[0]; return m ? m[1] : ''; }
   var FILES = [];               // { soort, naam, preview, file }
   var stapKey = 'laadpaal';
   var bezocht = { laadpaal: true };
@@ -277,6 +279,9 @@
     var adresVerborgen = !G.straat && !G.plaats;
     return '<p class="laatste-stap">Laatste stap: nog 1 minuut</p><h2 class="step-title" tabindex="-1">' + (offerte ? 'Vraag vrijblijvend een offerte aan' : 'Uw gegevens') + '</h2>' +
       '<p class="step-intro">' + (offerte ? 'Laat uw gegevens achter. Wij beoordelen uw meterkast en sturen u een passende offerte voor de ' + esc(EKPricing.product(C, S.product).naam) + '.' : 'U heeft geen account nodig. U betaalt nu niets. Na uw akkoord op de offerte betaalt u 30% aanbetaling. De rest betaalt u na de installatie.') + '</p>' +
+      '<fieldset class="cfg-q moment-q" id="q-moment"><legend>Wanneer wilt u de laadpaal laten installeren?</legend><div class="pills">' +
+      MOMENTEN.map(function (m) { return '<label class="pill"><input type="radio" name="moment" value="' + m[0] + '"' + (G.moment === m[0] ? ' checked' : '') + ' aria-describedby="e-moment"><span>' + esc(m[1]) + '</span></label>'; }).join('') +
+      '</div><p class="field-error" id="e-moment" hidden></p></fieldset>' +
       '<div class="form-grid">' +
       veld('voornaam', 'Voornaam', 'text', { ac: 'given-name' }) + veld('achternaam', 'Achternaam', 'text', { ac: 'family-name' }) +
       veld('email', 'E-mailadres', 'email', { ac: 'email', im: 'email', hint: 'Hier sturen wij de bevestiging en de offerte naartoe.' }) +
@@ -285,7 +290,7 @@
       '<div class="full adres-gevonden" id="adresGevonden"' + (G.straat && G.plaats ? '' : ' hidden') + '>' + (G.straat && G.plaats ? adresRegel() : '') + '</div>' +
       '<div class="full form-grid adres-velden" id="adresVelden"' + (adresVerborgen || (G.straat && G.plaats) ? ' hidden' : '') + '>' +
       veld('straat', 'Straat', 'text', { ac: 'address-line1' }) + veld('plaats', 'Plaats', 'text', { ac: 'address-level2' }) + '</div>' +
-      veld('opmerkingen', 'Aanvullende opmerkingen', 'textarea', { full: true, optioneel: true, ph: 'Bijvoorbeeld uw automodel, een gewenste periode of bijzonderheden over uw woning.' }) +
+      veld('opmerkingen', 'Aanvullende opmerkingen', 'textarea', { full: true, optioneel: true, ph: 'Bijvoorbeeld uw automodel of bijzonderheden over uw woning.' }) +
       '<div class="full"><input type="text" name="_gotcha" id="f-gotcha" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px" aria-hidden="true"></div>' +
       '<div class="full"><label class="consent"><input type="checkbox" id="f-akkoord" name="akkoord"' + (G.akkoord ? ' checked' : '') + ' aria-describedby="e-akkoord"><span>Ik ga ermee akkoord dat ElektroKlik mijn gegevens gebruikt om mijn aanvraag te behandelen, zoals beschreven in de <a href="' + esc(C.instellingen.privacyUrl || '/privacy.html') + '" target="_blank" rel="noopener">privacyverklaring</a>.</span></label><p class="field-error" id="e-akkoord" hidden></p></div>' +
       '</div><p class="price-note" style="margin-top:14px">Na het versturen kunt u nog foto’s toevoegen. Dat is niet verplicht.</p><div id="sendError" role="alert"></div>' +
@@ -449,14 +454,16 @@
   };
   function leesGegevens() {
     Object.keys(G).forEach(function (k) { var el = $('f-' + k); if (el) G[k] = el.type === 'checkbox' ? el.checked : el.value; });
+    var m = document.querySelector('input[name="moment"]:checked'); if (m) G.moment = m.value;
   }
   function valideerGegevens() {
     leesGegevens();
     var eerste = null;
+    if (!zetFout('moment', momentLabel(G.moment) ? '' : 'Kies wanneer u de laadpaal wilt laten installeren.')) eerste = 'moment';
     Object.keys(REGELS).forEach(function (k) { var m = REGELS[k](String(G[k]).trim()); zetFout(k, m); if (m && !eerste) eerste = k; });
     if (REGELS.straat(String(G.straat).trim()) || REGELS.plaats(String(G.plaats).trim())) toonAdresVelden();
     var ak = zetFout('akkoord', G.akkoord ? '' : 'Geef toestemming om uw aanvraag te kunnen behandelen.'); if (!ak && !eerste) eerste = 'akkoord';
-    if (eerste) { var el = $('f-' + eerste); if (el) { el.focus(); el.scrollIntoView({ block: 'center', behavior: 'smooth' }); } return false; }
+    if (eerste) { var el = eerste === 'moment' ? document.querySelector('input[name="moment"]') : $('f-' + eerste); if (el) { el.focus(); el.scrollIntoView({ block: 'center', behavior: 'smooth' }); } return false; }
     return true;
   }
 
@@ -524,6 +531,7 @@
     add('Naam', G.voornaam.trim() + ' ' + G.achternaam.trim());
     add('Telefoon', G.telefoon.trim());
     add('Installatieadres', G.straat.trim() + ' ' + G.huisnummer.trim() + ', ' + G.postcode.trim().toUpperCase() + ' ' + G.plaats.trim());
+    add('Gewenste installatie', momentLabel(G.moment) || '-');
     var kvf = EKPricing.kabelVariant(p, S.kabelLengte);
     add('Laadpaal', p.naam + (kvf ? ' met ' + kvf.label.toLowerCase() : '') + ' (incl. load balancing: ' + cfg.regels.loadBalancing.labelPerProduct[p.id] + ')');
     if (kvf) add('Vaste laadkabel', kvf.label + ' (' + EK.euro(kvf.prijs) + ' incl. installatie en load balancing)');
@@ -550,7 +558,7 @@
     add('Cookies', (function(){var v=null;try{v=localStorage.getItem('ek_consent_v1');}catch(e){}return v==='granted'?'Toegestaan (Google kon deze aanvraag meten)':(v==='denied'?'Geweigerd: alleen noodzakelijk (Google kon deze aanvraag niet meten)':'Geen keuze gemaakt (Google kon deze aanvraag niet meten)');})());
     add('Prijsconfiguratie versie', cfg.versie);
     var ids = EK.clickIds(); if (Object.keys(ids).length) add('Advertentie-ID’s', JSON.stringify(ids));
-    add('Configuratie (technisch)', JSON.stringify({ ref: REF, route: r.route, staat: S, totaal: r.totaal, regels: r.regels, intern: r.intern, versie: cfg.versie, klant: { naam: G.voornaam + ' ' + G.achternaam, email: G.email, telefoon: G.telefoon, adres: G.straat + ' ' + G.huisnummer + ', ' + G.postcode + ' ' + G.plaats } }));
+    add('Configuratie (technisch)', JSON.stringify({ ref: REF, route: r.route, staat: S, totaal: r.totaal, regels: r.regels, intern: r.intern, versie: cfg.versie, klant: { naam: G.voornaam + ' ' + G.achternaam, email: G.email, telefoon: G.telefoon, adres: G.straat + ' ' + G.huisnummer + ', ' + G.postcode + ' ' + G.plaats, moment: momentLabel(G.moment) } }));
     if (metBestanden) FILES.forEach(function (f, i) { if (f.file) fd.append('upload', f.file, (REF + '-' + f.soort + '-' + (i + 1) + '-' + f.file.name).slice(0, 90)); });
     return fd;
   }
@@ -596,7 +604,7 @@
     }).then(klaar);
   }
   function toonVerzendFout(r) {
-    var tekst = r ? 'Aanvraag laadpaal ' + REF + '\nLaadpaal: ' + r.regels[0].label + '\nPrijsindicatie: ' + EK.euro(r.totaal) + '\n\nNaam: ' + G.voornaam + ' ' + G.achternaam + '\nTelefoon: ' + G.telefoon + '\nAdres: ' + G.straat + ' ' + G.huisnummer + ', ' + G.postcode + ' ' + G.plaats : '';
+    var tekst = r ? 'Aanvraag laadpaal ' + REF + '\nLaadpaal: ' + r.regels[0].label + '\nPrijsindicatie: ' + EK.euro(r.totaal) + '\n\nNaam: ' + G.voornaam + ' ' + G.achternaam + '\nTelefoon: ' + G.telefoon + '\nAdres: ' + G.straat + ' ' + G.huisnummer + ', ' + G.postcode + ' ' + G.plaats + '\nGewenste installatie: ' + momentLabel(G.moment) : '';
     $('sendError').innerHTML = '<div class="notice notice-warn" style="margin-top:14px">' + EK.icon('warn') + '<div><b>Uw aanvraag kon niet worden verstuurd.</b> Dit ligt niet aan u. Uw keuzes en gegevens zijn bewaard. Probeer het over een moment opnieuw, of neem direct contact met ons op: <a href="tel:' + C.instellingen.telefoonLink + '">bel ' + esc(C.instellingen.telefoon) + '</a>' +
       (r ? ' of <a href="mailto:' + esc(C.instellingen.email) + '?subject=' + encodeURIComponent('Aanvraag laadpaal ' + REF) + '&body=' + encodeURIComponent(tekst) + '">stuur uw aanvraag per e-mail</a>' : '') + '.</div></div>';
     EK.track('aanvraag_fout', { laadpaal: S.product });
@@ -773,6 +781,7 @@
       var t = e.target;
       if (!gestart) { gestart = true; EK.track('configurator_start', { bron: 'configurator' }); }
       if (t.type === 'file') { voegBestandenToe(t.files, t.getAttribute('data-soort')); t.value = ''; return; }
+      if (t.name === 'moment') { G.moment = t.value; zetFout('moment', ''); bewaar(); EK.track('installatiemoment', { moment: t.value }); return; }
       if (t.name === 'product') {
         var vorigeVast = !!(EKPricing.product(C, S.product) || {}).kabelVarianten;
         S.product = t.value; S.opties = EKPricing.schoonOpties(C, S);
@@ -892,6 +901,10 @@
       S.product = q.get('laadpaal'); stapKey = 'meterkast'; bezocht.meterkast = true;
       var qp = EKPricing.product(C, S.product);
       if (qp.kabelVarianten) S.kabelLengte = qp.kabelVarianten.some(function (v) { return v.id === q.get('kabel'); }) ? q.get('kabel') : qp.kabelVarianten[0].id;
+      // antwoorden uit de keuzehulp: de klant hoeft ze niet opnieuw te geven (blijven aanpasbaar)
+      [['zakelijk', 'zakelijk'], ['zon', 'zonnepanelen']].forEach(function (x) {
+        var v = q.get(x[0]); if (v && C.regels[x[1]].keuzes.some(function (k) { return k.id === v; })) S[x[1]] = v;
+      });
       try { history.replaceState(null, '', location.pathname); } catch (e) {}
       EK.track('configurator_start', { bron: 'productkeuze', laadpaal: S.product }); gestart = true;
     } else if (opgeslagen && opgeslagen.s && opgeslagen.s.product) {

@@ -755,3 +755,55 @@ nav.subnav { position: sticky; top: 72px; left: auto; right: auto; z-index: 50; 
 
 /* ---------- Samenstellen: plaats en kabelroute in één stap ---------- */
 .step-sub { font: 800 1.2rem/1.3 'Exo 2', sans-serif; color: var(--ek-ink); margin: 30px 0 4px; padding-top: 24px; border-top: 1px solid var(--ek-line); }
+
+/* ---------- Twee routes: Help mij kiezen / Zelf samenstellen ---------- */
+.routes-sec { padding-top: 56px; }
+.routes { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; }
+.route { position: relative; display: flex; flex-direction: column; gap: .55rem; padding: 28px; border-radius: 20px; text-decoration: none; color: var(--ek-text);
+  background: #fff; border: 1px solid var(--ek-line); box-shadow: var(--ek-shadow); transition: transform .15s ease, box-shadow .15s ease, border-color .15s ease; }
+.route:hover, .route:focus-visible { transform: translateY(-2px); box-shadow: var(--ek-shadow-lg); border-color: var(--ek-primary); }
+.route:focus-visible { outline: 3px solid var(--ek-primary); outline-offset: 3px; }
+.route-zelf { background: linear-gradient(160deg, #f1faf8 0%, #fff 60%); border-color: #bfe3dd; }
+.route-ic { width: 48px; height: 48px; border-radius: 14px; display: grid; place-items: center; background: var(--ek-primary-soft); color: var(--ek-primary); }
+.route-ic svg { width: 26px; height: 26px; }
+.route-tag { font-size: .8rem; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; color: var(--ek-muted); margin-top: .3rem; }
+.route h3 { font-size: clamp(1.35rem, 2.4vw, 1.65rem); color: var(--ek-ink); line-height: 1.2; }
+.route p { color: var(--ek-muted); }
+.route-punten { list-style: none; padding: 0; margin: .2rem 0 .4rem; display: grid; gap: .35rem; }
+.route-punten li { position: relative; padding-left: 1.6rem; font-weight: 600; color: var(--ek-ink); font-size: .95rem; }
+.route-punten li::before { content: ""; position: absolute; left: 0; top: .2rem; width: 1.05rem; height: 1.05rem; border-radius: 50%; background: var(--ek-primary-soft)
+  url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230b7f75' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 6 9 17l-5-5'/%3E%3C/svg%3E") center/70% no-repeat; }
+.route-btn { margin-top: auto; align-self: flex-start; pointer-events: none; }
+.routes-hulp { text-align: center; margin-top: 18px; color: var(--ek-muted); }
+@media (max-width: 760px) { .routes { grid-template-columns: 1fr; gap: 14px; } .route { padding: 22px 18px; } .route-btn { align-self: stretch; } .routes-sec { padding-top: 40px; } }
+
+/* ---------- Keuzehulp: advies met maximaal twee laadpalen ---------- */
+#keuzehulp .helper-result { margin-top: 22px; padding: 22px; scroll-margin-top: 90px; }
+.advies-titel { font-size: 1.3rem; margin-bottom: 12px; color: var(--ek-ink); }
+.advies-titel:focus { outline: none; }
+.advies-kaarten { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.advies-kaart { background: #fff; border: 1px solid var(--ek-line); border-radius: 14px; padding: 18px; display: flex; flex-direction: column; gap: .4rem; }
+.advies-kaart.is-best { border: 2px solid var(--ek-primary); }
+.advies-label { font-size: .78rem; font-weight: 700; text-transform: uppercase; letter-spacing: .04em; color: var(--ek-primary); }
+.advies-kaart:not(.is-best) .advies-label { color: var(--ek-muted); }
+.advies-kaart h4 { font-size: 1.2rem; color: var(--ek-ink); }
+.advies-prijs { color: var(--ek-muted); }
+.advies-prijs b { color: var(--ek-ink); font-size: 1.15rem; }
+.advies-ctas { margin-top: auto; padding-top: 6px; display: flex; flex-wrap: wrap; gap: 10px 16px; align-items: center; }
+.advies-tip { display: flex; gap: .5rem; align-items: flex-start; margin: 14px 0 6px; }
+.advies-tip svg { width: 18px; height: 18px; flex: none; color: var(--ek-primary); margin-top: 3px; }
+@media (max-width: 760px) { .advies-kaarten { grid-template-columns: 1fr; } .advies-ctas .btn { width: 100%; } }
+
+/* ---------- Uitgevoerde installaties ---------- */
+.inst-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+.inst { margin: 0; background: #fff; border: 1px solid var(--ek-line); border-radius: 16px; overflow: hidden; box-shadow: var(--ek-shadow); }
+.inst img { display: block; width: 100%; height: auto; aspect-ratio: 1 / 1; object-fit: cover; }
+.inst figcaption { padding: 14px 16px 16px; display: grid; gap: .25rem; }
+.inst figcaption b { color: var(--ek-ink); }
+.inst figcaption span { color: var(--ek-muted); font-size: .95rem; }
+@media (max-width: 900px) { .inst-grid { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 600px) { .inst-grid { grid-template-columns: 1fr; } }
+
+/* ---------- Configurator: installatiemoment ---------- */
+.moment-q { margin-bottom: 20px; }
+.cta-actions .cta-tel { color: #fff; text-decoration: underline; }

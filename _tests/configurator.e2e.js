@@ -26,6 +26,7 @@ async function nieuw(b, opts, failCall) {
 const leads = p => p.evaluate(() => (window.dataLayer || []).filter(x => x && x.event === 'generate_lead').length);
 const kies = (p, q, v) => p.click(`#q-${q} input[value="${v}"] + span`);
 async function gegevens(p) {
+  await p.click('#q-moment input[value="zsm"] + span'); 
   for (const [k, v] of Object.entries({ voornaam: 'Test', achternaam: 'Klant', email: 'test@voorbeeld.nl', telefoon: '06 12345678', postcode: '3811 AB', huisnummer: '12' })) await p.fill('#f-' + k, v);
   // straat en plaats blijven verborgen zolang het adres automatisch is gevonden
   await p.waitForSelector('#adresGevonden:not([hidden]), #adresVelden:not([hidden])');
@@ -75,7 +76,7 @@ async function gegevens(p) {
     assert((await p.textContent('#btnNext')).includes('Vraag uw definitieve prijs aan'));
     await p.screenshot({ path: OUT + 'desktop-overzicht.png', fullPage: true });
     await p.click('#btnNext');
-    await p.click('#btnNext'); assert(await p.isVisible('#e-voornaam'));
+    await p.click('#btnNext'); assert(await p.isVisible('#e-voornaam')); assert(await p.isVisible('#e-moment'), 'installatiemoment is verplicht');
     assert((await p.textContent('#btnNext')).includes('Vraag uw definitieve prijs aan'));
     await gegevens(p); await p.click('#btnNext');
     // aanvraag is direct verstuurd (zonder foto's) en de conversie is gemeten
@@ -120,13 +121,13 @@ async function gegevens(p) {
     await p.waitForFunction(() => document.getElementById('f-straat').value === 'Stationsplein');
     assert.strictEqual(await p.inputValue('#f-plaats'), 'Amersfoort');
     assert(/fq=postcode:3811AB/.test(st.pdokUrl) && /fq=huisnummer:12/.test(st.pdokUrl), st.pdokUrl);
-    for (const [k, v] of Object.entries({ voornaam: 'Test', achternaam: 'Klant', email: 'test@voorbeeld.nl', telefoon: '06 12345678' })) await p.fill('#f-' + k, v);
+    await p.click('#q-moment input[value="zsm"] + span'); for (const [k, v] of Object.entries({ voornaam: 'Test', achternaam: 'Klant', email: 'test@voorbeeld.nl', telefoon: '06 12345678' })) await p.fill('#f-' + k, v);
     await p.check('#f-akkoord');
     assert((await p.textContent('#btnNext')).includes('Vraag vrijblijvend een offerte aan'));
     await p.click('#btnNext'); await p.waitForSelector('#stepHost .notice-ok .ref');
     await p.click('#btnNext'); // afronden zonder foto's
     await p.waitForURL('**/bedankt/'); await p.waitForSelector('.later-box');
-    assert(st.calls === 1 && st.posted.includes('Vrijblijvende offerte') && st.posted.includes('Easee Charge Up') && st.posted.includes('Stationsplein 12') && !st.posted.includes('filename='));
+    assert(st.calls === 1 && st.posted.includes('Vrijblijvende offerte') && st.posted.includes('Easee Charge Up') && st.posted.includes('Stationsplein 12') && st.posted.includes('Gewenste installatie') && st.posted.includes('Zo snel mogelijk') && !st.posted.includes('filename='));
     await p.screenshot({ path: OUT + 'mobiel-bedankt.png', fullPage: true });
     console.log('mobiel offerteroute ok | errors:', st.errs.length ? st.errs : 'geen');
     await ctx.close();
