@@ -378,7 +378,7 @@
     function standaardInst() {
       return {
         geldigheidDagen: 14, aanbetalingPercentage: 30, voorwaardenUrl: 'https://www.elektroklik.nl/algemene-voorwaarden/', repo: 'elektrokliknl/Elektroklik', branch: 'main',
-        garantieUrl: 'https://www.elektroklik.nl/laadpalen/garantie/',
+        garantieUrl: 'https://www.elektroklik.nl/laadpalen/garantie/', schouwPrijs: 70, schouwlink: '',
         garantie: ['Op de installatie krijgt u 2 jaar garantie van ElektroKlik.'],
         bedrijf: { naam: 'ElektroKlik', adres: 'Netwerklaan 661, Amersfoort', kvk: '81585802', btw: 'NL003586894B15', telefoon: '085 060 05 72', telefoonLink: '+31850600572', email: 'info@elektroklik.nl' }
       };
@@ -398,7 +398,7 @@
       return { nr: nieuwNr(), versie: 1, status: 'Concept', aangemaakt: new Date().toISOString(),
         o: { titel: '', aanvraag: '', klant: { naam: '', email: '', telefoon: '', adres: '' }, regels: [{ omschrijving: '', bedrag: 0 }],
           inbegrepen: (CFG.standaardInstallatie.inbegrepen || []).slice(), garantie: inst.garantie.slice(), installatiedatum: '', opmerking: '',
-          geldigTot: vandaag(inst.geldigheidDagen), aanbetalingPercentage: inst.aanbetalingPercentage, betaallink: '' } };
+          geldigTot: vandaag(inst.geldigheidDagen), aanbetalingPercentage: inst.aanbetalingPercentage, betaallink: '', schouw: false, schouwBetaald: false } };
     }
     function vanAanvraag(ref) {
       var reg = {}; try { reg = JSON.parse(localStorage.getItem('ek_register_v1') || '{"items":{}}').items || {}; } catch (e) {}
@@ -469,6 +469,8 @@
         '<div class="grid" style="margin-top:12px">' + veld('geldigTot', 'Geldig tot', o.geldigTot, 'date') + veld('aanbetalingPercentage', 'Aanbetaling (%)', o.aanbetalingPercentage, 'number') +
         veld('installatiedatum', 'Voorgestelde installatie', o.installatiedatum, 'text', 'Bijv. dinsdag 9 december, of week 50') +
         veld('betaallink', 'Tikkie-link voor de aanbetaling', o.betaallink, 'url', 'Maak in Tikkie Zakelijk een verzoek voor precies het aanbetalingsbedrag en plak de link hier. Let op de geldigheid van de Tikkie.') +
+        '<label class="full" style="display:flex;gap:10px;align-items:flex-start"><input type="checkbox" data-off="schouw" data-check="1" style="width:20px;height:20px;flex:none;margin-top:2px"' + (o.schouw ? ' checked' : '') + '><span>Schouw aanbieden (' + eur(inst.schouwPrijs) + ')<small>De klant kan dan eerst een schouw aanvragen en betalen. Het bedrag wordt verrekend met het bedrag na de installatie. De Tikkie-link voor de schouw stelt u in bij Instellingen.</small></span></label>' +
+        '<label class="full" id="offSchouwBetaald" style="display:flex;gap:10px;align-items:flex-start"' + (o.schouw ? '' : ' hidden') + '><input type="checkbox" data-off="schouwBetaald" data-check="1" style="width:20px;height:20px;flex:none;margin-top:2px"' + (o.schouwBetaald ? ' checked' : '') + '><span>De klant heeft de schouw betaald<small>Zet de offerte daarna opnieuw online. De klant ziet dan dat ' + eur(inst.schouwPrijs) + ' wordt verrekend met het bedrag na de installatie.</small></span></label>' +
         veld('inbegrepen', 'Wat is inbegrepen (één per regel)', o.inbegrepen, 'lines') + veld('garantie', 'Garantie (één per regel)', o.garantie, 'lines') +
         veld('opmerking', 'Toelichting voor de klant (optioneel)', o.opmerking, 'textarea') + '</div>' +
         '<p style="display:flex;gap:8px;flex-wrap:wrap;margin-top:14px"><button class="btn" type="button" id="offLink">' + (r.gepubliceerd ? 'Wijzigingen online zetten (versie ' + (r.versie + 1) + ')' : 'Offerte online zetten en link maken') + '</button></p>' +
@@ -479,7 +481,8 @@
     function totalen() {
       var r = data.items[bewerk], el = $('#offTotalen'); if (!r || !el) return;
       var tt = EKOfferte.totalen(r.o);
-      el.innerHTML = '<table><tr><th>Totaal incl. btw</th><td class="num"><b>' + eur(tt.totaal) + '</b></td></tr><tr><td>Waarvan btw</td><td class="num">' + eur(tt.btw) + '</td></tr><tr><td>Aanbetaling (' + esc(r.o.aanbetalingPercentage) + '%)</td><td class="num"><b>' + eur(tt.aanbetaling) + '</b></td></tr><tr><td>Na de installatie</td><td class="num">' + eur(tt.rest) + '</td></tr></table>';
+      el.innerHTML = '<table><tr><th>Totaal incl. btw</th><td class="num"><b>' + eur(tt.totaal) + '</b></td></tr><tr><td>Waarvan btw</td><td class="num">' + eur(tt.btw) + '</td></tr><tr><td>Aanbetaling (' + esc(r.o.aanbetalingPercentage) + '%)</td><td class="num"><b>' + eur(tt.aanbetaling) + '</b></td></tr><tr><td>Na de installatie</td><td class="num">' + eur(tt.rest) + '</td></tr>' +
+        (r.o.schouw && r.o.schouwBetaald ? '<tr><td>Na de installatie, na verrekening van de schouw</td><td class="num"><b>' + eur(tt.rest - inst.schouwPrijs) + '</b></td></tr>' : '') + '</table>';
     }
     /* --- Offerte als versleuteld bestand op de website zetten (via GitHub) --- */
     function ghToken() {
@@ -505,13 +508,16 @@
       var r = data.items[bewerk], o = r.o;
       if (!o.klant.naam || !o.regels.some(function (x) { return x.omschrijving && Number(x.bedrag) > 0; })) return alert('Vul ten minste de naam van de klant en één regel met een bedrag in.');
       if (o.betaallink && !/^https:\/\//i.test(o.betaallink)) return alert('De Tikkie-link moet beginnen met https://');
+      if (o.schouw && inst.schouwlink && !/^https:\/\//i.test(inst.schouwlink)) return alert('De Tikkie-link voor de schouw (bij Instellingen) moet beginnen met https://');
+      if (o.schouw && !o.schouwBetaald && !inst.schouwlink && !confirm('Er staat nog geen Tikkie-link voor de schouw bij Instellingen. Kiest de klant voor een schouw, dan ziet de klant dat u een betaalverzoek stuurt. Toch online zetten?')) return;
       if (o.regels.some(function (x) { return x.omschrijving && !Number(x.bedrag); }) && !confirm('Er staat een regel met € 0 in de offerte. De klant ziet die regel ook. Toch online zetten?')) return;
       if (!r.id) { r.id = EKOfferte.nieuweId(); r.sleutel = EKOfferte.nieuweSleutel(); }
       var versie = r.gepubliceerd ? r.versie + 1 : r.versie;
       var offerte = { nr: r.nr, versie: versie, datum: vandaag(), geldigTot: o.geldigTot, aanvraag: o.aanvraag, titel: o.titel, klant: o.klant,
         regels: o.regels.filter(function (x) { return x.omschrijving || Number(x.bedrag); }).map(function (x) { return { omschrijving: x.omschrijving, bedrag: Math.round(Number(x.bedrag) * 100) / 100 }; }),
         btwPercentage: CFG.instellingen.btwPercentage, aanbetalingPercentage: Number(o.aanbetalingPercentage) || 0, inbegrepen: o.inbegrepen, garantie: o.garantie,
-        installatiedatum: o.installatiedatum, opmerking: o.opmerking, betaallink: o.betaallink, voorwaardenUrl: inst.voorwaardenUrl, garantieUrl: r.soort === 'kookgroep' ? '' : inst.garantieUrl,
+        installatiedatum: o.installatiedatum, opmerking: o.opmerking, betaallink: o.betaallink,
+        schouw: o.schouw ? { prijs: Number(inst.schouwPrijs) || 0, betaallink: o.schouwBetaald ? '' : inst.schouwlink, betaald: !!o.schouwBetaald } : null, voorwaardenUrl: inst.voorwaardenUrl, garantieUrl: r.soort === 'kookgroep' ? '' : inst.garantieUrl,
         bedrijf: inst.bedrijf, formEndpoint: CFG.instellingen.formEndpoint };
       var knop = $('#offLink'); knop.disabled = true; knop.textContent = 'Bezig met online zetten…';
       var inhoud;
@@ -547,6 +553,7 @@
       var b = inst.bedrijf, voornaam = (r.o.klant.naam || '').split(' ')[0], n = '\n';
       var b1 = 'Goedendag ' + voornaam + ',' + n + n + (r.soort === 'kookgroep' ? 'Hierbij ontvangt u onze offerte' + (r.o.titel ? ': ' + r.o.titel + '.' : ':') : 'Hierbij ontvangt u onze offerte' + (r.o.titel ? ' voor de ' + r.o.titel : '') + ':') + n + r.link + n + n +
         (Number(r.o.aanbetalingPercentage) ? 'Via deze link bekijkt u de offerte, geeft u akkoord en voldoet u de aanbetaling. Na ontvangst van uw aanbetaling ontvangt u van ons per e-mail een bevestiging met alle afspraken.' : 'Via deze link bekijkt u de offerte en geeft u akkoord. Na uw akkoord ontvangt u van ons per e-mail een bevestiging met alle afspraken.') + n + n +
+        (r.o.schouw && !r.o.schouwBetaald ? 'Wilt u dat wij eerst bij u komen kijken? Via dezelfde link kunt u ook een schouw aanvragen voor ' + EKOfferte.euro(inst.schouwPrijs) + '. Dit bedrag wordt verrekend met de offerte als u daarna akkoord gaat.' + n + n : '') +
         'Heeft u vragen? Neem gerust contact met ons op via ' + b.telefoon + '.' + n + n + 'Met vriendelijke groet,' + n + b.naam;
       el.innerHTML = '<div id="offOnline"></div>' +
         '<div class="grid"><label class="full">Bericht aan de klant<textarea readonly id="offB1" style="min-height:190px">' + esc(b1) + '</textarea></label></div>' +
@@ -561,13 +568,13 @@
         '<button class="btn light" type="button" data-kopieer="offB3">Kopieer bevestiging</button></p></div>';
     }
     function bevestiging(r) {
-      var o = r.o, tt = EKOfferte.totalen(o), b = inst.bedrijf, voornaam = (o.klant.naam || '').split(' ')[0], n = '\n', aanb = Number(o.aanbetalingPercentage);
+      var o = r.o, tt = EKOfferte.totalen(o), b = inst.bedrijf, voornaam = (o.klant.naam || '').split(' ')[0], n = '\n', aanb = Number(o.aanbetalingPercentage), sv = o.schouw && o.schouwBetaald ? Number(inst.schouwPrijs) || 0 : 0;
       var regels = o.regels.filter(function (x) { return x.omschrijving || Number(x.bedrag); }).map(function (x) { return '- ' + x.omschrijving + ': ' + EKOfferte.euro(x.bedrag); }).join(n);
       return 'Goedendag ' + voornaam + ',' + n + n +
         'Hartelijk dank voor uw akkoord op onze offerte ' + r.nr + (r.verstuurdeVersie > 1 ? ' (versie ' + r.verstuurdeVersie + ')' : '') +
         (aanb ? ' en voor uw aanbetaling van ' + EKOfferte.euro(tt.aanbetaling) + ', die wij in goede orde hebben ontvangen' : '') + '. Hierbij bevestigen wij uw opdracht.' + n + n +
         (o.titel ? o.titel + n : '') + regels + n + 'Totaal inclusief btw: ' + EKOfferte.euro(tt.totaal) + n + n +
-        (aanb ? 'Betaling' + n + '- Aanbetaling (' + o.aanbetalingPercentage + '%): ' + EKOfferte.euro(tt.aanbetaling) + ', ontvangen' + n + '- Na de installatie: ' + EKOfferte.euro(tt.rest) + n + n : 'Betaling' + n + '- Het volledige bedrag betaalt u na de installatie.' + n + n) +
+        (aanb ? 'Betaling' + n + '- Aanbetaling (' + o.aanbetalingPercentage + '%): ' + EKOfferte.euro(tt.aanbetaling) + ', ontvangen' + n + '- Na de installatie: ' + EKOfferte.euro(tt.rest - sv) + (sv ? ' (na verrekening van de betaalde schouw van ' + EKOfferte.euro(sv) + ')' : '') + n + n : 'Betaling' + n + (sv ? '- Na de installatie: ' + EKOfferte.euro(tt.totaal - sv) + ' (na verrekening van de betaalde schouw van ' + EKOfferte.euro(sv) + ')' : '- Het volledige bedrag betaalt u na de installatie.') + n + n) +
         (o.installatiedatum ? 'Voorgestelde installatie: ' + o.installatiedatum + n + n : '') +
         ((o.garantie || []).length ? 'Garantie' + n + o.garantie.map(function (g) { return '- ' + g; }).join(n) + n + n : '') +
         (inst.voorwaardenUrl ? 'Op deze opdracht zijn onze algemene voorwaarden van toepassing, met onder meer informatie over de betaling, de garantie en uw bedenktijd: ' + inst.voorwaardenUrl + n + n : '') +
@@ -580,6 +587,8 @@
       el.innerHTML = '<div class="sub"><h3>Instellingen voor nieuwe offertes</h3><div class="grid">' +
         '<label>Standaard geldig (dagen)<input type="number" min="1" data-offinst="geldigheidDagen" value="' + esc(inst.geldigheidDagen) + '"></label>' +
         '<label>Standaard aanbetaling (%)<input type="number" min="0" data-offinst="aanbetalingPercentage" value="' + esc(inst.aanbetalingPercentage) + '"></label>' +
+        '<label>Prijs schouw (€, inclusief btw)<input type="number" min="0" data-offinst="schouwPrijs" value="' + esc(inst.schouwPrijs) + '"></label>' +
+        '<label class="full">Tikkie-link voor de schouw<small>Deze link krijgt de klant te zien als die een schouw aanvraagt, bij elke offerte waarbij u een schouw aanbiedt.</small><input type="url" data-offinst="schouwlink" value="' + esc(inst.schouwlink) + '"></label>' +
         '<label class="full">Adres van uw algemene voorwaarden<small>Leeg laten zolang ze niet op de website staan.</small><input type="url" data-offinst="voorwaardenUrl" value="' + esc(inst.voorwaardenUrl) + '"></label>' +
         '<label class="full">Adres van uw garantievoorwaarden<input type="url" data-offinst="garantieUrl" value="' + esc(inst.garantieUrl) + '"></label>' +
         '<label>GitHub-repository<small>Hier wordt de versleutelde offerte bewaard.</small><input type="text" data-offinst="repo" value="' + esc(inst.repo) + '"></label>' +
@@ -595,7 +604,7 @@
       if (gebonden) return; gebonden = true;
       document.addEventListener('input', function (e) {
         var t = e.target, r = bewerk && data.items[bewerk];
-        if (t.hasAttribute('data-off') && r) { var v = t.hasAttribute('data-lines') ? t.value.split('\n').map(function (x) { return x.trim(); }).filter(Boolean) : (t.hasAttribute('data-num') ? Number(t.value) : t.value); zetPad(r.o, t.getAttribute('data-off'), v); bewaar(); totalen(); }
+        if (t.hasAttribute('data-off') && r) { var v = t.hasAttribute('data-check') ? t.checked : t.hasAttribute('data-lines') ? t.value.split('\n').map(function (x) { return x.trim(); }).filter(Boolean) : (t.hasAttribute('data-num') ? Number(t.value) : t.value); zetPad(r.o, t.getAttribute('data-off'), v); bewaar(); totalen(); if (t.getAttribute('data-off') === 'schouw' && $('#offSchouwBetaald')) $('#offSchouwBetaald').hidden = !v; }
         if (t.hasAttribute('data-offregel') && r) { var i = +t.getAttribute('data-offregel'), k = t.getAttribute('data-k'); r.o.regels[i][k] = k === 'bedrag' ? Number(t.value) : t.value; bewaar(); totalen(); }
         if (t.hasAttribute('data-offinst')) { var ik = t.getAttribute('data-offinst'); inst[ik] = t.hasAttribute('data-lines') ? t.value.split('\n').map(function (x) { return x.trim(); }).filter(Boolean) : (t.type === 'number' ? Number(t.value) : t.value); bewaar(); }
         if (t.hasAttribute('data-offbedrijf')) { inst.bedrijf[t.getAttribute('data-offbedrijf')] = t.value; bewaar(); }

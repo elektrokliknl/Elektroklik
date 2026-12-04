@@ -121,11 +121,20 @@
       <ul class="checks" id="oAfspraken"></ul>
     </section>
 
+    <!-- Schouw aangevraagd -->
+    <section class="card" id="schouwKaart" hidden>
+      <div class="melding ok" id="schouwMelding"></div>
+      <h2>Schouw</h2>
+      <p id="schouwBetaalTekst"></p>
+      <a class="btn groot" id="schouwKnop" href="#" target="_blank" rel="noopener" hidden>Schouw betalen</a>
+    </section>
+
     <!-- 3. Akkoord -->
     <section class="card" id="akkoordKaart">
       <h2>Akkoord geven</h2>
       <form id="akkoordForm">
         <label class="check"><input type="checkbox" id="akkoord"><span id="akkoordTekst">Ik ga akkoord met deze offerte.</span></label>
+        <label class="check" id="schouwKeuze" hidden><input type="checkbox" id="schouw"><span id="schouwTekst"></span></label>
         <label for="opmerking" style="font-weight:600">Opmerking <span class="mut" style="font-weight:400">(optioneel)</span></label>
         <textarea id="opmerking" rows="3" placeholder="Bijvoorbeeld een voorkeur voor de installatiedatum" style="margin:6px 0 16px"></textarea>
         <input type="text" name="_gotcha" id="gotcha" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px" aria-hidden="true">
@@ -162,6 +171,11 @@
   function vandaag() { var d = new Date(); return d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2); }
   function sleutel() { return 'ek_offerte_akkoord_' + O.nr + '_v' + (O.versie || 1); }
   function eerderAkkoord() { try { return JSON.parse(localStorage.getItem(sleutel()) || 'null'); } catch (e) { return null; } }
+  function schouwSleutel() { return 'ek_offerte_schouw_' + O.nr + '_v' + (O.versie || 1); }
+  function eerderSchouw() { try { return JSON.parse(localStorage.getItem(schouwSleutel()) || 'null'); } catch (e) { return null; } }
+  function schouwPrijs() { return O.schouw ? Number(O.schouw.prijs) || 0 : 0; }
+  function schouwMogelijk() { return !!(O.schouw && !O.schouw.betaald && schouwPrijs()); }
+  function schouwVerrekend() { return !!(O.schouw && O.schouw.betaald && schouwPrijs()); }
   function veiligeLink(u) { return /^https:\/\//i.test(String(u || '')) ? u : ''; }
 
   function laadKort() {
@@ -210,12 +224,14 @@
     $('oRegels').innerHTML = (O.regels || []).map(function (r) { return '<tr><td>' + esc(r.omschrijving) + '</td><td class="b">' + EKOfferte.euro(r.bedrag) + '</td></tr>'; }).join('') +
       '<tr class="tot"><td>Totaal inclusief btw</td><td class="b">' + EKOfferte.euro(T.totaal) + '</td></tr>' +
       '<tr class="klein"><td>Waarvan ' + (O.btwPercentage == null ? 21 : O.btwPercentage) + '% btw</td><td class="b" style="font-weight:400">' + EKOfferte.euro(T.btw) + '</td></tr>';
-    $('oBetaal').innerHTML = O.aanbetalingPercentage ? '<div>Aanbetaling na uw akkoord (' + O.aanbetalingPercentage + '%)<b>' + EKOfferte.euro(T.aanbetaling) + '</b></div><div>Na de installatie<b>' + EKOfferte.euro(T.rest) + '</b></div>' : '';
+    $('oBetaal').innerHTML = O.aanbetalingPercentage ? '<div>Aanbetaling na uw akkoord (' + O.aanbetalingPercentage + '%)<b>' + EKOfferte.euro(T.aanbetaling) + '</b></div><div>Na de installatie' + (schouwVerrekend() ? ', na verrekening van de schouw' : '') + '<b>' + EKOfferte.euro(T.rest - (schouwVerrekend() ? schouwPrijs() : 0)) + '</b></div>' : '';
     if ((O.inbegrepen || []).length) { $('oInbegrepen').innerHTML = O.inbegrepen.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join(''); $('oInbegrepenKaart').hidden = false; }
     if (O.opmerking) { $('oOpmerking').textContent = O.opmerking; $('oOpmerkingKaart').hidden = false; }
     var afspraken = [];
     if (O.aanbetalingPercentage) afspraken.push('Na uw akkoord betaalt u ' + O.aanbetalingPercentage + '% aanbetaling. Daarmee bestellen wij uw materialen en leggen wij uw installatiedatum vast. De rest betaalt u na de installatie.');
-    else afspraken.push('U betaalt het volledige bedrag na de installatie.');
+    else afspraken.push(schouwVerrekend() ? 'U betaalt het bedrag na de installatie.' : 'U betaalt het volledige bedrag na de installatie.');
+    if (schouwVerrekend()) afspraken.push('De schouw van ' + EKOfferte.euro(schouwPrijs()) + ' die u heeft betaald, verrekenen wij met het bedrag na de installatie. U betaalt na de installatie dan nog ' + EKOfferte.euro((O.aanbetalingPercentage ? T.rest : T.totaal) - schouwPrijs()) + '.');
+    else if (schouwMogelijk()) afspraken.push('Wilt u dat wij eerst bij u komen kijken? Dan kunt u hieronder een schouw aanvragen voor ' + EKOfferte.euro(schouwPrijs()) + '. Gaat u daarna akkoord met de offerte, dan verrekenen wij dit bedrag met het bedrag na de installatie.');
     $('akkoordGerust').textContent = O.aanbetalingPercentage ? 'Na ontvangst van uw aanbetaling ontvangt u van ons per e-mail een bevestiging met alle afspraken.' : 'Na uw akkoord ontvangt u van ons per e-mail een bevestiging met alle afspraken.';
     (O.garantie || []).forEach(function (g) { afspraken.push(g); });
     $('oAfspraken').innerHTML = afspraken.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') +
@@ -227,16 +243,33 @@
     var verlopen = O.geldigTot && vandaag() > O.geldigTot;
     var a = eerderAkkoord();
     if (a) return naAkkoord(a);
+    var sa = schouwMogelijk() && eerderSchouw();
+    if (sa) naSchouw(sa);
+    else if (schouwMogelijk()) {
+      $('schouwTekst').textContent = 'Ik wil eerst een schouw laten inplannen (' + EKOfferte.euro(schouwPrijs()) + '). Dit bedrag wordt verrekend met de offerte als u daarna akkoord gaat.';
+      $('schouwKeuze').hidden = false;
+    }
     if (verlopen) {
       $('statusMelding').innerHTML = '<div class="melding warn">Deze offerte is verlopen op ' + esc(datum(O.geldigTot)) + '. Neem contact met ons op voor een nieuwe offerte.</div>';
       $('akkoordKaart').hidden = true;
     }
   }
 
+  function zetKeuze() {
+    var s = $('schouw').checked;
+    $('akkoordKnop').textContent = s ? 'Schouw aanvragen' : 'Akkoord geven';
+    $('akkoordGerust').textContent = s ? 'Na ontvangst van uw betaling nemen wij contact met u op om een afspraak in te plannen.'
+      : (O.aanbetalingPercentage ? 'Na ontvangst van uw aanbetaling ontvangt u van ons per e-mail een bevestiging met alle afspraken.' : 'Na uw akkoord ontvangt u van ons per e-mail een bevestiging met alle afspraken.');
+  }
+  $('akkoord').addEventListener('change', function () { if (this.checked) $('schouw').checked = false; zetKeuze(); });
+  $('schouw').addEventListener('change', function () { if (this.checked) $('akkoord').checked = false; zetKeuze(); });
+
   $('akkoordForm').addEventListener('submit', function (e) {
     e.preventDefault();
     $('akkoordFout').hidden = true;
-    if (!$('akkoord').checked) { $('akkoordFout').textContent = 'Vink aan dat u akkoord gaat met de offerte.'; $('akkoordFout').hidden = false; return; }
+    var isSchouw = !$('schouwKeuze').hidden && $('schouw').checked;
+    if (!$('akkoord').checked && !isSchouw) { $('akkoordFout').textContent = $('schouwKeuze').hidden ? 'Vink aan dat u akkoord gaat met de offerte.' : 'Vink aan dat u akkoord gaat met de offerte, of dat u eerst een schouw wilt laten inplannen.'; $('akkoordFout').hidden = false; return; }
+    if (isSchouw) return vraagSchouw();
     var knop = $('akkoordKnop'); knop.disabled = true; knop.textContent = 'Bezig met versturen…';
     var nu = new Date();
     var fd = new FormData(), add = function (k, v) { fd.append(k, v == null ? '' : String(v)); };
@@ -263,7 +296,51 @@
     });
   });
 
+  function vraagSchouw() {
+    var knop = $('akkoordKnop'); knop.disabled = true; knop.textContent = 'Bezig met versturen…';
+    var nu = new Date();
+    var fd = new FormData(), add = function (k, v) { fd.append(k, v == null ? '' : String(v)); };
+    add('_subject', 'Schouw aangevraagd – offerte ' + O.nr + (O.versie > 1 ? ' (versie ' + O.versie + ')' : '') + ' – ' + ((O.klant || {}).naam || ''));
+    if ((O.klant || {}).email) { add('_replyto', O.klant.email); add('email', O.klant.email); }
+    add('_gotcha', $('gotcha').value);
+    add('Keuze klant', 'Eerst een schouw (' + EKOfferte.euro(schouwPrijs()) + ')');
+    add('Offertenummer', O.nr); add('Versie', O.versie || 1);
+    add('Bij aanvraag', O.aanvraag || '-');
+    add('Naam', (O.klant || {}).naam); add('Telefoon', (O.klant || {}).telefoon || '-'); add('Installatieadres', (O.klant || {}).adres);
+    add('Schouw', EKOfferte.euro(schouwPrijs()) + (veiligeLink(O.schouw.betaallink) ? ', betaallink getoond aan de klant' : ', geen betaallink: stuur de klant een betaalverzoek'));
+    add('Totaalbedrag offerte incl. btw', EKOfferte.euro(T.totaal));
+    add('Schouw aangevraagd op', nu.toLocaleString('nl-NL') + ' (' + nu.toISOString() + ')');
+    add('Opmerking klant', $('opmerking').value.trim() || '-');
+    fetch(O.formEndpoint, { method: 'POST', body: fd, headers: { Accept: 'application/json' } }).then(function (r) {
+      if (!r.ok) throw new Error('HTTP ' + r.status);
+      var a = { tijd: nu.toISOString() };
+      try { localStorage.setItem(schouwSleutel(), JSON.stringify(a)); } catch (x) {}
+      knop.disabled = false; $('schouw').checked = false; $('opmerking').value = ''; zetKeuze();
+      naSchouw(a);
+      $('schouwKaart').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }).catch(function () {
+      knop.disabled = false; knop.textContent = 'Schouw aanvragen';
+      $('akkoordFout').innerHTML = 'Uw aanvraag kon niet worden verstuurd. Probeer het over een moment opnieuw, of laat het ons weten via <a href="tel:+31850600572">085 060 05 72</a> of <a href="mailto:info@elektroklik.nl?subject=' + encodeURIComponent('Schouw voor offerte ' + O.nr) + '">info@elektroklik.nl</a>.';
+      $('akkoordFout').hidden = false;
+    });
+  }
+
+  function naSchouw(a) {
+    var p = EKOfferte.euro(schouwPrijs()), link = veiligeLink(O.schouw.betaallink);
+    $('schouwKeuze').hidden = true;
+    $('statusMelding').innerHTML = '<div class="melding ok"><b>U heeft een schouw aangevraagd</b> op ' + esc(new Date(a.tijd).toLocaleString('nl-NL', { day: 'numeric', month: 'long', year: 'numeric', hour: '2-digit', minute: '2-digit' })) + '.</div>';
+    if (link) {
+      $('schouwMelding').innerHTML = '<b>Bedankt voor uw aanvraag.</b> U kunt de schouw van ' + p + ' direct voldoen met iDEAL. Na ontvangst nemen wij contact met u op om een afspraak in te plannen.';
+      $('schouwKnop').href = link; $('schouwKnop').textContent = 'Schouw van ' + p + ' betalen'; $('schouwKnop').hidden = false;
+    } else {
+      $('schouwMelding').innerHTML = '<b>Bedankt voor uw aanvraag.</b> U ontvangt van ons een betaalverzoek voor de schouw van ' + p + '. Na ontvangst nemen wij contact met u op om een afspraak in te plannen.';
+    }
+    $('schouwBetaalTekst').textContent = 'Dit bedrag wordt verrekend met de offerte als u daarna akkoord gaat.';
+    $('schouwKaart').hidden = false;
+  }
+
   function naAkkoord(a) {
+    $('schouwKaart').hidden = true;
     $('akkoordKaart').hidden = true;
     $('statusMelding').innerHTML = '<div class="melding ok"><b>U heeft akkoord gegeven</b> op ' + esc(new Date(a.tijd).toLocaleString('nl-NL', { day: 'numeric', month: 'long', year: 'numeric', hour: '2-digit', minute: '2-digit' })) + '.</div>';
     $('betaalMelding').innerHTML = O.aanbetalingPercentage
