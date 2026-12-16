@@ -38,7 +38,8 @@ const veld = (post, naam) => { const m = post.match(new RegExp('name="' + naam.r
   // 0) Pagina: configurator bovenaan, prijstabel weg, introductie met de nieuwe prijzen
   { const { ctx, p, st } = await nieuw(b, { viewport: { width: 1280, height: 900 } });
     assert(!(await p.$('.prijs-tabel')), 'oude prijstabel is weg');
-    assert(!(await p.textContent('.artikel > p')).includes('€'), 'geen prijzen in de introductie'); assert((await p.textContent('.faq-blok')).includes('€ 109'), 'prijzen in de FAQ');
+    assert(!(await p.textContent('.artikel > p')).includes('€'), 'geen prijzen in de introductie'); assert((await p.textContent('.faq-blok')).includes('€ 90') && (await p.textContent('.faq-blok')).includes('€ 60 (exclusief Perilex-kabel)'), 'prijzen in de FAQ');
+    assert.strictEqual(await p.title(), 'Perilex laten aansluiten? Vanaf € 60 | ElektroKlik');
     assert.strictEqual(await prijs(p), 'Kies wat u wilt laten doen');
     assert(await p.isHidden('#kg-vorige'));
     await volgende(p); assert(await p.isVisible('#kgf-werk'), 'eerst een keuze maken');
@@ -48,7 +49,7 @@ const veld = (post, naam) => { const m = post.match(new RegExp('name="' + naam.r
 
   // 1) A: alleen kookplaat aansluiten, met foto
   { const { ctx, p, st } = await nieuw(b, { viewport: { width: 1280, height: 900 } });
-    await kies(p, 'werk', 'aansluiten'); assert.strictEqual(await prijs(p), '€ 109'); assert((await p.textContent('#kg-stap')).includes('Inclusief Perilex-stekker'), 'stekker bij A');
+    await kies(p, 'werk', 'aansluiten'); assert.strictEqual(await prijs(p), '€ 90'); assert((await p.textContent('#kg-stap')).includes('Inclusief Perilex-stekker'), 'stekker bij A');
     await volgende(p); assert((await titel(p)).includes('kookplaat'));
     assert(!(await p.$('input[name="kookplaatAansluiten"]')), 'geen extra kookplaattoeslag bij A');
     await p.fill('#kg-merk', 'Bosch PIE631FB1E'); await volgende(p);
@@ -60,8 +61,8 @@ const veld = (post, naam) => { const m = post.match(new RegExp('name="' + naam.r
     await p.setInputFiles('#kgu-typeplaatje', FOTO); await p.waitForSelector('.kg-fotos img');
     await volgende(p); await p.waitForSelector('.kg-klaar');
     const post = st.posts[0];
-    assert.strictEqual(veld(post, 'Werkzaamheden'), 'Alleen kookplaat of fornuis aansluiten');
-    assert.strictEqual(veld(post, 'Prijsindicatie incl. btw'), '€ 109');
+    assert.strictEqual(veld(post, 'Werkzaamheden'), 'Kookplaat of fornuis aansluiten, inclusief Perilex-stekker');
+    assert.strictEqual(veld(post, 'Prijsindicatie incl. btw'), '€ 90');
     assert.strictEqual(veld(post, 'Merk en type kookplaat'), 'Bosch PIE631FB1E');
     assert.strictEqual(veld(post, 'Adres'), '3811 AB 12');
     assert(veld(post, 'Cookies') && post.includes('filename='), 'foto en cookieregel meegestuurd');
@@ -69,6 +70,20 @@ const veld = (post, naam) => { const m = post.match(new RegExp('name="' + naam.r
     assert(!/name="Aanvraagnummer"/.test(post), 'telt niet als laadpaalaanvraag in beheer');
     assert((await p.textContent('.kg-klaar')).includes(veld(post, 'Referentie')));
     console.log('A ok'); assert(!st.errs.length, st.errs.join()); await ctx.close(); }
+
+  // 1b) Alleen fornuis aansluiten, exclusief Perilex-kabel
+  { const { ctx, p, st } = await nieuw(b, { viewport: { width: 1280, height: 900 } });
+    await kies(p, 'werk', 'fornuis'); assert.strictEqual(await prijs(p), '€ 60'); assert((await p.textContent('#kg-stap')).includes('Exclusief Perilex-kabel'));
+    await volgende(p); assert.strictEqual((await titel(p)).trim(), 'Uw fornuis');
+    assert((await p.textContent('#kg-stap')).includes('U zorgt zelf voor een passende Perilex-kabel met stekker; die is niet inbegrepen.'));
+    assert(!(await p.$('input[name="kookplaatAansluiten"]')));
+    await volgende(p); await gegevens(p);
+    assert(await p.$('#kgu-bestaand') && await p.$('#kgu-typeplaatje') && !(await p.$('#kgu-meterkast')), 'zelfde foto’s als bij A');
+    await volgende(p); await p.waitForSelector('.kg-klaar');
+    const post = st.posts[0];
+    assert.strictEqual(veld(post, 'Werkzaamheden'), 'Alleen fornuis aansluiten, exclusief Perilex-kabel');
+    assert.strictEqual(veld(post, 'Prijsindicatie incl. btw'), '€ 60');
+    console.log('fornuis ok'); assert(!st.errs.length, st.errs.join()); await ctx.close(); }
 
   // 2) B: Perilex-stopcontact → meteen naar de gegevens
   { const { ctx, p, st } = await nieuw(b, { viewport: { width: 1280, height: 900 } });
@@ -100,19 +115,19 @@ const veld = (post, naam) => { const m = post.match(new RegExp('name="' + naam.r
     await kies(p, 'kruipruimte', 'onbekend'); await p.click('#kg-opbouwknop'); assert((await p.textContent('#kg-opbouw')).includes('Kabelaanleg zonder kruipruimte, als er geen kruipruimte is')); await p.click('#kg-opbouwknop');
     await kies(p, 'kruipruimte', 'ja'); assert.strictEqual(await prijs(p), 'Vanaf € 335');
     await volgende(p); await kies(p, 'kookplaatAansluiten', 'ja');
-    assert.strictEqual(await prijs(p), '€ 380', 'voorbeeldberekening uit de opdracht');
+    assert.strictEqual(await prijs(p), '€ 385', 'voorbeeldberekening: 299 + 36 + 50');
     await p.click('#kg-opbouwknop'); const opb = await p.textContent('#kg-opbouw');
-    for (const t of ['Complete 2-fase kookgroep met Perilex', '€ 299', 'Extra kabel: 3 meter', '€ 36', 'Kookplaat of fornuis aansluiten', '€ 45', '€ 380']) assert(opb.includes(t), 'prijsopbouw mist: ' + t);
+    for (const t of ['Complete 2-fase kookgroep met Perilex', '€ 299', 'Extra kabel: 3 meter', '€ 36', 'Kookplaat of fornuis aansluiten, inclusief Perilex-kabel', '€ 50', '€ 385']) assert(opb.includes(t), 'prijsopbouw mist: ' + t);
     await volgende(p); const ov = await p.textContent('.kg-overzicht');
-    for (const t of ['Complete kookgroep met Perilex', '2-fase kookgroep', 'circa 8 meter', 'Kruipruimte', 'Ja', 'Waarvan 21% btw: € 65,95']) assert(ov.includes(t), 'overzicht mist: ' + t);
+    for (const t of ['Complete kookgroep met Perilex', '2-fase kookgroep', 'circa 8 meter', 'Kruipruimte', 'Ja', 'Waarvan 21% btw: € 66,82']) assert(ov.includes(t), 'overzicht mist: ' + t);
     // keuzes aanpassen zonder opnieuw te beginnen
     await p.click('.kg-stappen [data-ga="aansluiting"]'); await kies(p, 'woningFase', '3'); await kies(p, 'kookplaatType', '3fase');
-    assert.strictEqual(await prijs(p), '€ 430'); await p.click('.kg-stappen [data-ga="gegevens"]');
+    assert.strictEqual(await prijs(p), '€ 435'); await p.click('.kg-stappen [data-ga="gegevens"]');
     await p.screenshot({ path: OUT + 'kookgroep-desktop-gegevens.png', fullPage: true });
     await gegevens(p); await p.setInputFiles('#kgu-meterkast', FOTO); await p.waitForSelector('.kg-fotos img');
     await volgende(p); await p.waitForSelector('.kg-klaar');
     const post = st.posts[0];
-    for (const [k, v] of [['Aansluiting woning', '3-fase'], ['Kookplaat heeft nodig', '3-fase krachtgroep'], ['Plek in de meterkast', 'Ja'], ['Afstand meterkast–keuken', 'circa 8 meter'], ['Kookplaat aansluiten', 'Ja'], ['Prijsindicatie incl. btw', '€ 430']]) assert.strictEqual(veld(post, k), v, k);
+    for (const [k, v] of [['Aansluiting woning', '3-fase'], ['Kookplaat heeft nodig', '3-fase krachtgroep'], ['Plek in de meterkast', 'Ja'], ['Afstand meterkast–keuken', 'circa 8 meter'], ['Kookplaat aansluiten', 'Ja'], ['Prijsindicatie incl. btw', '€ 435']]) assert.strictEqual(veld(post, k), v, k);
     assert(post.includes('Extra kabel: 3 meter') && post.includes('Configuratie (kookgroep)'));
     const tech = JSON.parse(veld(post, 'Configuratie (kookgroep)')); assert.strictEqual(tech.soort, 'kookgroep'); assert.strictEqual(tech.klant.email, veld(post, 'email'));
     console.log('C ok'); assert(!st.errs.length, st.errs.join()); await ctx.close(); }
@@ -122,7 +137,7 @@ const veld = (post, naam) => { const m = post.match(new RegExp('name="' + naam.r
     await kies(p, 'werk', 'weetniet'); await volgende(p);
     await kies(p, 'hulpAansluiting', 'perilex'); await kies(p, 'hulpWerkte', 'ja');
     assert((await p.textContent('.kg-melding')).includes('Ons advies'));
-    await p.click('[data-advies]'); assert((await titel(p)).includes('kookplaat')); assert.strictEqual(await prijs(p), '€ 109');
+    await p.click('[data-advies]'); assert((await titel(p)).includes('kookplaat')); assert.strictEqual(await prijs(p), '€ 90');
     await p.click('.kg-stappen [data-ga="werk"]'); await kies(p, 'werk', 'weetniet'); await volgende(p);
     await kies(p, 'hulpAansluiting', 'onbekend'); assert.strictEqual(await prijs(p), 'Prijs op aanvraag');
     await volgende(p); assert((await titel(p)).includes('Offerte aanvragen'));

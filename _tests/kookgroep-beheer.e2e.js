@@ -54,11 +54,11 @@ const CSV = ['Referentie,Naam,Adres,email,Opmerkingen klant,Prijsconfiguratie ve
   const ed = await beh.textContent('#offEditor');
   assert(ed.includes('Vul deze bedragen zelf in') && ed.includes('Uitbreiding van de meterkast') && ed.includes('Aandachtspunten uit de aanvraag'));
   const regels = await beh.$$eval('[data-offregel][data-k="omschrijving"]', l => l.map(x => x.value));
-  assert.deepStrictEqual(regels, ['Complete 2-fase kookgroep met Perilex', 'Uitbreiding van de meterkast, als dat nodig is', 'Extra kabel: 3 meter × € 12', 'Kookplaat of fornuis aansluiten, inclusief Perilex-stekker']);
+  assert.deepStrictEqual(regels, ['Complete 2-fase kookgroep met Perilex', 'Uitbreiding van de meterkast, als dat nodig is', 'Extra kabel: 3 meter × € 12', 'Kookplaat of fornuis aansluiten, inclusief Perilex-kabel']);
   // regel van € 0: eerst waarschuwing, niet online zetten
   bevestig = false; await beh.click('#offLink'); await beh.waitForTimeout(400); assert.strictEqual(puts.length, 0, 'niet online met een regel van € 0'); bevestig = true;
   await beh.click('[data-offregelwis="1"]');
-  assert((await beh.textContent('#offTotalen')).includes('380,00'));
+  assert((await beh.textContent('#offTotalen')).includes('385,00'));
   await beh.click('#offLink'); await beh.waitForSelector('#offOnline .banner.ok', { timeout: 15000 });
   const b1 = await beh.inputValue('#offB1'), b3 = await beh.inputValue('#offB3');
   assert(b1.includes('Hierbij ontvangt u onze offerte: Complete 2-fase kookgroep met Perilex, inclusief aansluiten van uw kookplaat.'), b1);
@@ -71,7 +71,7 @@ const CSV = ['Referentie,Naam,Adres,email,Opmerkingen klant,Prijsconfiguratie ve
   // 3) Klant opent de link en geeft akkoord
   const kl = await ctx.newPage(); await kl.goto(link); await kl.waitForSelector('#oRegels tr');
   assert.strictEqual(await kl.textContent('#oTitel'), 'Complete 2-fase kookgroep met Perilex, inclusief aansluiten van uw kookplaat');
-  assert((await kl.textContent('#oRegels')).includes('380,00'));
+  assert((await kl.textContent('#oRegels')).includes('385,00'));
   assert.strictEqual((await kl.textContent('#oBetaal')).trim(), '', 'geen aanbetalingsblok');
   const afspr = await kl.textContent('#oAfspraken');
   assert(afspr.includes('U betaalt het volledige bedrag na de installatie.') && !afspr.includes('garantievoorwaarden'), 'betaling na installatie, geen laadpaalgarantie-link');

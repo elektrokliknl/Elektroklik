@@ -8,9 +8,19 @@ let n = 0; const t = (naam, fn) => { fn(); n++; console.log('✓', naam); };
 const compleet = (extra) => Object.assign({ werk: 'compleet', woningFase: '1', kookplaatType: '2fase', meterkastRuimte: 'ja', afstand: '0-5', kruipruimte: 'ja', kookplaatAansluiten: 'nee' }, extra);
 
 t('niets gekozen → leeg', () => { const r = P.bereken(C, {}); assert.strictEqual(r.modus, 'leeg'); assert.deepStrictEqual(r.ontbreekt, ['werk']); });
-t('A: alleen kookplaat aansluiten → € 109 vast, geen extra kookplaattoeslag', () => {
+t('A: kookplaat of fornuis aansluiten → € 90 vast, geen extra kookplaattoeslag', () => {
   const r = P.bereken(C, { werk: 'aansluiten', kookplaatAansluiten: 'ja' });
-  assert.strictEqual(r.modus, 'vast'); assert.strictEqual(r.min, 109); assert.strictEqual(r.regels.length, 1);
+  assert.strictEqual(r.modus, 'vast'); assert.strictEqual(r.min, 90); assert.strictEqual(r.regels.length, 1);
+  assert.strictEqual(r.regels[0].label, 'Kookplaat of fornuis aansluiten, inclusief Perilex-stekker');
+});
+t('A2: alleen fornuis aansluiten → € 60 vast, exclusief Perilex-kabel', () => {
+  const r = P.bereken(C, { werk: 'fornuis', kookplaatAansluiten: 'ja' });
+  assert.strictEqual(r.modus, 'vast'); assert.strictEqual(r.min, 60); assert.strictEqual(r.regels.length, 1);
+  assert.strictEqual(r.regels[0].label, 'Alleen fornuis aansluiten, exclusief Perilex-kabel');
+  assert(r.aandachtspunten.some(x => /zelf voor de Perilex-kabel/.test(x)));
+  assert.strictEqual(P.omschrijving(C, { werk: 'fornuis' }), 'Alleen fornuis aansluiten, exclusief Perilex-kabel');
+  assert.deepStrictEqual(P.keuzes(C, { werk: 'fornuis' })[0], ['Werkzaamheden', 'Alleen fornuis aansluiten, exclusief Perilex-kabel']);
+  assert.strictEqual(P.prijsTekst(r), '€ 60');
 });
 t('B: Perilex-stopcontact → € 129 vast', () => { const r = P.bereken(C, { werk: 'perilex' }); assert.strictEqual(r.modus, 'vast'); assert.strictEqual(r.min, 129); });
 t('C: drie fasevarianten', () => {
@@ -19,10 +29,10 @@ t('C: drie fasevarianten', () => {
     assert.strictEqual(r.modus, 'vast', type); assert.strictEqual(r.min, prijs, type); assert.deepStrictEqual(r.ontbreekt, []);
   }
 });
-t('voorbeeld uit de opdracht: 2-fase + 8 m + kruipruimte + kookplaat = € 380', () => {
+t('voorbeeld uit de opdracht: 2-fase + 8 m + kruipruimte + kookplaat = € 385', () => {
   const r = P.bereken(C, compleet({ kookplaatType: '2fase', meters: 8, afstand: '6-10', kruipruimte: 'ja', kookplaatAansluiten: 'ja' }));
-  assert.strictEqual(r.modus, 'vast'); assert.strictEqual(r.min, 380); assert.strictEqual(r.max, 380);
-  assert.strictEqual(r.btw, Math.round(380 * 21 / 121 * 100) / 100);
+  assert.strictEqual(r.modus, 'vast'); assert.strictEqual(r.min, 385); assert.strictEqual(r.max, 385);
+  assert.strictEqual(r.btw, Math.round(385 * 21 / 121 * 100) / 100);
 });
 t('exacte meters gaan voor de categorie; 5 m en minder kost niets extra', () => {
   assert.strictEqual(P.bereken(C, compleet({ meters: 5, afstand: '15+' })).min, 299);
@@ -63,7 +73,7 @@ t('D: weet niet → advies en prijs op aanvraag', () => {
   assert.strictEqual(P.advies({ hulpAansluiting: 'onbekend' }).werk, null);
   assert.strictEqual(P.bereken(C, { werk: 'weetniet', hulpAansluiting: 'onbekend' }).modus, 'opMaat');
 });
-t('kookplaat aansluiten bij complete installatie: + € 45, één keer', () => { const r = P.bereken(C, compleet({ kookplaatAansluiten: 'ja' })); assert.strictEqual(r.min, 344); assert.strictEqual(r.regels.filter(x => /aansluiten/i.test(x.label)).length, 1); });
+t('kookplaat aansluiten bij complete installatie: + € 50 inclusief Perilex-kabel, één keer', () => { const r = P.bereken(C, compleet({ kookplaatAansluiten: 'ja' })); assert.strictEqual(r.min, 349); assert(r.regels.some(x => x.label === 'Kookplaat of fornuis aansluiten, inclusief Perilex-kabel' && x.min === 50)); assert.strictEqual(r.regels.filter(x => /aansluiten/i.test(x.label)).length, 1); });
 t('meterkast vol of onbekend → vanaf-prijs met aandachtspunt, nooit stilzwijgend inbegrepen', () => {
   for (const v of ['nee', 'onbekend']) {
     const r = P.bereken(C, compleet({ meterkastRuimte: v }));
@@ -80,14 +90,14 @@ t('keuzes en omschrijving (voor e-mail, beheer en offerte)', () => {
   assert.strictEqual(P.omschrijving(C, { werk: 'perilex' }), C.werk.perilex.label);
 });
 t('prijstekst', () => {
-  assert.strictEqual(P.prijsTekst(P.bereken(C, { werk: 'aansluiten' })), '€ 109');
+  assert.strictEqual(P.prijsTekst(P.bereken(C, { werk: 'aansluiten' })), '€ 90');
   assert.strictEqual(P.prijsTekst(P.bereken(C, compleet({ afstand: '6-10' }))), '€ 311 – € 359');
   assert.strictEqual(P.prijsTekst(P.bereken(C, compleet({ afstand: '15+' }))), 'Vanaf € 431');
   assert.strictEqual(P.prijsTekst(P.bereken(C, compleet({ meters: 108 + 1000 }))).startsWith('€'), true);
 });
 t('prijzen in de introductie van de pagina kloppen met de prijsconfiguratie', () => {
   const html = require('fs').readFileSync(path.join(__dirname, '../blog/perilex-aansluiten-kosten/index.html'), 'utf8');
-  for (const [sleutel, prijs] of [['werk.aansluiten.prijs', C.werk.aansluiten.prijs], ['werk.perilex.prijs', C.werk.perilex.prijs], ['compleet.1fase.prijs', C.compleet['1fase'].prijs]]) {
+  for (const [sleutel, prijs] of [['werk.fornuis.prijs', C.werk.fornuis.prijs], ['werk.aansluiten.prijs', C.werk.aansluiten.prijs], ['werk.perilex.prijs', C.werk.perilex.prijs], ['compleet.1fase.prijs', C.compleet['1fase'].prijs]]) {
     const re = new RegExp('data-kg="' + sleutel.replace(/\./g, '\\.') + '">€ ' + prijs + '<');
     assert(re.test(html), 'prijs in de pagina wijkt af: ' + sleutel);
   }

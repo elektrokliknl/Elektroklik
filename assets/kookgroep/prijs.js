@@ -15,7 +15,7 @@
 })(typeof self !== 'undefined' ? self : this, function () {
   'use strict';
 
-  var WERK = ['aansluiten', 'perilex', 'compleet', 'weetniet'];
+  var WERK = ['aansluiten', 'fornuis', 'perilex', 'compleet', 'weetniet'];
   var TYPES = ['1fase', '2fase', '3fase'];
 
   function leegeStaat() {
@@ -50,8 +50,13 @@
     if (WERK.indexOf(staat.werk) < 0) { r.ontbreekt.push('werk'); return r; }
 
     if (staat.werk === 'aansluiten') {
-      var a = config.werk.aansluiten; regel(a.label + ', inclusief Perilex-stekker', a.prijs);
+      var a = config.werk.aansluiten; regel(a.label, a.prijs);
       r.aandachtspunten.push('Wij gaan uit van een bestaande, geschikte kookaansluiting. Die controleren wij bij het aansluiten.');
+    }
+    if (staat.werk === 'fornuis') {
+      var fo = config.werk.fornuis; regel(fo.label, fo.prijs);
+      r.aandachtspunten.push('Wij gaan uit van een bestaande, geschikte kookaansluiting. Die controleren wij bij het aansluiten.');
+      r.aandachtspunten.push('De klant zorgt zelf voor de Perilex-kabel met stekker.');
     }
     if (staat.werk === 'perilex') {
       var p = config.werk.perilex; regel(p.label, p.prijs);
@@ -111,7 +116,7 @@
       else if (staat.kruipruimte === 'onbekend') { regel(gk.label + ', als er geen kruipruimte is', 0, gk.toeslag, 'Afhankelijk van uw situatie'); r.aandachtspunten.push('Onbekend of er een toegankelijke kruipruimte is: controleren (zonder kruipruimte + ' + euro(gk.toeslag) + ').'); }
       // 4. Kookplaat aansluiten
       if (!staat.kookplaatAansluiten) r.ontbreekt.push('kookplaatAansluiten');
-      else if (staat.kookplaatAansluiten === 'ja') regel('Kookplaat of fornuis aansluiten, inclusief Perilex-stekker', config.kookplaatAansluiten);
+      else if (staat.kookplaatAansluiten === 'ja') regel('Kookplaat of fornuis aansluiten, inclusief Perilex-kabel', config.kookplaatAansluiten);
       // Nog niet alle vragen beantwoord: toon een vanaf-prijs, geen schijnzekerheid
       if (r.ontbreekt.length) open = true;
     }
@@ -128,7 +133,7 @@
   function keuzes(config, staat) {
     var rij = [];
     var lab = function (id) { var m = { '1': '1-fase', '3': '3-fase', onbekend: 'Weet ik niet', ja: 'Ja', nee: 'Nee', '1fase': '1-fase kookaansluiting', '2fase': '2-fase kookgroep', '3fase': '3-fase krachtgroep', perilex: 'Perilex-stopcontact', kabel: 'Kabel of aansluitdoos', geen: 'Geen aansluiting' }; return m[id] || id || '–'; };
-    var werk = { aansluiten: config.werk.aansluiten.label, perilex: config.werk.perilex.label, compleet: 'Complete kookgroep met Perilex', weetniet: 'Ik weet niet precies wat ik nodig heb' }[staat.werk];
+    var werk = { aansluiten: config.werk.aansluiten.label, fornuis: config.werk.fornuis.label, perilex: config.werk.perilex.label, compleet: 'Complete kookgroep met Perilex', weetniet: 'Ik weet niet precies wat ik nodig heb' }[staat.werk];
     rij.push(['Werkzaamheden', werk || '–']);
     if (staat.werk === 'weetniet') { rij.push(['In de keuken nu', lab(staat.hulpAansluiting)]); if (staat.hulpWerkte) rij.push(['Werkte er eerder een kookplaat op', lab(staat.hulpWerkte)]); }
     if (staat.werk === 'compleet') {
@@ -144,7 +149,7 @@
   }
   /** Korte omschrijving van het werk, bijvoorbeeld als titel van een offerte. */
   function omschrijving(config, staat) {
-    if (staat.werk === 'aansluiten' || staat.werk === 'perilex') return config.werk[staat.werk].label;
+    if (staat.werk === 'aansluiten' || staat.werk === 'fornuis' || staat.werk === 'perilex') return config.werk[staat.werk].label;
     if (staat.werk === 'compleet') return (config.compleet[staat.kookplaatType] ? config.compleet[staat.kookplaatType].label : 'Complete kookgroep met Perilex') + (staat.kookplaatAansluiten === 'ja' ? ', inclusief aansluiten van uw kookplaat' : '');
     return 'Kookgroep of Perilex-aansluiting';
   }
