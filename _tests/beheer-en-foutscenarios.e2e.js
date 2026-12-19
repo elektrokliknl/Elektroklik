@@ -41,7 +41,7 @@ const GEGEVENS = { voornaam: 'A', achternaam: 'Bee', email: 'a@b.nl', telefoon: 
   let wijzig = false;
   p = await nieuw(async r => {
     const u = r.request().url();
-    if (u.includes('config.json') && wijzig) { try { const res = await r.fetch(); const j = await res.json(); j.producten[1].vanafprijs = 1700; return await r.fulfill({ json: j }); } catch (e) { return; } }
+    if (u.includes('config.json') && wijzig) { try { const res = await r.fetch(); const j = await res.json(); j.producten.find(x => x.id === STAAT.product).vanafprijs = 1700; return await r.fulfill({ json: j }); } catch (e) { return; } }
     if (u.includes('formspree')) return r.fulfill({ status: 200, json: { ok: true } });
     return u.startsWith(BASE) ? r.continue() : r.abort();
   });

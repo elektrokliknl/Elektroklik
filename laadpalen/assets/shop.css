@@ -506,10 +506,7 @@ nav.subnav { position: sticky; top: 72px; left: auto; right: auto; z-index: 50; 
 .pcard-media, .gallery-main, .choice-product .pm, .summary-head .thumb { background: #fff; }
 .pcard-media { border-bottom: 1px solid var(--ek-line); }
 .compare { min-width: 900px; }
-.product-grid.five { grid-template-columns: repeat(6, 1fr); }
-.product-grid.five > * { grid-column: span 2; }
-.product-grid.five > *:nth-child(4) { grid-column: 2 / span 2; }
-@media (max-width: 1080px) { .product-grid.five { grid-template-columns: repeat(2, 1fr); } .product-grid.five > *, .product-grid.five > *:nth-child(4) { grid-column: auto; } }
+.product-grid.five { grid-template-columns: repeat(2, 1fr); max-width: 980px; margin: 0 auto; }
 @media (max-width: 900px) { .product-grid.five { grid-template-columns: 1fr; } }
 .brand-tabs { display: flex; gap: 8px; flex-wrap: wrap; margin: -14px 0 22px; }
 .brand-tabs a { display: inline-flex; align-items: center; min-height: 40px; padding: .4rem .9rem; border-radius: 999px; border: 1.5px solid #cfd8e3; background: #fff; color: var(--ek-ink); font-weight: 600; text-decoration: none; font-size: .92rem; }

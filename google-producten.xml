@@ -6,21 +6,6 @@
     <link>https://www.elektroklik.nl/laadpalen/</link>
     <description>Laadpalen van ElektroKlik, inclusief professionele standaardinstallatie, load balancing en btw.</description>
     <item>
-      <g:id>EK-easee-up</g:id>
-      <g:title>Easee Charge Up laadpaal inclusief installatie</g:title>
-      <g:description>Slim en compact thuisladen. Inclusief professionele standaardinstallatie en load balancing, geïnstalleerd door ElektroKlik in Amersfoort en omgeving.</g:description>
-      <g:link>https://www.elektroklik.nl/laadpalen/easee-charge-up/</g:link>
-      <g:image_link>https://www.elektroklik.nl/laadpalen/assets/img/easee-voorkant.webp</g:image_link>
-      <g:additional_image_link>https://www.elektroklik.nl/laadpalen/assets/img/easee-zijaanzicht.webp</g:additional_image_link>
-      <g:availability>in_stock</g:availability>
-      <g:price>1450.00 EUR</g:price>
-      <g:brand>Easee</g:brand>
-      <g:condition>new</g:condition>
-      <g:identifier_exists>no</g:identifier_exists>
-      <g:product_type>Laadpalen &gt; Laadpaal inclusief installatie</g:product_type>
-      <g:shipping><g:country>NL</g:country><g:price>0.00 EUR</g:price></g:shipping>
-    </item>
-    <item>
       <g:id>EK-easee-max</g:id>
       <g:title>Easee Charge Max laadpaal inclusief installatie</g:title>
       <g:description>Slim thuisladen met MID-gecertificeerde energiemeting. Inclusief professionele standaardinstallatie en load balancing, geïnstalleerd door ElektroKlik in Amersfoort en omgeving.</g:description>

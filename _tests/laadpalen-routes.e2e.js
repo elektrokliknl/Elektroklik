@@ -18,10 +18,17 @@ const BASE = 'http://127.0.0.1:8765';
   assert.deepStrictEqual(routes, [['Help mij kiezen', '#keuzehulp'], ['Zelf samenstellen', 'samenstellen/']]);
   const volgorde = await p.$$eval('main > section', l => l.map(s => s.id).filter(Boolean));
   assert.deepStrictEqual(volgorde.slice(0, 4), ['routes', 'keuzehulp', 'laadpalen', 'installaties'], volgorde.join(','));
-  assert(/€\s1\.450/.test(await p.textContent('#routes')), 'vanafprijs ingevuld');
+  assert(/€\s1\.475/.test(await p.textContent('#routes')), 'vanafprijs ingevuld (Peblar Home)');
+  assert.deepStrictEqual(await p.$$eval('#productGrid .pcard', l => l.map(c => c.getAttribute('data-product'))), ['easee-max', 'zaptec', 'peblar-home', 'peblar-business'], 'geen Easee Charge Up meer');
+  assert(!(await p.content()).includes('Charge Up'), 'nergens meer Charge Up op de laadpalenpagina');
   assert.deepStrictEqual(await p.$$eval('.hero-ctas a', l => l.map(a => [a.textContent, a.getAttribute('href')])), [['Bereken mijn prijs', 'samenstellen/'], ['Help mij kiezen', '#keuzehulp']]);
   assert.strictEqual(await p.$$eval('#installaties figure.inst img', l => l.length), 3);
   assert.deepStrictEqual(await p.$$eval('#offerte-aanvraag .cta-actions a', l => l.map(a => a.getAttribute('href'))), ['samenstellen/', '#keuzehulp', 'tel:+31850600572']);
+  // Oude links naar de Charge Up: pagina stuurt door naar de Charge Max, configurator begint bij de laadpaalkeuze
+  const oud = await ctx.newPage(); await oud.goto(BASE + '/laadpalen/easee-charge-up/'); await oud.waitForURL('**/laadpalen/easee-charge-max/');
+  await oud.goto(BASE + '/laadpalen/samenstellen/?laadpaal=easee-up'); await oud.waitForSelector('input[name=product]');
+  assert(!(await oud.$('input[name=product][value="easee-up"]')) && (await oud.$$('input[name=product]')).length === 4, 'alleen de vier laadpalen');
+  await oud.close();
   console.log('routes ok');
 
   // 2) Keuzehulp: vier vragen, eerst alles beantwoorden

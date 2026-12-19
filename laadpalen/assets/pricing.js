@@ -173,13 +173,13 @@
   /** Keuzehulp: geeft { aanbevolen, scores, redenen } terug. */
   var PUNTEN = {
     prioriteit: {
-      prijs: { 'easee-up': 3, 'easee-max': 2.5, 'peblar-home': 2.5, zaptec: 1 },
-      design: { zaptec: 3, 'easee-up': 1, 'easee-max': 1 },
+      prijs: { 'easee-max': 2.5, 'peblar-home': 2.5, zaptec: 1 },
+      design: { zaptec: 3, 'easee-max': 1 },
       uitgebreid: { 'peblar-business': 3, 'peblar-home': 2, zaptec: 1 }
     },
     bediening: {
-      app: { 'easee-up': 1, 'easee-max': 1, zaptec: 1 },
-      eenvoud: { 'easee-up': 1, 'easee-max': 1, 'peblar-home': 1 },
+      app: { 'easee-max': 1, zaptec: 1 },
+      eenvoud: { 'easee-max': 1, 'peblar-home': 1 },
       backoffice: { 'peblar-business': 2, 'peblar-home': 1, zaptec: 1 }
     }
   };

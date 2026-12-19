@@ -1,6 +1,6 @@
 {
-  "versie": "2026-11-17.2",
-  "laatstGewijzigd": "2026-11-15",
+  "versie": "2026-12-19",
+  "laatstGewijzigd": "2026-12-19",
   "instellingen": {
     "prijzenGoedgekeurd": true,
     "conceptLabel": "Voorbeeldprijs – nog niet definitief",
@@ -60,61 +60,6 @@
     }
   },
   "producten": [
-    {
-      "id": "easee-up",
-      "slug": "easee-charge-up",
-      "merk": "Easee",
-      "naam": "Easee Charge Up",
-      "positionering": "Compact & Slim",
-      "kort": "Slim en compact thuisladen.",
-      "vanafprijs": 1450,
-      "afbeelding": "assets/img/easee-voorkant.webp",
-      "afbeeldingAlt": "Easee Charge Up laadpaal, vooraanzicht",
-      "kleur": "#1f2329",
-      "voordelen": [
-        "Type 2-contactdoos, zonder vaste kabel",
-        "Wifi, 4G en Bluetooth",
-        "RFID-lezer",
-        "Fabrieksgarantie van 5 jaar"
-      ],
-      "geschiktVoor": [
-        "Particulieren die eenvoudig en slim thuis willen laden",
-        "Woningen met een 1-fase- of 3-faseaansluiting",
-        "Wie geen zakelijke verrekening nodig heeft"
-      ],
-      "minderGeschiktVoor": [
-        "Zakelijke verrekening van laadkosten met de werkgever: de Charge Up is niet MID-gecertificeerd. Kies hiervoor de Easee Charge Max."
-      ],
-      "specs": {
-        "maxVermogen": "Tot 22 kW (3-fase), tot 7,4 kW (1-fase)",
-        "aansluiting": "Type 2-contactdoos (zonder vaste kabel)",
-        "connectiviteit": "Wifi, 4G en Bluetooth",
-        "rfid": "Ja",
-        "mid": "Nee",
-        "loadBalancing": "Inbegrepen: Easee Equalizer P1 op uw slimme meter",
-        "display": "Nee",
-        "app": "Easee-app",
-        "bescherming": "IP54",
-        "montage": "Aan de muur of op een montagepaal",
-        "garantie": "5 jaar fabrieksgarantie"
-      },
-      "midGecertificeerd": false,
-      "loadBalancingAccessoire": "Easee Equalizer P1",
-      "bronnen": [
-        "https://download.easee.com/m/30676799dd62b5c8/original/-NL-Charge-Up-Productsheet.pdf",
-        "https://download.easee.com/m/c642ab2efc4420/original/-FR-Charge-Up-Productsheet.pdf",
-        "https://support.easee.com/hc/en-gb/articles/36392150474385-Key-Differences-Between-Easee-Chargers-Which-One-is-Right-for-You"
-      ],
-      "kosten": {
-        "inkoop": 0,
-        "arbeidsuren": 0,
-        "materiaal": 0
-      },
-      "afbeeldingen": [
-        "assets/img/easee-voorkant.webp",
-        "assets/img/easee-zijaanzicht.webp"
-      ]
-    },
     {
       "id": "easee-max",
       "slug": "easee-charge-max",
@@ -579,17 +524,12 @@
     },
     "loadBalancing": {
       "labelPerProduct": {
-        "easee-up": "Easee Equalizer P1",
         "easee-max": "Easee Equalizer P1",
         "zaptec": "Zaptec Sense P1",
         "peblar-home": "Dynamische load balancing",
         "peblar-business": "Dynamische load balancing"
       },
       "kosten": {
-        "easee-up": {
-          "inkoop": 0,
-          "arbeidsuren": 0
-        },
         "easee-max": {
           "inkoop": 0,
           "arbeidsuren": 0
@@ -611,17 +551,12 @@
     "montagepaal": {
       "label": "Montagepaal inclusief plaatsing",
       "prijsPerProduct": {
-        "easee-up": 329,
         "easee-max": 329,
         "zaptec": 359,
         "peblar-home": 409,
         "peblar-business": 409
       },
       "kosten": {
-        "easee-up": {
-          "inkoop": 0,
-          "arbeidsuren": 0
-        },
         "easee-max": {
           "inkoop": 0,
           "arbeidsuren": 0

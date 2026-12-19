@@ -28,7 +28,7 @@ const totaal = async p => (await p.textContent('#summary .summary-total b')).rep
     await p.click('.consent-bar [data-c=denied]');
     assert(!(await p.isVisible('#q-kabelLengte')), 'geen kabelkeuze zonder Peblar');
     for (const [id, k5, k75] of [['peblar-home', '€1.475,-', '€1.535,-'], ['peblar-business', '€1.785,-', '€1.850,-']]) {
-      await p.click(`label[data-product=${id}] .box`);
+      await p.click(`label[data-product=${id}] .t`);
       assert(await p.isVisible('#q-kabelLengte'), 'kabelkeuze na Peblar');
       assert.strictEqual(await totaal(p), k5, id + ' 5 m');
       await p.click('#q-kabelLengte input[value="7-5m"] + .box');
@@ -36,11 +36,11 @@ const totaal = async p => (await p.textContent('#summary .summary-total b')).rep
       await p.click('#q-kabelLengte input[value="5m"] + .box');
       assert.strictEqual(await totaal(p), k5, id + ' terug naar 5 m');
     }
-    await p.click('label[data-product=zaptec] .box');
+    await p.click('label[data-product=zaptec] .t');
     assert(!(await p.isVisible('#q-kabelLengte')), 'kabelkeuze verdwijnt bij Zaptec');
     assert.strictEqual(await totaal(p), '€1.650,-');
     // Peblar Business 7,5 m door de hele standaardroute
-    await p.click('label[data-product=peblar-business] .box');
+    await p.click('label[data-product=peblar-business] .t');
     await p.click('#q-kabelLengte input[value="7-5m"] + .box');
     await p.click('#btnNext');
     await p.click('input[value="geschikt"] + .box'); await p.click('#btnNext');

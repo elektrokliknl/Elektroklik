@@ -106,7 +106,7 @@ async function gegevens(p) {
   // 2) Mobiel – verouderde meterkast → vrijblijvende offerte, zonder foto's
   {
     const { ctx, p, st } = await nieuw(b, { ...devices['iPhone 13'] });
-    await p.goto(BASE + '/laadpalen/samenstellen/?laadpaal=easee-up');
+    await p.goto(BASE + '/laadpalen/samenstellen/?laadpaal=easee-max');
     await p.click('.consent-bar [data-c=denied]');
     assert((await p.textContent('.step-title')).includes('meterkast'));
     await p.click('input[value="verouderd"] + .box');
@@ -127,7 +127,7 @@ async function gegevens(p) {
     await p.click('#btnNext'); await p.waitForSelector('#stepHost .notice-ok .ref');
     await p.click('#btnNext'); // afronden zonder foto's
     await p.waitForURL('**/bedankt/'); await p.waitForSelector('.later-box');
-    assert(st.calls === 1 && st.posted.includes('Vrijblijvende offerte') && st.posted.includes('Easee Charge Up') && st.posted.includes('Stationsplein 12') && st.posted.includes('Gewenste installatie') && st.posted.includes('Zo snel mogelijk') && !st.posted.includes('filename='));
+    assert(st.calls === 1 && st.posted.includes('Vrijblijvende offerte') && st.posted.includes('Easee Charge Max') && st.posted.includes('Stationsplein 12') && st.posted.includes('Gewenste installatie') && st.posted.includes('Zo snel mogelijk') && !st.posted.includes('filename='));
     await p.screenshot({ path: OUT + 'mobiel-bedankt.png', fullPage: true });
     console.log('mobiel offerteroute ok | errors:', st.errs.length ? st.errs : 'geen');
     await ctx.close();

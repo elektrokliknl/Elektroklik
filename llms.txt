@@ -33,8 +33,7 @@
 
 ## Laadpaalshop
 
-- Laadpaal inclusief installatie en load balancing (vanaf € 1.450 incl. btw): https://www.elektroklik.nl/laadpalen/
-- Easee Charge Up (compact en slim): https://www.elektroklik.nl/laadpalen/easee-charge-up/
+- Laadpaal inclusief installatie en load balancing (vanaf € 1.475 incl. btw): https://www.elektroklik.nl/laadpalen/
 - Easee Charge Max (compact, met MID-meter): https://www.elektroklik.nl/laadpalen/easee-charge-max/
 - Zaptec Go 2 (premium, MID-meter): https://www.elektroklik.nl/laadpalen/zaptec-go-2/
 - Peblar Home (vaste laadkabel van 5 of 7,5 meter, in Nederland ontwikkeld): https://www.elektroklik.nl/laadpalen/peblar-home/
