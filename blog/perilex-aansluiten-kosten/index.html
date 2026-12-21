@@ -80,6 +80,16 @@
     .auteur-blok p { margin: 0; font-size: .85rem; color: var(--text-body); }
     .auteur-blok strong { color: #fff; display: block; margin-bottom: .2rem; }
     @media (max-width: 600px) { .prijs-tabel { display: block; overflow-x: auto; font-size: .85rem; } .prijs-tabel th, .prijs-tabel td { padding: .6rem .55rem; } }
+    /* Vaste knop op mobiel naar de prijsberekening */
+    #samenstellen { scroll-margin-top: 90px; }
+    .kg-sticky { display: none; }
+    @media (max-width: 768px) {
+      .kg-sticky { display: block; position: fixed; left: 0; right: 0; bottom: 0; z-index: 950; padding: 10px 16px calc(10px + env(safe-area-inset-bottom)); background: rgba(10,22,40,.96); border-top: 1px solid rgba(20,196,180,.35); box-shadow: 0 -6px 20px rgba(0,0,0,.18); transform: translateY(110%); transition: transform .25s; }
+      .kg-sticky.zichtbaar { transform: none; }
+      .kg-sticky a { display: flex; align-items: center; justify-content: center; gap: .4rem; min-height: 48px; border-radius: 12px; background: linear-gradient(135deg, #0f9b8e, #14c4b4); color: #fff; font: 800 1.02rem 'DM Sans', sans-serif; text-decoration: none; }
+      body.kg-sticky-aan .whatsapp-btn { bottom: 86px; }
+      body.kg-sticky-aan { padding-bottom: 70px; }
+    }
   </style>
 </head>
 <body>
@@ -89,7 +99,8 @@
     <ul class="nav-links">
       <li><a href="../../" id="nav-home">Home</a></li>
       <li><a href="../../laadpalen/" id="nav-laadpalen" class="nav-laadpalen">Laadpalen</a></li>
-      <li><a href="../../diensten/" id="nav-diensten" class="active">Diensten</a></li>
+      <li><a href="../../blog/perilex-aansluiten-kosten/" id="nav-perilex" class="nav-perilex active" aria-current="page">Perilex</a></li>
+      <li><a href="../../diensten/" id="nav-diensten">Diensten</a></li>
       <li><a href="../../blog/" id="nav-blog">Blog</a></li>
       <li><a href="../../over-ons/" id="nav-overons">Over Ons</a></li>
       <li><a href="../../contact/" id="nav-contact">Contact</a></li>
@@ -102,6 +113,7 @@
   <button class="mobile-close" onclick="toggleMobileNav()">✕</button>
   <a href="../../" onclick="toggleMobileNav()">Home</a>
   <a href="../../laadpalen/" onclick="toggleMobileNav()">Laadpalen</a>
+  <a href="../../blog/perilex-aansluiten-kosten/" onclick="toggleMobileNav()">Perilex en kookgroep</a>
   <a href="../../diensten/" onclick="toggleMobileNav()">Diensten</a>
   <a href="../../blog/" onclick="toggleMobileNav()">Blog</a>
   <a href="../../over-ons/" onclick="toggleMobileNav()">Over Ons</a>
@@ -208,16 +220,35 @@
       <div class="social-links"><a href="https://www.facebook.com/people/ElektroKliknl/61563486633011/" aria-label="Facebook">f</a><a href="https://www.linkedin.com/in/elektro-klik-503481358/" aria-label="LinkedIn">in</a><a href="https://wa.me/31850600572" target="_blank" aria-label="WhatsApp">💬</a></div>
     </div>
     <div class="footer-col"><h4>Navigatie</h4><a href="../../">Home</a><a href="../../diensten/">Diensten</a><a href="../../blog/">Blog</a><a href="../../over-ons/">Over Ons</a><a href="../../contact/">Contact</a><a href="../../offerte/">Offerte aanvragen</a></div>
-    <div class="footer-col"><h4>Diensten</h4><a href="../../laadpalen/">Laadpalen</a><a href="../../meterkasten-en-elektra/">Meterkasten en elektra</a><a href="../../thuisbatterij/">Thuisbatterij</a><a href="../../alarm-en-camerasystemen/">Alarm- en camerasystemen</a></div>
+    <div class="footer-col"><h4>Diensten</h4><a href="../../laadpalen/">Laadpalen</a><a href="../../blog/perilex-aansluiten-kosten/">Perilex en kookgroep</a><a href="../../meterkasten-en-elektra/">Meterkasten en elektra</a><a href="../../thuisbatterij/">Thuisbatterij</a><a href="../../alarm-en-camerasystemen/">Alarm- en camerasystemen</a></div>
     <div class="footer-col"><h4>Contact</h4><a href="mailto:info@elektroklik.nl">info@elektroklik.nl</a><a href="tel:+31850600572">085 060 05 72</a><a href="https://wa.me/31850600572" target="_blank">WhatsApp</a><a href="../../contact/">Contactformulier</a></div>
   </div>
   <div class="footer-bottom"><span>© 2026 ElektroKlik. Alle rechten voorbehouden. · <a href="../../privacyverklaring/" style="color:inherit">Privacyverklaring</a> · <a href="#cookies" onclick="window.ekCookieInstellingen &amp;&amp; window.ekCookieInstellingen(); return false;" style="color:inherit">Cookie-instellingen</a> ⚡ Vakmanschap &amp; Kwaliteit</span></div>
 </footer>
 
+<div class="kg-sticky" id="kgSticky" aria-hidden="true"><a href="#samenstellen" tabindex="-1">Bereken mijn prijs <span aria-hidden="true">→</span></a></div>
 <a class="whatsapp-btn" href="https://wa.me/31850600572" target="_blank" aria-label="WhatsApp ElektroKlik">💬</a>
 <div class="toast" id="toast"></div>
 <script src="../../assets/kookgroep/prijs.js"></script>
 <script src="../../assets/kookgroep/configurator.js"></script>
+<script>
+  // Toon de vaste knop alleen als de prijsberekening niet in beeld is
+  (function () {
+    var bar = document.getElementById('kgSticky'), doel = document.getElementById('kookgroep');
+    if (!bar || !doel || !('IntersectionObserver' in window)) return;
+    var inBeeld = true;
+    function zet() {
+      var aan = !inBeeld && window.scrollY > 120;
+      if (bar.classList.contains('zichtbaar') === aan) return;
+      bar.classList.toggle('zichtbaar', aan);
+      bar.setAttribute('aria-hidden', aan ? 'false' : 'true');
+      bar.querySelector('a').tabIndex = aan ? 0 : -1;
+      document.body.classList.toggle('kg-sticky-aan', aan);
+    }
+    new IntersectionObserver(function (e) { inBeeld = e[0].isIntersecting; zet(); }, { threshold: 0 }).observe(doel);
+    window.addEventListener('scroll', zet, { passive: true });
+  })();
+</script>
 <script src="../../script.js"></script>
 <script src="../../consent.js" defer></script>
 </body>

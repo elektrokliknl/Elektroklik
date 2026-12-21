@@ -484,7 +484,7 @@ body.shop main { display: block; }
 .helper-q { border: 0; padding: 0; margin: 0 0 18px; min-width: 0; }
 .helper-q legend { padding: 0; }
 .shop .nav-links a { color: var(--text-body); }
-.shop .nav-links a.nav-cta, .shop .nav-links a.nav-laadpalen { color: #fff; }
+.shop .nav-links a.nav-cta, .shop .nav-links a.nav-laadpalen, .shop .nav-links a.nav-perilex { color: #fff; }
 .shop .mobile-nav a { color: #fff; }
 .shop .footer-col a, .shop .social-links a { color: var(--text-body); }
 .shop footer h4 { color: #fff; }
