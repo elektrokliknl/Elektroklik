@@ -117,7 +117,7 @@ const veld = (post, naam) => { const m = post.match(new RegExp('name="' + naam.r
     await volgende(p); await kies(p, 'kookplaatAansluiten', 'ja');
     assert.strictEqual(await prijs(p), '€ 385', 'voorbeeldberekening: 299 + 36 + 50');
     await p.click('#kg-opbouwknop'); const opb = await p.textContent('#kg-opbouw');
-    for (const t of ['Complete 2-fase kookgroep met Perilex', '€ 299', 'Extra kabel: 3 meter', '€ 36', 'Kookplaat of fornuis aansluiten, inclusief Perilex-kabel', '€ 50', '€ 385']) assert(opb.includes(t), 'prijsopbouw mist: ' + t);
+    for (const t of ['Complete 2-fase kookgroep met Perilex', '€ 299', 'Extra kabel: 3 meter', '€ 36', 'Kookplaat of fornuis aansluiten, inclusief Perilex-stekker', '€ 50', '€ 385']) assert(opb.includes(t), 'prijsopbouw mist: ' + t);
     await volgende(p); const ov = await p.textContent('.kg-overzicht');
     for (const t of ['Complete kookgroep met Perilex', '2-fase kookgroep', 'circa 8 meter', 'Kruipruimte', 'Ja', 'Waarvan 21% btw: € 66,82']) assert(ov.includes(t), 'overzicht mist: ' + t);
     // keuzes aanpassen zonder opnieuw te beginnen

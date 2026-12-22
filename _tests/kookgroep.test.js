@@ -73,7 +73,7 @@ t('D: weet niet → advies en prijs op aanvraag', () => {
   assert.strictEqual(P.advies({ hulpAansluiting: 'onbekend' }).werk, null);
   assert.strictEqual(P.bereken(C, { werk: 'weetniet', hulpAansluiting: 'onbekend' }).modus, 'opMaat');
 });
-t('kookplaat aansluiten bij complete installatie: + € 50 inclusief Perilex-kabel, één keer', () => { const r = P.bereken(C, compleet({ kookplaatAansluiten: 'ja' })); assert.strictEqual(r.min, 349); assert(r.regels.some(x => x.label === 'Kookplaat of fornuis aansluiten, inclusief Perilex-kabel' && x.min === 50)); assert.strictEqual(r.regels.filter(x => /aansluiten/i.test(x.label)).length, 1); });
+t('kookplaat aansluiten bij complete installatie: + € 50 inclusief Perilex-stekker, één keer', () => { const r = P.bereken(C, compleet({ kookplaatAansluiten: 'ja' })); assert.strictEqual(r.min, 349); assert(r.regels.some(x => x.label === 'Kookplaat of fornuis aansluiten, inclusief Perilex-stekker' && x.min === 50)); assert.strictEqual(r.regels.filter(x => /aansluiten/i.test(x.label)).length, 1); });
 t('meterkast vol of onbekend → vanaf-prijs met aandachtspunt, nooit stilzwijgend inbegrepen', () => {
   for (const v of ['nee', 'onbekend']) {
     const r = P.bereken(C, compleet({ meterkastRuimte: v }));

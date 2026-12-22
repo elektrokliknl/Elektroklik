@@ -120,7 +120,7 @@
   /* ---------- Stap: kookplaat ---------- */
   function stapKookplaat() {
     var h = '<h3 class="kg-titel" tabindex="-1">' + 'Uw kookplaat of fornuis' + '</h3>';
-    if (S.werk === 'compleet') h += pillen('kookplaatAansluiten', 'Wilt u dat wij de kookplaat of het fornuis direct aansluiten?', [['ja', 'Ja, + ' + eur(C.kookplaatAansluiten) + ' (inclusief Perilex-kabel)'], ['nee', 'Nee']]);
+    if (S.werk === 'compleet') h += pillen('kookplaatAansluiten', 'Wilt u dat wij de kookplaat of het fornuis direct aansluiten?', [['ja', 'Ja, + ' + eur(C.kookplaatAansluiten) + ' (inclusief Perilex-stekker)'], ['nee', 'Nee']]);
     else if (S.werk === 'fornuis') h += '<p class="kg-intro">Wij sluiten uw kookplaat of fornuis aan. U zorgt zelf voor een passende Perilex-stekker; die is niet inbegrepen. Hierbij gaan wij uit van een reeds aanwezig en geschikt Perilex-stopcontact.</p>';
     else h += '<p class="kg-intro">Wij sluiten uw kookplaat of fornuis aan, inclusief een passende Perilex-stekker. Hierbij gaan wij uit van een reeds aanwezig en geschikt Perilex-stopcontact.</p>';
     h += '<div class="kg-vraag"><label class="kg-label" for="kg-merk">Merk en type van uw kookplaat of fornuis <span class="kg-opt">(optioneel)</span></label>' +

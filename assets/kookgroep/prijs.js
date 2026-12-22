@@ -116,7 +116,7 @@
       else if (staat.kruipruimte === 'onbekend') { regel(gk.label + ', als er geen kruipruimte is', 0, gk.toeslag, 'Afhankelijk van uw situatie'); r.aandachtspunten.push('Onbekend of er een toegankelijke kruipruimte is: controleren (zonder kruipruimte + ' + euro(gk.toeslag) + ').'); }
       // 4. Kookplaat aansluiten
       if (!staat.kookplaatAansluiten) r.ontbreekt.push('kookplaatAansluiten');
-      else if (staat.kookplaatAansluiten === 'ja') regel('Kookplaat of fornuis aansluiten, inclusief Perilex-kabel', config.kookplaatAansluiten);
+      else if (staat.kookplaatAansluiten === 'ja') regel('Kookplaat of fornuis aansluiten, inclusief Perilex-stekker', config.kookplaatAansluiten);
       // Nog niet alle vragen beantwoord: toon een vanaf-prijs, geen schijnzekerheid
       if (r.ontbreekt.length) open = true;
     }
