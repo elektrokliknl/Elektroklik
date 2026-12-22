@@ -29,7 +29,7 @@ nav {
   display: flex; align-items: center; justify-content: space-between;
 }
 .logo { cursor: pointer; display: flex; align-items: center; }
-.site-logo-img { height: 48px; width: auto; display: block; background: white; border-radius: 6px; padding: 4px 8px; }
+.site-logo-img { height: 34px; width: auto; display: block; }
 .nav-links { display: flex; gap: .25rem; list-style: none; align-items: center; }
 .nav-links a {
   color: var(--text-body); text-decoration: none; padding: .55rem .9rem;
