@@ -38,7 +38,7 @@ const veld = (post, naam) => { const m = post.match(new RegExp('name="' + naam.r
   // 0) Pagina: configurator bovenaan, prijstabel weg, introductie met de nieuwe prijzen
   { const { ctx, p, st } = await nieuw(b, { viewport: { width: 1280, height: 900 } });
     assert(!(await p.$('.prijs-tabel')), 'oude prijstabel is weg');
-    assert(!(await p.textContent('.artikel > p')).includes('€'), 'geen prijzen in de introductie'); assert((await p.textContent('.faq-blok')).includes('€ 90') && (await p.textContent('.faq-blok')).includes('€ 60 (exclusief Perilex-kabel)'), 'prijzen in de FAQ');
+    assert(!(await p.textContent('.artikel > p')).includes('€'), 'geen prijzen in de introductie'); assert((await p.textContent('.faq-blok')).includes('€ 90') && (await p.textContent('.faq-blok')).includes('€ 60 (exclusief Perilex-stekker)'), 'prijzen in de FAQ');
     assert.strictEqual(await p.title(), 'Perilex laten aansluiten? Vanaf € 60 | ElektroKlik');
     assert.strictEqual(await prijs(p), 'Kies wat u wilt laten doen');
     assert(await p.isHidden('#kg-vorige'));
@@ -49,7 +49,7 @@ const veld = (post, naam) => { const m = post.match(new RegExp('name="' + naam.r
 
   // 1) A: alleen kookplaat aansluiten, met foto
   { const { ctx, p, st } = await nieuw(b, { viewport: { width: 1280, height: 900 } });
-    await kies(p, 'werk', 'aansluiten'); assert.strictEqual(await prijs(p), '€ 90'); assert((await p.textContent('#kg-stap')).includes('Inclusief Perilex-stekker'), 'stekker bij A');
+    await kies(p, 'werk', 'aansluiten'); assert.strictEqual(await prijs(p), '€ 90'); assert((await p.textContent('#kg-stap')).includes('Wij leveren de Perilex-stekker en sluiten uw kookplaat of fornuis voor u aan.'), 'stekker bij A');
     await volgende(p); assert((await titel(p)).includes('kookplaat'));
     assert(!(await p.$('input[name="kookplaatAansluiten"]')), 'geen extra kookplaattoeslag bij A');
     await p.fill('#kg-merk', 'Bosch PIE631FB1E'); await volgende(p);
@@ -71,17 +71,17 @@ const veld = (post, naam) => { const m = post.match(new RegExp('name="' + naam.r
     assert((await p.textContent('.kg-klaar')).includes(veld(post, 'Referentie')));
     console.log('A ok'); assert(!st.errs.length, st.errs.join()); await ctx.close(); }
 
-  // 1b) Alleen fornuis aansluiten, exclusief Perilex-kabel
+  // 1b) Aansluiten exclusief Perilex-stekker
   { const { ctx, p, st } = await nieuw(b, { viewport: { width: 1280, height: 900 } });
-    await kies(p, 'werk', 'fornuis'); assert.strictEqual(await prijs(p), '€ 60'); assert((await p.textContent('#kg-stap')).includes('Exclusief Perilex-kabel'));
-    await volgende(p); assert.strictEqual((await titel(p)).trim(), 'Uw fornuis');
-    assert((await p.textContent('#kg-stap')).includes('U zorgt zelf voor een passende Perilex-kabel met stekker; die is niet inbegrepen.'));
+    await kies(p, 'werk', 'fornuis'); assert.strictEqual(await prijs(p), '€ 60'); assert((await p.textContent('#kg-stap')).includes('Aansluiten exclusief Perilex-stekker') && (await p.textContent('#kg-stap')).includes('U heeft al een geschikte kookaansluiting én een eigen Perilex-stekker. Wij sluiten uw kookplaat of fornuis voor u aan.') && (await p.textContent('#kg-stap')).includes('Aansluiten inclusief Perilex-stekker'));
+    await volgende(p); assert.strictEqual((await titel(p)).trim(), 'Uw kookplaat of fornuis');
+    assert((await p.textContent('#kg-stap')).includes('U zorgt zelf voor een passende Perilex-stekker; die is niet inbegrepen.'));
     assert(!(await p.$('input[name="kookplaatAansluiten"]')));
     await volgende(p); await gegevens(p);
     assert(await p.$('#kgu-bestaand') && await p.$('#kgu-typeplaatje') && !(await p.$('#kgu-meterkast')), 'zelfde foto’s als bij A');
     await volgende(p); await p.waitForSelector('.kg-klaar');
     const post = st.posts[0];
-    assert.strictEqual(veld(post, 'Werkzaamheden'), 'Alleen fornuis aansluiten, exclusief Perilex-kabel');
+    assert.strictEqual(veld(post, 'Werkzaamheden'), 'Kookplaat of fornuis aansluiten, exclusief Perilex-stekker');
     assert.strictEqual(veld(post, 'Prijsindicatie incl. btw'), '€ 60');
     console.log('fornuis ok'); assert(!st.errs.length, st.errs.join()); await ctx.close(); }
 

@@ -1,6 +1,6 @@
 {
   "_uitleg": "Centrale prijzen voor de kookgroep- en Perilex-configurator op /blog/perilex-aansluiten-kosten/. Alle bedragen in euro inclusief btw. Pas alleen de getallen aan; de pagina rekent alles automatisch opnieuw uit.",
-  "versie": "2026-12-16",
+  "versie": "2026-12-22",
   "btwPercentage": 21,
   "formEndpoint": "https://formspree.io/f/xjgzdzww",
   "telefoon": "085 060 05 72",
@@ -9,7 +9,7 @@
   "whatsappLink": "https://wa.me/31850600572",
   "werk": {
     "aansluiten": { "label": "Kookplaat of fornuis aansluiten, inclusief Perilex-stekker", "prijs": 90 },
-    "fornuis": { "label": "Alleen fornuis aansluiten, exclusief Perilex-kabel", "prijs": 60 },
+    "fornuis": { "label": "Kookplaat of fornuis aansluiten, exclusief Perilex-stekker", "prijs": 60 },
     "perilex": { "label": "Perilex-stopcontact plaatsen of vervangen", "prijs": 129 }
   },
   "compleet": {

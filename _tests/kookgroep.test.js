@@ -13,13 +13,13 @@ t('A: kookplaat of fornuis aansluiten → € 90 vast, geen extra kookplaattoesl
   assert.strictEqual(r.modus, 'vast'); assert.strictEqual(r.min, 90); assert.strictEqual(r.regels.length, 1);
   assert.strictEqual(r.regels[0].label, 'Kookplaat of fornuis aansluiten, inclusief Perilex-stekker');
 });
-t('A2: alleen fornuis aansluiten → € 60 vast, exclusief Perilex-kabel', () => {
+t('A2: aansluiten exclusief Perilex-stekker → € 60 vast', () => {
   const r = P.bereken(C, { werk: 'fornuis', kookplaatAansluiten: 'ja' });
   assert.strictEqual(r.modus, 'vast'); assert.strictEqual(r.min, 60); assert.strictEqual(r.regels.length, 1);
-  assert.strictEqual(r.regels[0].label, 'Alleen fornuis aansluiten, exclusief Perilex-kabel');
-  assert(r.aandachtspunten.some(x => /zelf voor de Perilex-kabel/.test(x)));
-  assert.strictEqual(P.omschrijving(C, { werk: 'fornuis' }), 'Alleen fornuis aansluiten, exclusief Perilex-kabel');
-  assert.deepStrictEqual(P.keuzes(C, { werk: 'fornuis' })[0], ['Werkzaamheden', 'Alleen fornuis aansluiten, exclusief Perilex-kabel']);
+  assert.strictEqual(r.regels[0].label, 'Kookplaat of fornuis aansluiten, exclusief Perilex-stekker');
+  assert(r.aandachtspunten.some(x => /zelf voor de Perilex-stekker/.test(x)));
+  assert.strictEqual(P.omschrijving(C, { werk: 'fornuis' }), 'Kookplaat of fornuis aansluiten, exclusief Perilex-stekker');
+  assert.deepStrictEqual(P.keuzes(C, { werk: 'fornuis' })[0], ['Werkzaamheden', 'Kookplaat of fornuis aansluiten, exclusief Perilex-stekker']);
   assert.strictEqual(P.prijsTekst(r), '€ 60');
 });
 t('B: Perilex-stopcontact → € 129 vast', () => { const r = P.bereken(C, { werk: 'perilex' }); assert.strictEqual(r.modus, 'vast'); assert.strictEqual(r.min, 129); });

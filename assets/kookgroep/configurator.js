@@ -1,6 +1,6 @@
 /* ElektroKlik – kookgroep- en Perilex-configurator
  * Stappen per keuze:
- *   A aansluiten : werkzaamheden → kookplaat → gegevens (ook 'fornuis': alleen fornuis aansluiten, exclusief Perilex-kabel)
+ *   A aansluiten : werkzaamheden → kookplaat → gegevens (ook 'fornuis': aansluiten exclusief Perilex-stekker)
  *   B perilex    : werkzaamheden → gegevens
  *   C compleet   : werkzaamheden → aansluiting → afstand → kruipruimte → kookplaat → gegevens
  *   D weetniet   : werkzaamheden → uw situatie → (advies: verder als A, B of C, of offerte op maat) → gegevens
@@ -58,8 +58,8 @@
   function stapWerk() {
     return '<h3 class="kg-titel" tabindex="-1">Wat wilt u laten doen?</h3>' +
       kaarten('werk', 'Kies wat het best bij uw situatie past', [
-        { id: 'aansluiten', titel: 'Kookplaat of fornuis aansluiten', tekst: 'U heeft al een geschikte kookaansluiting en wilt uw apparaat laten aansluiten. Inclusief Perilex-stekker.', prijs: eur(C.werk.aansluiten.prijs) + ' incl. btw' },
-        { id: 'fornuis', titel: 'Alleen fornuis aansluiten', tekst: 'U heeft al een geschikte kookaansluiting en zelf een Perilex-kabel met stekker. Exclusief Perilex-kabel.', prijs: eur(C.werk.fornuis.prijs) + ' incl. btw' },
+        { id: 'aansluiten', titel: 'Aansluiten inclusief Perilex-stekker', tekst: 'U heeft al een geschikte kookaansluiting. Wij leveren de Perilex-stekker en sluiten uw kookplaat of fornuis voor u aan.', prijs: eur(C.werk.aansluiten.prijs) + ' incl. btw' },
+        { id: 'fornuis', titel: 'Aansluiten exclusief Perilex-stekker', tekst: 'U heeft al een geschikte kookaansluiting én een eigen Perilex-stekker. Wij sluiten uw kookplaat of fornuis voor u aan.', prijs: eur(C.werk.fornuis.prijs) + ' incl. btw' },
         { id: 'perilex', titel: 'Perilex-stopcontact plaatsen of vervangen', tekst: 'De juiste groep en kabel zijn er al, alleen het Perilex-stopcontact moet worden geplaatst of vervangen.', prijs: eur(C.werk.perilex.prijs) + ' incl. btw' },
         { id: 'compleet', titel: 'Complete kookgroep met Perilex', tekst: 'Een nieuwe aansluiting vanuit de meterkast naar de keuken.', prijs: 'Vanaf ' + eur(C.compleet['1fase'].prijs) + ' incl. btw' },
         { id: 'weetniet', titel: 'Ik weet niet precies wat ik nodig heb', tekst: 'Beantwoord een paar eenvoudige vragen, dan helpen wij u kiezen.', prijs: 'Wij helpen u kiezen' }
@@ -119,9 +119,9 @@
   }
   /* ---------- Stap: kookplaat ---------- */
   function stapKookplaat() {
-    var h = '<h3 class="kg-titel" tabindex="-1">' + (S.werk === 'fornuis' ? 'Uw fornuis' : 'Uw kookplaat of fornuis') + '</h3>';
+    var h = '<h3 class="kg-titel" tabindex="-1">' + 'Uw kookplaat of fornuis' + '</h3>';
     if (S.werk === 'compleet') h += pillen('kookplaatAansluiten', 'Wilt u dat wij de kookplaat of het fornuis direct aansluiten?', [['ja', 'Ja, + ' + eur(C.kookplaatAansluiten) + ' (inclusief Perilex-kabel)'], ['nee', 'Nee']]);
-    else if (S.werk === 'fornuis') h += '<p class="kg-intro">Wij sluiten uw fornuis aan. U zorgt zelf voor een passende Perilex-kabel met stekker; die is niet inbegrepen. Hierbij gaan wij uit van een reeds aanwezig en geschikt Perilex-stopcontact.</p>';
+    else if (S.werk === 'fornuis') h += '<p class="kg-intro">Wij sluiten uw kookplaat of fornuis aan. U zorgt zelf voor een passende Perilex-stekker; die is niet inbegrepen. Hierbij gaan wij uit van een reeds aanwezig en geschikt Perilex-stopcontact.</p>';
     else h += '<p class="kg-intro">Wij sluiten uw kookplaat of fornuis aan, inclusief een passende Perilex-stekker. Hierbij gaan wij uit van een reeds aanwezig en geschikt Perilex-stopcontact.</p>';
     h += '<div class="kg-vraag"><label class="kg-label" for="kg-merk">Merk en type van uw kookplaat of fornuis <span class="kg-opt">(optioneel)</span></label>' +
       '<input class="kg-invoer" type="text" id="kg-merk" maxlength="120" value="' + esc(S.merkModel) + '" placeholder="Bijv. Bosch PIE631FB1E">' +

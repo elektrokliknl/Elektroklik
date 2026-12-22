@@ -56,7 +56,7 @@
     if (staat.werk === 'fornuis') {
       var fo = config.werk.fornuis; regel(fo.label, fo.prijs);
       r.aandachtspunten.push('Wij gaan uit van een bestaande, geschikte kookaansluiting. Die controleren wij bij het aansluiten.');
-      r.aandachtspunten.push('De klant zorgt zelf voor de Perilex-kabel met stekker.');
+      r.aandachtspunten.push('De klant zorgt zelf voor de Perilex-stekker.');
     }
     if (staat.werk === 'perilex') {
       var p = config.werk.perilex; regel(p.label, p.prijs);
