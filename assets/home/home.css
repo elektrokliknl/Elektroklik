@@ -1,0 +1,131 @@
+/* Homepage: rustige opbouw met echt werk, diensten en de online prijsberekening verderop.
+   Bouwt voort op style.css; alleen voor de homepage geladen. */
+
+.hp4-wrap { max-width: 1200px; margin: 0 auto; padding: 0 2rem; }
+
+/* ---------- Hero ---------- */
+.hp4-hero .hero-content { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 4.5rem; padding: 132px 2rem 96px; max-width: 1280px; }
+body .hp4-hero .hero-sub { margin-bottom: 2.2rem; }
+.hp4-ctas { display: flex; flex-wrap: wrap; gap: .8rem; margin-bottom: 1.6rem; }
+.hp4-btn { display: inline-flex; align-items: center; justify-content: center; gap: .5rem; padding: 1rem 1.6rem; border-radius: 14px; font-weight: 800; font-size: 1rem; text-decoration: none; transition: background .2s, border-color .2s, transform .2s; }
+.hp4-btn-1 { background: #0b8f80; color: #fff; box-shadow: 0 10px 24px rgba(11,143,128,.25); }
+.hp4-btn-1:hover { background: #097a6d; }
+.hp4-btn-1 span { transition: transform .2s; }
+.hp4-btn-1:hover span { transform: translateX(3px); }
+.hp4-btn-2 { background: #fff; color: #0a1628; border: 1.5px solid #cfe3df; }
+.hp4-btn-2:hover { border-color: #0b8f80; color: #0b8f80; }
+.hp4-btn:focus-visible { outline: 3px solid #14c4b4; outline-offset: 3px; }
+.hp4-review { display: flex; flex-wrap: wrap; align-items: center; gap: .45rem; color: #475569; font-size: .92rem; }
+.hp4-review b { color: #0a1628; font-weight: 800; }
+.hp4-dot { width: 4px; height: 4px; border-radius: 50%; background: #9fb3ae; margin: 0 .35rem; }
+
+/* Fotocollage van eigen werk */
+.hp4-beeld { position: relative; display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); grid-template-rows: minmax(0, 1fr) minmax(0, 1fr); gap: 14px; height: 520px; }
+.hp4-beeld::before { content: ""; position: absolute; inset: 34px -22px -22px 34px; border-radius: 30px; background: linear-gradient(135deg, #0e9a86, #22bf83); opacity: .9; z-index: 0; }
+.hp4-beeld img { min-height: 0; position: relative; z-index: 1; width: 100%; height: 100%; object-fit: cover; border-radius: 22px; box-shadow: 0 24px 50px rgba(10,22,40,.16); display: block; }
+.hp4-f1 { grid-row: 1 / 3; object-position: 50% 35%; }
+.hp4-f2 { object-position: 50% 40%; }
+.hp4-f3 { object-position: 50% 45%; }
+
+/* ---------- Vertrouwen ---------- */
+body .hp4-trust { background: #fff; border-top: 1px solid #e6eeec; border-bottom: 1px solid #e6eeec; padding: 1.4rem 2rem; }
+body .hp4-trust .trust-inner { max-width: 1200px; }
+body .hp4-trust .trust-item div { width: 44px; height: 44px; border-radius: 12px; display: grid; place-items: center; background: #e7f6f3; color: #0b8f80; }
+body .hp4-trust .trust-item svg { width: 22px; height: 22px; }
+body .hp4-trust .trust-item strong { color: #0a1628; font-size: .98rem; }
+body .hp4-trust .trust-item span { color: #64748b; }
+
+/* ---------- Algemene sectie-opmaak ---------- */
+.hp4-sectie { padding: 104px 0; background: #f7faf9; }
+.hp4-kop { max-width: 720px; margin-bottom: 3rem; }
+.hp4-sectie .section-label, .hp4-prijs .section-label { color: #0b7f75; }
+.hp4-sectie h2, .hp4-prijs h2 { font-size: clamp(2rem, 3.4vw, 2.9rem); font-weight: 900; letter-spacing: -.8px; line-height: 1.1; color: #0a1628; text-wrap: balance; }
+.hp4-sectie h2 span { color: #0b8f80; }
+.hp4-kop p { color: #475569; line-height: 1.7; margin-top: 1rem; }
+
+/* ---------- Diensten met foto ---------- */
+.hp4-diensten { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.5rem; }
+.hp4-dienst { display: flex; flex-direction: column; background: #fff; border: 1px solid #e3ecea; border-radius: 20px; overflow: hidden; text-decoration: none; color: inherit; box-shadow: 0 2px 6px rgba(10,22,40,.04); transition: transform .25s, box-shadow .25s; }
+.hp4-dienst:hover { transform: translateY(-4px); box-shadow: 0 20px 44px rgba(10,22,40,.10); }
+.hp4-dienst:focus-visible { outline: 3px solid #14c4b4; outline-offset: 3px; }
+.hp4-dienst img { width: 100%; height: 220px; flex: none; object-fit: cover; display: block; }
+.hp4-dienst > div { display: flex; flex-direction: column; gap: .6rem; padding: 1.4rem 1.5rem 1.5rem; flex: 1; }
+.hp4-dienst h3 { font-size: 1.2rem; font-weight: 800; color: #0a1628; }
+.hp4-dienst p { color: #475569; font-size: .94rem; line-height: 1.65; flex: 1; }
+.hp4-dienst p strong { color: #0a1628; }
+.hp4-tag { align-self: flex-start; margin-top: .4rem; font-size: .78rem; font-weight: 800; letter-spacing: .3px; padding: .35rem .7rem; border-radius: 999px; background: #f1f5f9; color: #475569; }
+.hp4-tag-online { background: #e7f6f3; color: #0b7f75; }
+
+/* ---------- Online prijs berekenen ---------- */
+.hp4-prijs { position: relative; padding: 104px 0; background: linear-gradient(135deg, #0a6d7c 0%, #0e9a86 50%, #22bf83 100%); overflow: hidden; }
+.hp4-prijs::before { content: ""; position: absolute; inset: 0; background: radial-gradient(circle at 85% 10%, rgba(255,255,255,.16), rgba(255,255,255,0) 40%); pointer-events: none; }
+.hp4-prijs-in { position: relative; display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); gap: 4rem; align-items: center; }
+.hp4-prijs .section-label { color: #d7fff6; }
+.hp4-prijs h2 { color: #fff; }
+.hp4-prijs h2 span { color: #05344a; }
+.hp4-prijs-tekst > p { color: rgba(255,255,255,.92); line-height: 1.7; margin: 1rem 0 1.6rem; }
+.hp4-punten { list-style: none; display: grid; gap: .7rem; }
+.hp4-punten li { display: flex; gap: .65rem; align-items: flex-start; color: #fff; font-weight: 600; line-height: 1.45; }
+.hp4-punten svg { flex: none; width: 22px; height: 22px; padding: 3px; border-radius: 50%; background: rgba(255,255,255,.2); color: #fff; margin-top: 1px; }
+.hp4-prijs .hk { max-width: none; border: 0; box-shadow: 0 30px 70px rgba(5,52,74,.28); }
+.hk-merken { display: block; font-style: normal; font-weight: 700; color: #0b7f75; margin-top: .15rem; }
+
+/* ---------- Recent werk en reviews: iets meer lucht ---------- */
+body .werk-sectie { padding-top: 104px; }
+
+/* ---------- Over ElektroKlik ---------- */
+.hp4-over { background: #fff; }
+.hp4-over-in { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); gap: 4.5rem; align-items: center; }
+.hp4-over-beeld { position: relative; margin: 0; height: 460px; border-radius: 28px; background: linear-gradient(135deg, #0a6d7c 0%, #0e9a86 50%, #22bf83 100%); overflow: hidden; display: flex; justify-content: center; align-items: flex-end; }
+.hp4-over-beeld img { height: 96%; width: auto; display: block; }
+.hp4-over-tekst > p { color: #475569; line-height: 1.75; margin: 1.1rem 0 1.5rem; }
+.hp4-punten-donker li { color: #0a1628; font-weight: 600; }
+.hp4-punten-donker svg { background: #e7f6f3; color: #0b8f80; }
+.hp4-link { display: inline-flex; gap: .4rem; margin-top: 1.8rem; color: #0b8f80; font-weight: 800; text-decoration: none; }
+.hp4-link:hover { text-decoration: underline; }
+
+/* ---------- Tablet ---------- */
+@media (max-width: 1024px) {
+  .hp4-hero .hero-content { gap: 2.5rem; }
+  .hp4-beeld { height: 440px; }
+  .hp4-diensten { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .hp4-prijs-in, .hp4-over-in { grid-template-columns: 1fr; gap: 2.5rem; }
+  .hp4-over-beeld { height: 380px; max-width: 520px; }
+}
+@media (max-width: 900px) {
+  .hp4-hero .hero-content { grid-template-columns: 1fr; }
+}
+
+/* ---------- Mobiel ---------- */
+@media (max-width: 640px) {
+  .hp4-wrap { padding: 0 1rem; }
+  .hp4-hero .hero-content { padding: 96px 1rem 40px; gap: 1.8rem; }
+  .hp4-ctas { flex-direction: column; gap: .6rem; margin-bottom: 1.1rem; }
+  .hp4-btn { width: 100%; padding: .95rem 1.2rem; }
+  .hp4-review { font-size: .84rem; gap: .3rem; }
+  .hp4-dot { display: none; }
+  .hp4-review .hp4-tijd { flex-basis: 100%; }
+  .hp4-beeld { height: 240px; gap: 10px; grid-template-columns: 1.3fr 1fr; }
+  .hp4-beeld::before { inset: 20px -10px -12px 20px; border-radius: 22px; }
+  .hp4-beeld img { border-radius: 16px; }
+  body .hp4-trust { padding: .6rem 1rem; }
+  body .hp4-trust .trust-inner { grid-template-columns: 1fr 1fr; gap: .2rem; }
+  body .hp4-trust .trust-item { padding: .6rem .2rem; column-gap: .6rem; align-content: center; }
+  body .hp4-trust .trust-item strong { align-self: end; }
+  body .hp4-trust .trust-item span { align-self: start; }
+  body .hp4-trust .trust-item div { width: 36px; height: 36px; border-radius: 10px; }
+  body .hp4-trust .trust-item svg { width: 19px; height: 19px; }
+  body .hp4-trust .trust-item strong { font-size: .84rem; line-height: 1.25; }
+  body .hp4-trust .trust-item span { font-size: .74rem; }
+  .hp4-sectie, .hp4-prijs { padding: 64px 0; }
+  .hp4-kop { margin-bottom: 2rem; }
+  .hp4-diensten { grid-template-columns: 1fr; gap: 1rem; }
+  .hp4-dienst { flex-direction: row; }
+  .hp4-dienst img { width: 108px; height: auto; align-self: stretch; }
+  .hp4-dienst > div { padding: 1rem 1rem 1.05rem; gap: .4rem; }
+  .hp4-dienst h3 { font-size: 1.04rem; }
+  .hp4-dienst p { font-size: .86rem; line-height: 1.5; }
+  .hp4-tag { margin-top: .2rem; font-size: .72rem; }
+  body .werk-sectie { padding-top: 64px; }
+  .hp4-over-beeld { height: 320px; }
+}
