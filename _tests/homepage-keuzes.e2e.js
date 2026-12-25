@@ -50,7 +50,7 @@ function paginas(dir, uit = []) {
   assert(await p.$('#homeFunnelForm'), 'algemeen offerteformulier blijft op de homepage');
   assert.deepStrictEqual(await p.$$eval('.hp4-dienst', l => l.map(a => [a.querySelector('h3').textContent, a.getAttribute('href')])), [
     ['Laadpalen', 'laadpalen/'], ['Perilex en kookgroepen', 'blog/perilex-aansluiten-kosten/'], ["Videodeurbellen en beltrafo's", 'videodeurbel-installeren/'],
-    ['Meterkasten en elektra', 'meterkasten-en-elektra/'], ['Alarm- en camerasystemen', 'alarm-en-camerasystemen/'], ['Thuisbatterijen', 'thuisbatterij/'],
+    ['Meterkasten en elektra', 'offerte/?dienst=groepenkast'], ['Alarm- en camerasystemen', 'alarm-en-camerasystemen/'], ['Thuisbatterijen', 'thuisbatterij/'],
   ], 'zes aanklikbare dienstkaarten');
   assert.deepStrictEqual(await p.$$eval('.hp4-hero .hp4-btn', l => l.map(a => a.getAttribute('href'))), ['#offerte-aanvragen', '#prijs-berekenen'], 'knoppen bovenaan');
   assert(await p.$('#offerte-aanvragen #homeFunnelForm') && await p.$('#prijs-berekenen'), 'ankers van de knoppen bestaan');

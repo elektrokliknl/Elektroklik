@@ -597,7 +597,7 @@
         <div><h3>Videodeurbellen en beltrafo's</h3><p>Laat uw Ring, eufy of Google Nest deurbel aansluiten. Ook voor het plaatsen of vervangen van een beltrafo. Bereken online direct uw prijs, vanaf <strong data-db-min>€ 60</strong>.</p>
         <span class="hp4-tag hp4-tag-online">Direct prijs berekenen</span></div>
       </a>
-      <a class="hp4-dienst" href="meterkasten-en-elektra/">
+      <a class="hp4-dienst" href="offerte/?dienst=groepenkast">
         <img src="img/home/dienst-meterkast-voor-na.webp" alt="Meterkast voor en na vervanging van de groepenkast" loading="lazy" width="800" height="500">
         <div><h3>Meterkasten en elektra</h3><p>Meterkast vervangen of uitbreiden, extra groep aanleggen, kookgroep, Perilex-aansluiting, stopcontacten en verlichting.</p>
         <span class="hp4-tag">Offerte op maat</span></div>
@@ -1122,6 +1122,15 @@
                   <label class="hf-radio-pil"><input type="radio" name="hf_gk_extra_kabel" value="Weet niet"><span>Weet ik niet</span></label>
                 </div>
               </div>
+              <div class="hf-veld hf-fotos" data-dienst="groepenkast">
+                <span class="hf-groep-label">Foto’s van uw meterkast (optioneel)</span>
+                <p class="hf-fotos-uitleg">Met een foto kunnen wij beter inschatten wat er nodig is. Maak bij voorkeur een duidelijke foto waarop de volledige meterkast zichtbaar is. U hoeft niets open te schroeven.</p>
+                <ul class="hf-fotos-lijst"></ul>
+                <input type="file" id="hf-gk-fotos" class="hf-fotos-input" accept="image/*,.heic,.heif" multiple>
+                <label for="hf-gk-fotos" class="hf-fotos-knop"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg><span>Kies of maak een foto</span></label>
+                <p class="hf-fotos-noot">JPG, PNG of HEIC, maximaal 20 MB per foto, maximaal 5 foto’s.</p>
+                <p class="hf-fotos-melding" role="alert" hidden></p>
+              </div>
             </div>
 
             <!-- Beveiliging vragen -->
@@ -1329,6 +1338,7 @@
 <div class="toast" id="toast"></div>
 
 <script src="script.js"></script>
+<script src="assets/offerte-fotos.js" defer></script>
 <script>
 (function(){
   'use strict';
@@ -1517,6 +1527,7 @@
   document.getElementById('homeFunnelForm').addEventListener('submit', function(e){
     e.preventDefault();
     if (!hfValideer(3)) return;
+    if (window.EKOfferteFotos && EKOfferteFotos.bezig()) { showToast('Een moment, uw foto’s worden nog verwerkt.'); return; }
     var btn = document.getElementById('hf-submit');
     var t = document.getElementById('hf-btn-tekst');
     var l = document.getElementById('hf-btn-laad');
@@ -1529,9 +1540,9 @@
     data.append('_subject', 'Offerte aanvraag homepage – ' + (document.getElementById('hf-naam').value || ''));
     data.append('Cookies', (function(){var v=null;try{v=localStorage.getItem('ek_consent_v1');}catch(e){}return v==='granted'?'Toegestaan (Google kon deze aanvraag meten)':(v==='denied'?'Geweigerd: alleen noodzakelijk (Google kon deze aanvraag niet meten)':'Geen keuze gemaakt (Google kon deze aanvraag niet meten)');})());
 
-    fetch('https://formspree.io/f/xjgzdzww', {
+    (window.EKOfferteFotos ? EKOfferteFotos.verstuur('https://formspree.io/f/xjgzdzww', data) : fetch('https://formspree.io/f/xjgzdzww', {
       method:'POST', body: data, headers:{'Accept':'application/json'}
-    }).then(function(r){
+    })).then(function(r){
       if(r.ok){
         form.style.display='none';
         document.querySelector('.hf-voortgang').style.display='none';
