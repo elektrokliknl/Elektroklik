@@ -134,3 +134,21 @@ body .werk-sectie { padding-top: 104px; }
 /* Twee alinea's in Over ElektroKlik */
 .hp4-over-tekst > p + p { margin-top: -.6rem; }
 .hf-sectie .hp4-intro { margin-bottom: .9rem; }
+
+/* Storingen: brede balk onder de dienstkaarten, naar het offerteformulier */
+.hp4-storing { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 1.2rem; margin-top: 1.5rem; padding: 1.3rem 1.5rem; background: #fff; border: 1px solid #e3ecea; border-radius: 20px; text-decoration: none; color: inherit; box-shadow: 0 2px 6px rgba(10,22,40,.04); transition: box-shadow .25s, transform .25s; }
+.hp4-storing:hover { transform: translateY(-2px); box-shadow: 0 16px 36px rgba(10,22,40,.09); }
+.hp4-storing:focus-visible { outline: 3px solid #14c4b4; outline-offset: 3px; }
+.hp4-storing-ikoon { width: 48px; height: 48px; border-radius: 14px; display: grid; place-items: center; background: #fff4e0; color: #d98a00; }
+.hp4-storing-ikoon svg { width: 24px; height: 24px; }
+.hp4-storing-tekst h3 { font-size: 1.2rem; font-weight: 800; color: #0a1628; margin-bottom: .2rem; }
+.hp4-storing-tekst > span { color: #475569; font-size: .94rem; line-height: 1.55; }
+.hp4-storing-knop { white-space: nowrap; padding: .75rem 1.1rem; border-radius: 12px; background: #0b8f80; color: #fff; font-weight: 800; font-size: .9rem; }
+.hp4-storing:hover .hp4-storing-knop { background: #097a6d; }
+@media (max-width: 640px) {
+  .hp4-storing { grid-template-columns: auto minmax(0, 1fr); gap: .5rem .9rem; margin-top: 1rem; padding: 1rem; align-items: start; }
+  .hp4-storing-ikoon { width: 42px; height: 42px; border-radius: 12px; }
+  .hp4-storing-tekst h3 { font-size: 1.04rem; }
+  .hp4-storing-tekst > span { font-size: .86rem; }
+  .hp4-storing-knop { grid-column: 2; justify-self: start; padding: .6rem .95rem; font-size: .86rem; }
+}

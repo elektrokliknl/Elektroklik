@@ -54,6 +54,7 @@ function paginas(dir, uit = []) {
   ], 'zes aanklikbare dienstkaarten');
   assert.deepStrictEqual(await p.$$eval('.hp4-hero .hp4-btn', l => l.map(a => a.getAttribute('href'))), ['#offerte-aanvragen', '#prijs-berekenen'], 'knoppen bovenaan');
   assert(await p.$('#offerte-aanvragen #homeFunnelForm') && await p.$('#prijs-berekenen'), 'ankers van de knoppen bestaan');
+  assert.strictEqual(await p.$eval('.hp4-storing', a => a.getAttribute('href')), 'offerte/?dienst=storing', 'storingen naar het offerteformulier');
   const db = JSON.parse(fs.readFileSync(path.join(ROOT, 'assets/deurbel/config.json'), 'utf8'));
   const minDb = Math.min(...Object.entries(db.tarieven).filter(([k]) => k !== 'storingKwartier').map(([, v]) => v.prijs));
   assert(tekst.includes('vanaf € ' + minDb), 'laagste videodeurbelprijs');
@@ -70,6 +71,9 @@ function paginas(dir, uit = []) {
   assert(await p.$eval('input[name=hf_gk_werk][value="Meterkast vervangen"]', i => i.checked));
   assert(!(await p.$eval('#hf-vragen-groepenkast', e => e.classList.contains('hf-verborgen'))), 'meterkastvragen zichtbaar');
   await p.click('#hf-stap2 .hf-terug'); assert(await p.$eval('input[name=hf_dienst][value=groepenkast]', i => i.checked), 'terug naar stap 1 houdt de keuze');
+  await p.goto(BASE + '/'); await p.click('.hp4-storing'); await p.waitForURL('**/offerte/?dienst=storing'); await p.waitForSelector('#hf-stap2:not(.hf-verborgen)');
+  assert(await p.$eval('input[name=hf_dienst][value=storing]', i => i.checked), 'storing vooraf gekozen');
+  assert(!(await p.$eval('#hf-vragen-storing', e => e.classList.contains('hf-verborgen'))), 'storingsuitleg zichtbaar');
   await p.goto(BASE + '/offerte/'); await p.waitForSelector('#hf-stap1:not(.hf-verborgen)');
   assert(!(await p.$('input[name=hf_dienst]:checked')), 'zonder parameter niets vooraf gekozen');
 
