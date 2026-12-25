@@ -462,7 +462,7 @@
       <li><a href="../" id="nav-home">Home</a></li>
       <li><a href="../laadpalen/" id="nav-laadpalen" class="nav-laadpalen">Laadpalen</a></li>
       <li><a href="../blog/perilex-aansluiten-kosten/" id="nav-perilex" class="nav-perilex">Perilex</a></li>
-      <li><a href="../blog/video-deurbel-installeren/" id="nav-deurbel" class="nav-deurbel">Videodeurbel</a></li>
+      <li><a href="../videodeurbel-installeren/" id="nav-deurbel" class="nav-deurbel">Videodeurbel</a></li>
       <li><a href="../over-ons/" id="nav-overons">Over Ons</a></li>
       <li><a href="../contact/" id="nav-contact">Contact</a></li>
       <li><a href="../blog/" id="nav-blog">Blog</a></li>
@@ -476,7 +476,7 @@
   <a href="../" onclick="toggleMobileNav()">Home</a>
   <a href="../laadpalen/" onclick="toggleMobileNav()">Laadpalen</a>
   <a href="../blog/perilex-aansluiten-kosten/" onclick="toggleMobileNav()">Perilex en kookgroep</a>
-  <a href="../blog/video-deurbel-installeren/" onclick="toggleMobileNav()">Videodeurbel</a>
+  <a href="../videodeurbel-installeren/" onclick="toggleMobileNav()">Videodeurbel</a>
   <a href="../meterkasten-en-elektra/" onclick="toggleMobileNav()">Meterkasten en elektra</a>
   <a href="../thuisbatterij/" onclick="toggleMobileNav()">Thuisbatterij</a>
   <a href="../alarm-en-camerasystemen/" onclick="toggleMobileNav()">Alarm- en camerasystemen</a>
@@ -859,7 +859,7 @@
       <div class="social-links"><a href="https://www.facebook.com/people/ElektroKliknl/61563486633011/" aria-label="Facebook">f</a><a href="https://www.linkedin.com/in/elektro-klik-503481358/" aria-label="LinkedIn">in</a><a href="https://wa.me/31850600572" target="_blank" aria-label="WhatsApp">💬</a></div>
     </div>
     <div class="footer-col"><h4>Navigatie</h4><a href="../">Home</a><a href="../diensten/">Diensten</a><a href="../blog/">Blog</a><a href="../over-ons/">Over Ons</a><a href="../contact/">Contact</a><a href="../offerte/">Offerte aanvragen</a></div>
-    <div class="footer-col"><h4>Diensten</h4><a href="../laadpalen/">Laadpalen</a><a href="../blog/perilex-aansluiten-kosten/">Perilex en kookgroep</a><a href="../blog/video-deurbel-installeren/">Videodeurbel</a><a href="../meterkasten-en-elektra/">Meterkasten en elektra</a><a href="../thuisbatterij/">Thuisbatterij</a><a href="../alarm-en-camerasystemen/">Alarm- en camerasystemen</a></div>
+    <div class="footer-col"><h4>Diensten</h4><a href="../laadpalen/">Laadpalen</a><a href="../blog/perilex-aansluiten-kosten/">Perilex en kookgroep</a><a href="../videodeurbel-installeren/">Videodeurbel</a><a href="../meterkasten-en-elektra/">Meterkasten en elektra</a><a href="../thuisbatterij/">Thuisbatterij</a><a href="../alarm-en-camerasystemen/">Alarm- en camerasystemen</a></div>
     <div class="footer-col"><h4>Contact</h4><a href="mailto:info@elektroklik.nl">info@elektroklik.nl</a><a href="tel:+31850600572">085 060 05 72</a><a href="https://wa.me/31850600572" target="_blank">WhatsApp</a><a href="../contact/">Contactformulier</a></div>
   </div>
   <div class="footer-bottom"><span>© 2026 ElektroKlik. Alle rechten voorbehouden. · <a href="../privacyverklaring/" style="color:inherit">Privacyverklaring</a> · <a href="#cookies" onclick="window.ekCookieInstellingen &amp;&amp; window.ekCookieInstellingen(); return false;" style="color:inherit">Cookie-instellingen</a> ⚡ Vakmanschap &amp; Kwaliteit</span></div>
@@ -867,6 +867,29 @@
 
 <a class="whatsapp-btn" href="https://wa.me/31850600572" target="_blank" aria-label="WhatsApp ElektroKlik">💬</a>
 <div class="toast" id="toast"></div>
+<script>
+  /* Kiest een bezoeker in het offerteformulier voor een videodeurbel, dan gaat hij direct naar de videodeurbelcalculator.
+     Al ingevulde contactgegevens gaan mee (alleen in de browser van de bezoeker, via localStorage). */
+  (function () {
+    var BASE = '../';
+    document.addEventListener('change', function (e) {
+      var t = e.target; if (!t || t.name !== 'hf_bev_type' || t.value !== 'Video-deurbel' || !t.checked) return;
+      var w = function (id) { var el = document.getElementById(id); return el ? el.value.trim() : ''; };
+      var naam = w('hf-naam').split(/\s+/), d = null;
+      try { d = JSON.parse(localStorage.getItem('ek_deurbel_v1') || 'null'); } catch (er) {}
+      d = d && d.s ? d : { s: {}, g: {}, stap: 'werk', bezocht: { werk: true } };
+      var g = { voornaam: naam[0] || '', achternaam: naam.slice(1).join(' '), email: w('hf-email'), telefoon: w('hf-tel'), postcode: w('hf-postcode'), huisnummer: w('hf-huisnummer') };
+      Object.keys(g).forEach(function (k) { if (g[k]) d.g[k] = g[k]; });
+      d.t = Date.now();
+      try { localStorage.setItem('ek_deurbel_v1', JSON.stringify(d)); } catch (er) {}
+      try { if (typeof gtag === 'function') gtag('event', 'doorbell_redirect_offerteformulier'); } catch (er) {}
+      var m = document.createElement('p'); m.className = 'hf-sub'; m.setAttribute('role', 'status'); m.id = 'hf-db-door';
+      m.textContent = 'Voor een videodeurbel kunt u direct online uw prijs berekenen. U gaat nu naar onze videodeurbelcalculator…';
+      var rij = t.closest('.hf-veld'); if (rij && !document.getElementById('hf-db-door')) rij.appendChild(m);
+      setTimeout(function () { location.href = BASE + 'videodeurbel-installeren/#samenstellen'; }, 700);
+    });
+  })();
+</script>
 <script src="../script.js"></script>
 <script>
 (function(){

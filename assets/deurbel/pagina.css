@@ -1,0 +1,121 @@
+/* ElektroKlik – pagina /videodeurbel-installeren/ (lichte huisstijl zoals de Perilex-pagina) */
+.artikel { max-width: 780px; margin: 0 auto; padding: 60px 2rem 90px; }
+.artikel h1 { font-size: clamp(1.8rem, 4vw, 2.6rem); font-weight: 900; letter-spacing: -1px; line-height: 1.12; margin-bottom: .9rem; }
+.artikel h1 span, .artikel h2 span { color: var(--electric); }
+.artikel h2 { font-size: 1.4rem; margin: 2.8rem 0 .9rem; line-height: 1.25; }
+.artikel h3 { font-size: 1.08rem; margin: 0 0 .5rem; color: #0f1b2d; }
+.artikel p { color: var(--text-body); line-height: 1.75; margin-bottom: 1rem; font-size: .96rem; }
+.artikel a:not([class]) { color: var(--electric); }
+body:not(.shop) main > .artikel.db-pagina:first-child { padding-top: 104px; }
+
+/* Bovenkant: compact, zodat de configurator snel in beeld is */
+.db-kruimel { font-size: .8rem; color: var(--gray-mid); margin-bottom: .55rem; }
+.db-kruimel a { color: var(--gray-mid); text-decoration: none; }
+.db-kruimel a:hover { color: var(--electric); text-decoration: underline; }
+.db-sub { display: inline-block; margin: 0 0 .6rem !important; font-size: .78rem !important; font-weight: 700; letter-spacing: 1.2px; text-transform: uppercase; color: #0b7f75 !important; line-height: 1.4 !important; }
+.artikel .db-lead { font-size: 1rem; margin-bottom: .55rem; }
+.db-voordelen { list-style: none; margin: 1rem 0 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: .45rem 1.2rem; }
+.db-voordelen li { position: relative; padding-left: 1.7rem; font-size: .92rem; font-weight: 600; color: #0f1b2d; line-height: 1.45; }
+.db-voordelen li::before { content: ""; position: absolute; left: 0; top: .1rem; width: 1.15rem; height: 1.15rem; border-radius: 50%; background: #0b8f80 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='m4 8.3 2.6 2.5L12 5.4' fill='none' stroke='%23fff' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/.8rem no-repeat; }
+#samenstellen { scroll-margin-top: 84px; margin-top: 1.9rem; }
+.artikel .db-onder { margin-bottom: 1rem; }
+
+/* Prijstabel */
+.prijs-tabel { width: 100%; border-collapse: collapse; margin: 1.2rem 0 1rem; font-size: .92rem; background: #fff; border-radius: 14px; overflow: hidden; box-shadow: 0 6px 20px rgba(15,27,45,.06); }
+.prijs-tabel th, .prijs-tabel td { padding: .78rem 1rem; text-align: left; border-bottom: 1px solid var(--border); vertical-align: top; }
+.prijs-tabel th { font-family: 'Exo 2', sans-serif; font-weight: 800; }
+.prijs-tabel td { color: var(--text-body); }
+.prijs-tabel td:last-child, .prijs-tabel th:last-child { text-align: right; white-space: nowrap; font-weight: 700; color: #0f1b2d; }
+.prijs-tabel tr:last-child td { border-bottom: 0; }
+.artikel .db-klein { font-size: .84rem; line-height: 1.6; color: var(--gray-mid); }
+.db-knop { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; text-decoration: none; }
+.db-knop-licht { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: .85rem 1.4rem; border-radius: 10px; border: 1.5px solid #0b7f75; color: #0b7f75; background: #fff; font-weight: 700; text-decoration: none; }
+.db-knop-licht:hover { background: #e7f6f3; }
+
+/* Werkzaamheden */
+.db-werk { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.db-werkkaart { background: #fff; border: 1px solid var(--border); border-radius: 16px; padding: 1.2rem 1.25rem; box-shadow: 0 6px 20px rgba(15,27,45,.05); }
+.db-werkkaart:first-child { grid-column: 1 / -1; }
+.db-werkkaart p { font-size: .92rem; margin-bottom: .6rem; }
+.db-werkkaart p:last-child { margin-bottom: 0; }
+.db-pi, .db-si { width: 40px; height: 40px; color: #0b8f80; background: #e7f6f3; border-radius: 12px; padding: 7px; margin-bottom: .6rem; display: block; }
+.db-routeknop { display: inline-flex; gap: .35rem; align-items: center; font-weight: 800; color: #0b7f75; text-decoration: none; }
+.db-routeknop:hover { text-decoration: underline; }
+
+/* Merken */
+.db-merken { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.db-merk { background: #fff; border: 1px solid var(--border); border-radius: 16px; padding: 1.1rem 1.2rem; }
+.db-merk p { font-size: .9rem; margin: 0; }
+
+/* Werkwijze */
+.db-stappen { list-style: none; margin: 0 0 1.2rem; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+.db-stappen li { background: #fff; border: 1px solid var(--border); border-radius: 16px; padding: 1.1rem 1.2rem; }
+.db-stappen p { font-size: .9rem; margin: 0; }
+
+/* Praktijk en beoordelingen */
+.db-galerij { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+.db-galerij figure { margin: 0; background: #fff; border: 1px solid var(--border); border-radius: 16px; overflow: hidden; }
+.db-galerij img { display: block; width: 100%; height: auto; aspect-ratio: 3 / 4; object-fit: cover; }
+.db-galerij figcaption { padding: .7rem .85rem; font-size: .84rem; color: var(--text-body); line-height: 1.45; }
+.artikel .db-rkop { margin-top: 1.8rem; }
+.db-reviews { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+.db-review { margin: 0; background: #fff; border: 1px solid var(--border); border-radius: 16px; padding: 1rem 1.1rem; }
+.db-review p { font-size: .88rem; margin: 0 0 .5rem; }
+.artikel .db-sterren { color: #f5a623; letter-spacing: 2px; margin-bottom: .35rem; }
+.artikel .db-rnaam { font-size: .8rem; color: var(--gray-mid); margin: 0; }
+.db-rnaam strong { color: #0f1b2d; }
+
+/* Veelgestelde vragen: antwoorden staan direct in de HTML */
+.db-faq { border-bottom: 1px solid var(--border); }
+.db-faq summary { list-style: none; cursor: pointer; display: flex; justify-content: space-between; align-items: center; gap: 1rem; padding: 1rem 0; }
+.db-faq summary::-webkit-details-marker { display: none; }
+.db-faq summary::after { content: "+"; font: 700 1.4rem/1 'DM Sans', sans-serif; color: #0b7f75; flex: none; transition: transform .2s; }
+.db-faq[open] summary::after { transform: rotate(45deg); }
+.db-faq summary h3 { margin: 0; font-size: 1rem; }
+.db-faq summary:focus-visible { outline: 3px solid #14c4b4; outline-offset: 2px; border-radius: 6px; }
+.db-faq > div p { font-size: .92rem; margin: 0 0 1rem; }
+
+/* Afsluitend blok */
+.cta-blok.db-cta { background: linear-gradient(135deg, #0a1628, #10314a); color: #fff; border-radius: 20px; padding: 2rem 1.6rem; margin-top: 3rem; text-align: center; }
+.db-cta h2 { color: #fff; margin-top: 0; }
+.db-cta h2 span { color: #5eead4 !important; }
+.db-cta p { color: rgba(255,255,255,.88) !important; }
+.db-cta .db-klein { color: rgba(255,255,255,.75) !important; margin: .4rem 0 0; }
+.db-cta-knoppen { display: flex; gap: .7rem; justify-content: center; flex-wrap: wrap; margin: 1.2rem 0 .4rem !important; }
+.db-cta .db-knop-licht { background: transparent; color: #fff; border-color: rgba(255,255,255,.7); }
+.db-cta .db-knop-licht:hover { background: rgba(255,255,255,.1); }
+
+/* Vaste knop op mobiel naar de prijsberekening */
+.kg-sticky { display: none; }
+@media (max-width: 768px) {
+  .kg-sticky { display: block; position: fixed; left: 0; right: 0; bottom: 0; z-index: 950; padding: 10px 16px calc(10px + env(safe-area-inset-bottom)); background: rgba(10,22,40,.96); border-top: 1px solid rgba(20,196,180,.35); box-shadow: 0 -6px 20px rgba(0,0,0,.18); transform: translateY(110%); transition: transform .25s; }
+  .kg-sticky.zichtbaar { transform: none; }
+  .kg-sticky a { display: flex; align-items: center; justify-content: center; gap: .4rem; min-height: 48px; border-radius: 12px; background: linear-gradient(135deg, #0f9b8e, #14c4b4); color: #fff; font: 800 1.02rem 'DM Sans', sans-serif; text-decoration: none; }
+  body.kg-sticky-aan .whatsapp-btn { bottom: 86px; }
+  body.kg-sticky-aan { padding-bottom: 70px; }
+}
+@media (max-width: 760px) {
+  .artikel { padding: 40px 1.1rem 70px; }
+  body:not(.shop) main > .artikel.db-pagina:first-child { padding-top: 84px; }
+  .db-werk, .db-merken, .db-stappen, .db-reviews { grid-template-columns: 1fr; }
+  .db-werkkaart:first-child { grid-column: auto; }
+  /* Bovenkant compact houden, zodat stap 1 van de configurator snel in beeld is */
+  .db-kruimel { font-size: .74rem; margin-bottom: .35rem; }
+  .db-sub { font-size: .68rem !important; letter-spacing: .6px; margin-bottom: .4rem !important; }
+  .artikel h1 { font-size: 1.7rem; letter-spacing: -.5px; margin-bottom: .6rem; }
+  .artikel .db-lead { font-size: .9rem; line-height: 1.55; margin-bottom: .45rem; }
+  .db-voordelen { grid-template-columns: 1fr 1fr; gap: .35rem .7rem; margin-top: .7rem; }
+  .db-voordelen li { font-size: .78rem; padding-left: 1.35rem; line-height: 1.35; }
+  .db-voordelen li::before { width: 1rem; height: 1rem; top: 0; background-size: .7rem; }
+  #samenstellen { margin-top: 1.2rem; font-size: 1.2rem; margin-bottom: .4rem; }
+  .artikel .db-onder { font-size: .86rem; line-height: 1.5; margin-bottom: .7rem; }
+  .artikel h2 { font-size: 1.25rem; margin-top: 2.2rem; }
+  .db-galerij { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+  .db-galerij figcaption { font-size: .74rem; padding: .5rem .55rem; }
+  .prijs-tabel { font-size: .86rem; }
+  .prijs-tabel th, .prijs-tabel td { padding: .65rem .7rem; }
+  .db-cta-knoppen a { width: 100%; }
+}
+@media (max-width: 480px) {
+  .db-galerij { grid-template-columns: 1fr 1fr; }
+}

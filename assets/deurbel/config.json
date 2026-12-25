@@ -1,6 +1,6 @@
 {
-  "_uitleg": "Centrale prijzen voor de videodeurbel- en beltrafoconfigurator op /blog/video-deurbel-installeren/. Alle bedragen in euro inclusief btw en voorrijkosten. Een prijs van null betekent: nog geen vast tarief, de klant ziet dan 'Offerte op maat'.",
-  "versie": "2026-12-25",
+  "_uitleg": "Centrale prijzen voor de videodeurbel- en beltrafoconfigurator op /videodeurbel-installeren/. Alle bedragen in euro inclusief btw en voorrijkosten binnen het standaardwerkgebied. 'label' gebruikt de configurator, de aanvraag en het beheer; 'tabel' is de tekst in de prijstabel op de pagina. De pagina, homepage en llms.txt worden door _tests/deurbel.test.js met deze prijzen vergeleken.",
+  "versie": "2026-12-26",
   "btwPercentage": 21,
   "formEndpoint": "https://formspree.io/f/xjgzdzww",
   "telefoon": "085 060 05 72",
@@ -8,35 +8,51 @@
   "email": "info@elektroklik.nl",
   "whatsappLink": "https://wa.me/31850600572",
   "tarieven": {
-    "deurbel": {
-      "label": "Videodeurbel installeren op de bestaande bedrading",
-      "prijs": null
-    },
-    "deurbelTrafo": {
-      "label": "Videodeurbel installeren en beltrafo vervangen, inclusief beltrafo",
-      "prijs": 130
-    },
     "accu": {
       "label": "Draadloze videodeurbel monteren",
-      "prijs": null
+      "tabel": "Draadloze videodeurbel monteren",
+      "prijs": 60
     },
-    "trafoVervangen": {
-      "label": "Beltrafo vervangen",
-      "prijs": null
+    "deurbel": {
+      "label": "Bedrade videodeurbel aansluiten op bestaande geschikte bedrading en beltrafo",
+      "tabel": "Bedrade videodeurbel aansluiten",
+      "prijs": 65
     },
-    "trafoNieuw": {
-      "label": "Nieuwe beltrafo plaatsen",
-      "prijs": null
+    "deurbelTrafoEigen": {
+      "label": "Videodeurbel en beltrafo installeren, u levert de beltrafo",
+      "tabel": "Videodeurbel en eigen beltrafo installeren",
+      "prijs": 100
     },
-    "controle": {
-      "label": "Bestaande videodeurbel controleren",
-      "prijs": null
+    "deurbelTrafo": {
+      "label": "Videodeurbel en beltrafo installeren, ElektroKlik levert de beltrafo",
+      "tabel": "Videodeurbel installeren inclusief levering en plaatsing van een beltrafo",
+      "prijs": 130
+    },
+    "trafoEigen": {
+      "label": "Beltrafo plaatsen of vervangen, u levert de beltrafo",
+      "tabel": "Eigen beltrafo laten plaatsen of vervangen",
+      "prijs": 65
+    },
+    "trafo": {
+      "label": "Beltrafo plaatsen of vervangen, ElektroKlik levert de beltrafo",
+      "tabel": "Beltrafo laten plaatsen of vervangen inclusief levering",
+      "prijs": 95
+    },
+    "storing": {
+      "label": "Storingsonderzoek videodeurbel, eerste 30 minuten",
+      "tabel": "Storingsonderzoek, eerste 30 minuten",
+      "prijs": 65
+    },
+    "storingKwartier": {
+      "label": "Ieder aanvullend kwartier storingsonderzoek",
+      "tabel": "Ieder aanvullend kwartier storingsonderzoek",
+      "prijs": 17.5
     }
   },
   "offerte": {
     "inbegrepen": [
       "Uitgevoerd door gecertificeerde monteurs",
-      "Inclusief btw en voorrijkosten"
+      "Inclusief btw en voorrijkosten binnen ons standaardwerkgebied"
     ]
   }
 }

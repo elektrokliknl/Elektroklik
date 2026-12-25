@@ -37,6 +37,7 @@ function paginas(dir, uit = []) {
   assert.deepStrictEqual(keuzes, [
     ['Laadpaal installeren', 'Bereken mijn prijs', 'laadpalen/samenstellen/'],
     ['Perilex & kookgroep aansluiten', 'Bereken mijn prijs', 'blog/perilex-aansluiten-kosten/#samenstellen'],
+    ['Videodeurbel installeren', 'Bereken mijn prijs', 'videodeurbel-installeren/#samenstellen'],
     ['Meterkast vervangen', 'Vraag mijn offerte aan', 'offerte/?dienst=meterkast'],
   ]);
   const lp = JSON.parse(fs.readFileSync(path.join(ROOT, 'laadpalen/data/config.json'), 'utf8'));
@@ -47,7 +48,11 @@ function paginas(dir, uit = []) {
   assert(tekst.includes('€ ' + minKg), 'laagste Perilex-prijs');
   assert(fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8').match(/data-kg-min="werk">€ (\d+)</g).every(m => m.includes('€ ' + minKg + '<')), 'vaste Perilex-prijs in de HTML klopt');
   assert(await p.$('#homeFunnelForm'), 'algemeen offerteformulier blijft op de homepage');
-  assert.strictEqual(await p.$$eval('.services-grid > *', l => l.length), 5, 'diensten inclusief Perilex');
+  assert.strictEqual(await p.$$eval('.services-grid > *', l => l.length), 6, 'diensten inclusief Perilex en videodeurbel');
+  const db = JSON.parse(fs.readFileSync(path.join(ROOT, 'assets/deurbel/config.json'), 'utf8'));
+  const minDb = Math.min(...Object.entries(db.tarieven).filter(([k]) => k !== 'storingKwartier').map(([, v]) => v.prijs));
+  assert(tekst.includes('Vanaf € ' + minDb), 'laagste videodeurbelprijs');
+  assert(fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8').match(/data-db-min>€ (\d+)</g).every(m => m.includes('€ ' + minDb + '<')), 'vaste videodeurbelprijs in de HTML klopt');
 
   // Doorklikken vanaf de homepage
   await p.click('.hk-kaart[data-hk="laadpaal"]'); await p.waitForURL('**/laadpalen/samenstellen/');
@@ -76,15 +81,15 @@ function paginas(dir, uit = []) {
     // Menu: Diensten weg, Videodeurbel na Perilex, Blog als laatste vóór de offerteknop
     const ids = [...nav.matchAll(/<a [^>]*>([^<]+)<\/a>/g)].map(x => x[1]);
     assert.deepStrictEqual(ids, ['Home', 'Laadpalen', 'Perilex', 'Videodeurbel', 'Over Ons', 'Contact', 'Blog', 'Offerte aanvragen'], 'menuvolgorde: ' + u);
-    assert(/id="nav-perilex"[^>]*>Perilex<\/a><\/li>\s*<li><a href="[^"]*blog\/video-deurbel-installeren\/" id="nav-deurbel"/.test(nav), 'Videodeurbel naast Perilex: ' + u);
+    assert(/id="nav-perilex"[^>]*>Perilex<\/a><\/li>\s*<li><a href="[^"]*videodeurbel-installeren\/" id="nav-deurbel"/.test(nav), 'Videodeurbel naast Perilex: ' + u);
     const mob = html.slice(html.indexOf('id="mobileNav"'), html.indexOf('</div>', html.indexOf('id="mobileNav"')));
     assert.deepStrictEqual([...mob.matchAll(/<a [^>]*>([^<]+)<\/a>/g)].map(x => x[1]), ['Home', 'Laadpalen', 'Perilex en kookgroep', 'Videodeurbel', 'Meterkasten en elektra', 'Thuisbatterij', 'Alarm- en camerasystemen', 'Over Ons', 'Contact', 'Blog', 'Offerte aanvragen'], 'mobiel menu: ' + u);
-    assert(/Perilex en kookgroep<\/a><a href="[^"]*blog\/video-deurbel-installeren\/">Videodeurbel<\/a>/.test(html), 'footer videodeurbel: ' + u);
+    assert(/Perilex en kookgroep<\/a><a href="[^"]*videodeurbel-installeren\/">Videodeurbel<\/a>/.test(html), 'footer videodeurbel: ' + u);
   }
   // Menulinks werken echt (relatieve paden) vanaf een diepe pagina
   await p.goto(BASE + '/laadpalen/peblar-home/'); await p.click('#nav-perilex'); await p.waitForURL('**' + PERILEX);
   assert(await p.$eval('#nav-perilex', a => a.classList.contains('active')), 'Perilex actief op de Perilex-pagina');
-  await p.click('#nav-deurbel'); await p.waitForURL('**/blog/video-deurbel-installeren/');
+  await p.click('#nav-deurbel'); await p.waitForURL('**/videodeurbel-installeren/');
   assert(await p.$eval('#nav-deurbel', a => a.classList.contains('active')), 'Videodeurbel actief op de videodeurbelpagina');
   assert(!(await p.$eval('#nav-blog', a => a.classList.contains('active'))), 'Blog niet tegelijk actief');
 

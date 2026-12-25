@@ -203,3 +203,26 @@ function resetContactForm() {
   document.getElementById('ct-tel').value = '';
   document.getElementById('ct-bericht').value = '';
 }
+
+/* Herkomst van de bezoeker (eerste bezoek in deze sessie) voor de meting van aanvragen.
+   Alleen advertentie-ID's, utm-gegevens en het soort verwijzer; geen persoonsgegevens. */
+(function () {
+  try {
+    var q = new URLSearchParams(location.search), ss = window.sessionStorage;
+    ['gclid', 'gbraid', 'wbraid', 'fbclid', 'utm_source', 'utm_medium', 'utm_campaign'].forEach(function (k) { if (q.get(k)) ss.setItem('ek_' + k, q.get(k).slice(0, 150)); });
+    var nieuw = q.get('gclid') || q.get('gbraid') || q.get('wbraid') || q.get('fbclid') || q.get('utm_source');
+    if (ss.getItem('ek_kanaal') && !nieuw) return;
+    var bron = (q.get('utm_source') || '').toLowerCase(), medium = (q.get('utm_medium') || '').toLowerCase(), ref = '';
+    try { ref = document.referrer ? new URL(document.referrer).hostname.replace(/^www\./, '') : ''; } catch (e) {}
+    if (ref === location.hostname.replace(/^www\./, '')) ref = '';
+    var k;
+    if (q.get('gclid') || q.get('gbraid') || q.get('wbraid')) k = 'google_ads';
+    else if (q.get('fbclid') && !bron) k = 'meta';
+    else if (bron) k = (/^(facebook|fb|instagram|ig|meta)$/.test(bron) ? 'meta' : bron) + (medium ? '_' + medium : '');
+    else if (/(^|\.)(google|bing|duckduckgo|yahoo|ecosia)\./.test(ref)) k = 'organisch_zoeken';
+    else if (/(facebook|instagram|linkedin|t\.co|whatsapp)/.test(ref)) k = 'social';
+    else if (ref) k = 'verwijzing_' + ref;
+    else k = 'direct';
+    ss.setItem('ek_kanaal', k.replace(/[^a-z0-9_.\-]/g, '').slice(0, 60));
+  } catch (e) {}
+})();

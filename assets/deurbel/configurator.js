@@ -7,6 +7,7 @@
  *   controle     : werk → probleem → uw videodeurbel → foto's → gegevens
  *   weetniet     : werk → uw situatie → foto's → gegevens
  * Prijzen: assets/deurbel/config.json, berekening: assets/deurbel/prijs.js.
+ * Herkomst (kanaal, klik-ID's) wordt site-breed bewaard door script.js.
  * Aanvragen gaan via hetzelfde Formspree-formulier als de rest van de website, met foto's als bijlage.
  */
 (function () {
@@ -20,6 +21,10 @@
   var NAMEN = { werk: 'Werkzaamheden', deurbel: 'Uw videodeurbel', aansluiting: 'Aansluiting', bedrading: 'Bedrading', voltage: 'Beltrafo', trafo: 'Beltrafo', probleem: 'Probleem', huidig: 'Uw videodeurbel', situatie: 'Uw situatie', fotos: 'Foto’s', gegevens: 'Gegevens' };
   var GONG = 'Tijdens de installatie controleert onze monteur of uw bestaande binnenbel (gong) gebruikt kan blijven worden. Indien dit niet mogelijk is, kan het nodig zijn om afzonderlijk een compatibele draadloze gong voor uw videodeurbel aan te schaffen.';
   var BEDRADING = 'Omdat er nieuwe bedrading moet worden aangelegd, ontvangt u een vrijblijvende offerte op maat.';
+  var NOOT = 'Inclusief btw en voorrijkosten binnen ons standaardwerkgebied.';
+  var NOOT_BEDRADING = 'Voor het aanleggen van nieuwe bedrading ontvangt u een vrijblijvende offerte op maat.';
+  /* Directe links naar een route, bijvoorbeeld /videodeurbel-installeren/#beltrafo (geen aparte pagina's) */
+  var ROUTES = { installatie: 'deurbel', 'complete-installatie': 'deurbelTrafo', beltrafo: 'trafo', storing: 'controle' };
   var VOLT_UITLEG = 'Het voltage staat meestal vermeld op de beltrafo in uw meterkast. Weet u het niet? Stuur dan een foto mee, dan controleren wij dit voor u.';
   var FOTOS = {
     voordeur: { label: 'Foto van de plek bij de voordeur', uitleg: 'De plek waar de videodeurbel komt of nu zit.' },
@@ -38,7 +43,10 @@
   };
   var $ = function (id) { return document.getElementById(id); };
   var esc = function (s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
-  var track = function (ev, p) { try { if (typeof window.gtag === 'function') window.gtag('event', ev, p || {}); } catch (e) {} };
+  /* Meting: alleen route, stap en prijs, nooit namen, adressen, foto's of vrije tekst. Google Consent Mode en de
+     Meta-pixel houden zich aan de cookiekeuze van de bezoeker. */
+  var track = function (ev, p) { try { if (typeof window.gtag === 'function') window.gtag('event', ev, Object.assign({ doorbell_kanaal: kanaal() }, p || {})); } catch (e) {} };
+  function kanaal() { try { return sessionStorage.getItem('ek_kanaal') || 'direct'; } catch (e) { return 'onbekend'; } }
   var schoon = function () { return DBPrijs.schoon(S); };
 
   /* ---------- Stappen per route ---------- */
@@ -75,12 +83,16 @@
   function afstandVraag() {
     return melding('info', esc(BEDRADING)) + pillen('afstand', 'Wat is ongeveer de afstand tussen de meterkast en de voordeur?', opties('afstand', ['tot3', '3-5', '5-10', '10+', 'onbekend']));
   }
+  function leveringVraag() {
+    var meer = DBPrijs.leveringMeerprijs(C, S), toon = meer && !DBPrijs.nieuweBedrading(S);
+    return pillen('levering', 'Wie levert de nieuwe beltrafo?', [['eigen', DBPrijs.LAB.levering.eigen], ['ek', DBPrijs.LAB.levering.ek + (toon ? ' (+ ' + DBPrijs.euro(meer) + ')' : '')]]);
+  }
   function voltageVraag(metGeen) {
     var ids = ['15-24', 'lager', 'hoger'].concat(metGeen ? ['geen'] : []).concat(['onbekend']);
     var h = pillen('voltage', 'Hoeveel volt levert uw huidige beltrafo?', opties('voltage', ids), esc(VOLT_UITLEG)) +
-      '<figure class="db-voorbeeld"><img src="' + BASE + 'voorbeeld-beltrafo.svg" alt="Voorbeeld van een beltrafo in de meterkast, met het voltage gemarkeerd" width="560" height="300"><figcaption>Voorbeeld: op deze beltrafo staat het voltage gemarkeerd. Op uw beltrafo kan het er anders uitzien.</figcaption></figure>';
+      '<figure class="db-voorbeeld"><img src="' + BASE + 'voorbeeld-beltrafo.webp" alt="Beltrafo in een meterkast. Het voltage (8, 12 en 24 volt) staat op het etiket en is oranje omkaderd." width="640" height="480"><figcaption>Voorbeeld uit een meterkast: op deze beltrafo staat het voltage (8, 12 en 24 V) op het etiket. Op uw beltrafo kan het er anders uitzien.</figcaption></figure>';
     if (S.voltage === 'onbekend') h += melding('info', 'Geen probleem. Stuur in de volgende stap een foto van uw beltrafo mee, dan controleren wij het voltage voor u.');
-    if (S.voltage === 'lager' && S.werk === 'deurbel') h += melding('info', 'Bij minder dan 15 volt rekenen wij met een nieuwe beltrafo. Uw prijsindicatie is daarom aangepast.');
+    if (S.voltage === 'lager' && S.werk === 'deurbel') h += melding('info', 'Bij minder dan 15 volt rekenen wij met het plaatsen van een nieuwe beltrafo.') + leveringVraag();
     return h;
   }
 
@@ -108,7 +120,7 @@
     var h = '<h3 class="kg-titel" tabindex="-1">Is er al deurbeldrading aanwezig bij de voordeur?</h3>' +
       pillen('bedrading', 'Is er al deurbeldrading aanwezig bij de voordeur?', opties('bedrading', ['ja', 'nee', 'onbekend']));
     if (S.bedrading === 'nee') h += afstandVraag();
-    return h;
+    return h + leveringVraag();
   }
   function stapVoltage() { return '<h3 class="kg-titel" tabindex="-1">Uw beltrafo</h3>' + voltageVraag(true); }
   function stapTrafo() {
@@ -118,7 +130,7 @@
       h += pillen('bedrading', 'Is er al deurbeldrading aanwezig tussen de meterkast en de voordeur?', opties('bedrading', ['ja', 'nee', 'onbekend']));
       if (S.bedrading === 'nee') h += afstandVraag();
     }
-    return h + merkVraag('Voor welke deurbel is de beltrafo bedoeld?', true, 'Weet ik niet');
+    return h + leveringVraag() + merkVraag('Voor welke deurbel is de beltrafo bedoeld?', true, 'Weet ik niet');
   }
   function stapProbleem() {
     return '<h3 class="kg-titel" tabindex="-1">Wat is het probleem?</h3>' +
@@ -200,8 +212,8 @@
   function prijsTabel(r) {
     if (r.modus === 'leeg' || r.modus === 'onvolledig') return '<p class="kg-uitleg">Beantwoord de vragen om uw prijsindicatie te zien.</p>';
     return '<table class="kg-tabel"><tbody>' + r.regels.map(function (x) { return '<tr><td>' + esc(x.label) + (x.toelichting && x.min !== null ? '<small>' + esc(x.toelichting) + '</small>' : '') + '</td><td>' + esc(bedrag(x)) + '</td></tr>'; }).join('') +
-      '<tr class="kg-tot"><td>' + (r.modus === 'vast' ? 'Totaal inclusief btw en voorrijkosten' : 'Totaal') + '</td><td>' + esc(DBPrijs.prijsTekst(r)) + '</td></tr></tbody></table>' +
-      (r.modus === 'vast' ? '<p class="kg-uitleg" style="margin:4px 0 0">Waarvan ' + C.btwPercentage + '% btw: € ' + r.btw.toLocaleString('nl-NL', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + '. De videodeurbel zelf is niet inbegrepen.</p>' : '');
+      '<tr class="kg-tot"><td>' + (r.modus === 'vast' || r.modus === 'vanaf' ? 'Totaal inclusief btw en voorrijkosten' : 'Totaal') + '</td><td>' + esc(DBPrijs.prijsTekst(r)) + '</td></tr></tbody></table>' +
+      (r.modus === 'vast' || r.modus === 'vanaf' ? '<p class="kg-uitleg" style="margin:4px 0 0">' + (r.modus === 'vast' ? 'Waarvan ' + C.btwPercentage + '% btw: € ' + r.btw.toLocaleString('nl-NL', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + '. ' : '') + 'De videodeurbel zelf is niet inbegrepen.' + (r.modus === 'vanaf' ? ' Eventuele aanvullende werkzaamheden en materialen bespreken wij vooraf met u.' : '') + '</p>' : '');
   }
 
   /* ---------- Weergave ---------- */
@@ -222,7 +234,9 @@
   function prijsbalk(r) {
     var t = { leeg: 'Kies wat u wilt laten uitvoeren', onvolledig: 'Beantwoord de vragen', opMaat: 'Offerte op maat' }[r.modus] || DBPrijs.prijsTekst(r);
     $('kg-prijs').textContent = t;
-    $('kg-prijslabel').textContent = r.modus === 'opMaat' ? (r.reden === 'bedrading' ? 'Nieuwe bedrading nodig' : 'Wij maken een vrijblijvende offerte') : 'Uw prijsindicatie incl. btw en voorrijkosten';
+    $('kg-prijslabel').textContent = r.modus === 'opMaat' ? (r.reden === 'bedrading' ? 'Nieuwe bedrading nodig' : 'Wij maken een vrijblijvende offerte') : 'Uw prijsindicatie';
+    $('db-prijsnoot').textContent = r.modus === 'opMaat' && r.reden === 'bedrading' ? NOOT_BEDRADING : NOOT;
+    meetPrijs(r);
     $('kg-opbouwknop').hidden = r.modus === 'leeg' || r.modus === 'onvolledig';
     $('kg-opbouw').innerHTML = prijsTabel(r) + redenTekst(r);
   }
@@ -232,9 +246,9 @@
     werk: function () { return ['werk']; },
     deurbel: function () { return ['heeftDeurbel', 'merk']; },
     aansluiting: function () { return ['aansluiting'].concat(S.aansluiting === 'nieuw' ? ['afstand'] : []); },
-    bedrading: function () { return ['bedrading'].concat(S.bedrading === 'nee' ? ['afstand'] : []); },
-    voltage: function () { return ['voltage']; },
-    trafo: function () { return ['trafoAanwezig'].concat(S.trafoAanwezig === 'nieuw' ? ['bedrading'] : []).concat(DBPrijs.nieuweBedrading(S) ? ['afstand'] : []).concat(['merk']); },
+    bedrading: function () { return ['bedrading'].concat(S.bedrading === 'nee' ? ['afstand'] : []).concat(['levering']); },
+    voltage: function () { return ['voltage'].concat(DBPrijs.vraagLevering(S) ? ['levering'] : []); },
+    trafo: function () { return ['trafoAanwezig'].concat(S.trafoAanwezig === 'nieuw' ? ['bedrading'] : []).concat(DBPrijs.nieuweBedrading(S) ? ['afstand'] : []).concat(['levering', 'merk']); },
     probleem: function () { return ['probleem']; },
     huidig: function () { return ['merk', 'aangesloten'].concat(DBPrijs.vraagVoltage(S) ? ['voltage'] : []); },
     situatie: function () { return ['situatie']; },
@@ -276,12 +290,24 @@
   function naar(key) {
     if (stap === 'gegevens') leesGegevens();
     stap = key; bezocht[key] = true; render(true);
-    track('deurbel_stap', { stap_naam: NAMEN[key], werk: S.werk || undefined });
+    if (key === 'gegevens' && !gemeten.compleet) { gemeten.compleet = true; var r = DBPrijs.bereken(C, S); track('doorbell_config_completed', meetData(r)); }
   }
   function volgende() {
     if (stap === 'gegevens') { if (controleerGegevens()) verstuur(); return; }
     if (!controleer()) return;
-    var l = stappen(); naar(l[Math.min(index() + 1, l.length - 1)]);
+    var l = stappen(), i = index();
+    track('doorbell_step_completed', { step_name: NAMEN[stap], step_number: i + 1, doorbell_route: S.werk || undefined });
+    naar(l[Math.min(i + 1, l.length - 1)]);
+  }
+  /* Route, soort aanvraag en (vaste) prijs voor de meting */
+  var gemeten = { prijs: '', compleet: false };
+  function meetData(r) { return { doorbell_route: S.werk || undefined, doorbell_categorie: r.categorie || undefined, value: r.modus === 'vast' || r.modus === 'vanaf' ? r.min : undefined, currency: 'EUR' }; }
+  function meetPrijs(r) {
+    var sleutel = r.modus + '|' + (r.tarief || r.reden || '') + '|' + S.werk;
+    if (sleutel === gemeten.prijs || r.modus === 'leeg' || r.modus === 'onvolledig') return;
+    gemeten.prijs = sleutel;
+    if (r.modus === 'opMaat') track('doorbell_quote_required', Object.assign(meetData(r), { reden: r.reden }));
+    else track('doorbell_price_calculated', meetData(r));
   }
 
   /* ---------- Foto's verwerken ---------- */
@@ -323,7 +349,7 @@
     return 'VD-' + String(d.getFullYear()).slice(2) + ('0' + (d.getMonth() + 1)).slice(-2) + ('0' + d.getDate()).slice(-2) + '-' + s;
   }
   function cookieTekst() { var v = null; try { v = localStorage.getItem('ek_consent_v1'); } catch (e) {} return v === 'granted' ? 'Toegestaan (Google kon deze aanvraag meten)' : (v === 'denied' ? 'Geweigerd: alleen noodzakelijk (Google kon deze aanvraag niet meten)' : 'Geen keuze gemaakt (Google kon deze aanvraag niet meten)'); }
-  function klikIds() { var o = {}; ['gclid', 'gbraid', 'wbraid', 'utm_source', 'utm_medium', 'utm_campaign'].forEach(function (k) { try { var v = sessionStorage.getItem('ek_' + k); if (v) o[k] = v; } catch (e) {} }); return o; }
+  function klikIds() { var o = {}; ['gclid', 'gbraid', 'wbraid', 'fbclid', 'utm_source', 'utm_medium', 'utm_campaign'].forEach(function (k) { try { var v = sessionStorage.getItem('ek_' + k); if (v) o[k] = v; } catch (e) {} }); return o; }
   function formulier(ref, r, metFotos) {
     var fd = new FormData(), add = function (k, v) { fd.append(k, v == null ? '' : String(v)); }, s = schoon(), fotos = verstuurbareFotos();
     var naam = G.voornaam.trim() + ' ' + G.achternaam.trim(), adres = G.postcode.trim().toUpperCase() + ' ' + G.huisnummer.trim();
@@ -340,7 +366,8 @@
     add('Foto’s', fotos.length ? fotoTekst() : 'Geen (klant kan later mailen of WhatsAppen met de referentie)');
     add('Prijsconfiguratie versie', C.versie); add('Cookies', cookieTekst());
     var ids = klikIds(); if (Object.keys(ids).length) add('Advertentie-ID’s', JSON.stringify(ids));
-    add('Configuratie (deurbel)', JSON.stringify({ soort: 'deurbel', ref: ref, versie: C.versie, staat: s, prijs: { modus: r.modus, reden: r.reden, min: r.min, max: r.max }, fotos: fotos.map(function (f) { return f.soort; }), klant: { naam: naam, email: G.email.trim(), telefoon: G.telefoon.trim(), adres: adres } }));
+    add('Herkomst', kanaal());
+    add('Configuratie (deurbel)', JSON.stringify({ soort: 'deurbel', ref: ref, versie: C.versie, staat: s, prijs: { modus: r.modus, reden: r.reden, tarief: r.tarief, min: r.min, max: r.max }, fotos: fotos.map(function (f) { return f.soort; }), kanaal: kanaal(), klant: { naam: naam, email: G.email.trim(), telefoon: G.telefoon.trim(), adres: adres } }));
     if (metFotos) fotos.forEach(function (f, i) { if (f.file) fd.append('upload', f.file, (ref + '-' + f.soort + '-' + (i + 1) + '-' + f.file.name).slice(0, 90)); });
     return fd;
   }
@@ -351,14 +378,23 @@
     knop.disabled = true; knop.textContent = 'Bezig met versturen…'; $('kg-verzendfout').innerHTML = '';
     post(formulier(ref, r, metFotos)).catch(function (e) { if (!metFotos) throw e; fotoFout = true; return post(formulier(ref, r, false)); }).then(function () {
       verzonden = true; try { localStorage.removeItem(STORE); } catch (e) {}
-      track('generate_lead', { lead_type: 'Videodeurbel', value: r.modus === 'vast' ? r.min : undefined, currency: 'EUR', transaction_id: ref });
-      try { if (typeof window.fbq === 'function') window.fbq('track', 'Lead', { lead_type: 'Videodeurbel', value: r.modus === 'vast' ? r.min : undefined, currency: 'EUR' }); } catch (e) {}
+      meetAanvraag(ref, r);
       klaar(ref, fotoFout, metFotos);
     }).catch(function () {
       knop.disabled = false; knop.textContent = 'Vrijblijvende offerte aanvragen';
       $('kg-verzendfout').innerHTML = melding('warn', '<b>Uw aanvraag kon niet worden verstuurd.</b> Dit ligt niet aan u. Probeer het over een moment opnieuw, of neem direct contact met ons op: <a href="tel:' + esc(C.telefoonLink) + '">bel ' + esc(C.telefoon) + '</a> of <a href="mailto:' + esc(C.email) + '?subject=' + encodeURIComponent('Offerteaanvraag videodeurbel') + '">mail ons</a>.');
-      track('deurbel_fout');
+      track('doorbell_lead_failed', { doorbell_route: S.werk || undefined });
     });
+  }
+  /* Een aanvraag telt alleen als Formspree hem heeft ontvangen, en per aanvraagnummer maar één keer
+     (GA4, en via GA4 Google Ads; Meta met hetzelfde eventID). */
+  function meetAanvraag(ref, r) {
+    var k = 'ek_lead_' + ref;
+    try { if (localStorage.getItem(k)) return; localStorage.setItem(k, '1'); } catch (e) {}
+    var d = Object.assign(meetData(r), { transaction_id: ref });
+    track('doorbell_lead_submitted', d);
+    track('generate_lead', Object.assign({ lead_type: 'Videodeurbel' }, d));
+    try { if (typeof window.fbq === 'function') window.fbq('track', 'Lead', { content_category: 'Videodeurbel', content_name: r.categorie || '', value: d.value, currency: 'EUR' }, { eventID: ref }); } catch (e) {}
   }
   function klaar(ref, fotoFout, metFotos) {
     var wa = C.whatsappLink + '?text=' + encodeURIComponent('Hallo ElektroKlik, hierbij de foto’s voor mijn aanvraag ' + ref + '.');
@@ -391,9 +427,9 @@
       if (t.classList.contains('kg-file')) { voegToe(t.files, t.getAttribute('data-soort')); t.value = ''; return; }
       if (t.id === 'db-nietvindbaar') { S.trafoNietVindbaar = t.checked; render(false); return; }
       if (t.type === 'radio' && t.name in S) {
-        if (!gestart) { gestart = true; track('deurbel_start'); }
+        start();
         S[t.name] = t.value;
-        if (t.name === 'werk') bezocht = { werk: true };
+        if (t.name === 'werk') { bezocht = { werk: true }; track('doorbell_service_selected', { doorbell_route: t.value }); }
         if (t.name === 'voltage' && t.value !== 'onbekend') S.trafoNietVindbaar = false;
         var er = $('kgf-' + t.name); if (er) er.hidden = true;
         var naam = t.name, waarde = t.value; render(false);
@@ -417,6 +453,17 @@
       if (t.id === 'kg-volgende') { volgende(); return; }
     });
   }
+  function start() { if (!gestart) { gestart = true; track('doorbell_config_start'); } }
+  /* Route openen via een link (#installatie, #complete-installatie, #beltrafo, #storing); eerdere antwoorden blijven bewaard */
+  function openRoute(hash, scroll) {
+    var werk = ROUTES[String(hash || '').replace(/^#/, '')]; if (!werk || verzonden) return false;
+    start();
+    if (S.werk !== werk) { S.werk = werk; bezocht = { werk: true }; track('doorbell_service_selected', { doorbell_route: werk, via: 'link' }); }
+    stap = stappen()[1]; bezocht[stap] = true; render(false);
+    if (scroll !== false) { var doel = document.getElementById('samenstellen') || root; doel.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
+    var t = $('kg-stap').querySelector('.kg-titel'); if (t) t.focus({ preventScroll: true });
+    return true;
+  }
   function schuif(naam) {
     setTimeout(function () {
       var el = root.querySelector('input[name="' + naam + '"]'); if (!el) return;
@@ -428,9 +475,8 @@
   }
 
   /* ---------- Start ---------- */
-  (function bewaarKlikIds() { try { var q = new URLSearchParams(location.search); ['gclid', 'gbraid', 'wbraid', 'utm_source', 'utm_medium', 'utm_campaign'].forEach(function (k) { if (q.get(k)) sessionStorage.setItem('ek_' + k, q.get(k)); }); } catch (e) {} })();
   root.innerHTML = '<div class="kg-kaartvak"><div class="kg-voortgang" id="kg-voortgang"></div><form id="kg-form" novalidate><div id="kg-stap"></div></form>' +
-    '<div class="kg-voet" id="kg-voet"><div class="kg-prijsvak"><span class="kg-prijslabel" id="kg-prijslabel">Uw prijsindicatie incl. btw en voorrijkosten</span><b class="kg-prijs" id="kg-prijs" aria-live="polite"></b>' +
+    '<div class="kg-voet" id="kg-voet"><div class="kg-prijsvak"><span class="kg-prijslabel" id="kg-prijslabel">Uw prijsindicatie</span><b class="kg-prijs" id="kg-prijs" aria-live="polite"></b><small class="db-prijsnoot" id="db-prijsnoot"></small>' +
     '<button type="button" class="kg-link" id="kg-opbouwknop" aria-expanded="false" aria-controls="kg-opbouw" hidden>Bekijk prijsopbouw</button></div>' +
     '<div class="kg-knoppen"><button type="button" class="kg-knop kg-knop-licht" id="kg-vorige">Vorige</button><button type="button" class="kg-knop" id="kg-volgende">Volgende stap</button></div>' +
     '<div class="kg-opbouw" id="kg-opbouw" hidden></div></div>' +
@@ -447,6 +493,14 @@
   root.querySelector('#kg-form').addEventListener('submit', function (e) { e.preventDefault(); volgende(); });
   fetch(BASE + 'config.json', { cache: 'no-cache' }).then(function (x) { if (!x.ok) throw new Error('config'); return x.json(); }).then(function (cfg) {
     C = cfg; herstel(); koppel(); render(false);
+    track('doorbell_page_view');
+    if (location.hash && openRoute(location.hash, false)) setTimeout(function () { var d = document.getElementById('samenstellen'); if (d) d.scrollIntoView({ block: 'start' }); }, 50);
+    window.addEventListener('hashchange', function () { openRoute(location.hash, true); });
+    document.addEventListener('click', function (e) {
+      var a = e.target.closest && e.target.closest('a[href*="#"]'); if (!a || root.contains(a)) return;
+      var u = new URL(a.href, location.href); if (u.pathname !== location.pathname || !ROUTES[u.hash.slice(1)]) return;
+      e.preventDefault(); try { history.replaceState(null, '', u.hash); } catch (er) {} openRoute(u.hash, true);
+    });
   }).catch(function () {
     root.innerHTML = '<div class="kg-kaartvak">' + melding('warn', '<b>De prijscalculator kon niet worden geladen.</b> Ververs de pagina, of vraag een offerte aan via <a href="tel:+31850600572">085 060 05 72</a> of <a href="/offerte/">ons offerteformulier</a>.') + '</div>';
   });

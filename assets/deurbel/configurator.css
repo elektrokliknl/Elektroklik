@@ -17,3 +17,4 @@
   .db-kaart .kg-kt { font-size: .95rem; }
   .kg .db-gong { padding: 12px 16px 14px; }
 }
+.kg .db-prijsnoot { display: block; font-size: .74rem; line-height: 1.35; color: var(--kg-mut); margin-top: 2px; max-width: 34ch; }
