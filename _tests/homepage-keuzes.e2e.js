@@ -73,10 +73,20 @@ function paginas(dir, uit = []) {
     assert(/Laadpalen<\/a><\/li>\s*<li><a href="[^"]*blog\/perilex-aansluiten-kosten\/" id="nav-perilex"/.test(nav), 'Perilex naast Laadpalen: ' + u);
     assert(/<a href="[^"]*blog\/perilex-aansluiten-kosten\/" onclick="toggleMobileNav\(\)">Perilex en kookgroep<\/a>/.test(html), 'mobiel menu: ' + u);
     assert(/<h4>Diensten<\/h4>(<a [^>]*>Laadpalen<\/a>)?<a href="[^"]*blog\/perilex-aansluiten-kosten\/">Perilex en kookgroep<\/a>/.test(html), 'footer: ' + u);
+    // Menu: Diensten weg, Videodeurbel na Perilex, Blog als laatste vóór de offerteknop
+    const ids = [...nav.matchAll(/<a [^>]*>([^<]+)<\/a>/g)].map(x => x[1]);
+    assert.deepStrictEqual(ids, ['Home', 'Laadpalen', 'Perilex', 'Videodeurbel', 'Over Ons', 'Contact', 'Blog', 'Offerte aanvragen'], 'menuvolgorde: ' + u);
+    assert(/id="nav-perilex"[^>]*>Perilex<\/a><\/li>\s*<li><a href="[^"]*blog\/video-deurbel-installeren\/" id="nav-deurbel"/.test(nav), 'Videodeurbel naast Perilex: ' + u);
+    const mob = html.slice(html.indexOf('id="mobileNav"'), html.indexOf('</div>', html.indexOf('id="mobileNav"')));
+    assert.deepStrictEqual([...mob.matchAll(/<a [^>]*>([^<]+)<\/a>/g)].map(x => x[1]), ['Home', 'Laadpalen', 'Perilex en kookgroep', 'Videodeurbel', 'Meterkasten en elektra', 'Thuisbatterij', 'Alarm- en camerasystemen', 'Over Ons', 'Contact', 'Blog', 'Offerte aanvragen'], 'mobiel menu: ' + u);
+    assert(/Perilex en kookgroep<\/a><a href="[^"]*blog\/video-deurbel-installeren\/">Videodeurbel<\/a>/.test(html), 'footer videodeurbel: ' + u);
   }
   // Menulinks werken echt (relatieve paden) vanaf een diepe pagina
   await p.goto(BASE + '/laadpalen/peblar-home/'); await p.click('#nav-perilex'); await p.waitForURL('**' + PERILEX);
   assert(await p.$eval('#nav-perilex', a => a.classList.contains('active')), 'Perilex actief op de Perilex-pagina');
+  await p.click('#nav-deurbel'); await p.waitForURL('**/blog/video-deurbel-installeren/');
+  assert(await p.$eval('#nav-deurbel', a => a.classList.contains('active')), 'Videodeurbel actief op de videodeurbelpagina');
+  assert(!(await p.$eval('#nav-blog', a => a.classList.contains('active'))), 'Blog niet tegelijk actief');
 
   // 4) Interne links naar Perilex en meterkastofferte
   for (const [u, sel] of [['/meterkasten-en-elektra/', `a[href="../blog/perilex-aansluiten-kosten/#samenstellen"]`], ['/diensten/', `a[href="../blog/perilex-aansluiten-kosten/#samenstellen"]`], ['/diensten/', `a[href="../offerte/?dienst=meterkast"]`], ['/blog/laadpaal-1-fase-of-3-fase/', `main a[href="../perilex-aansluiten-kosten/#samenstellen"]`], ['/blog/laadpaal-load-balancing/', `main a[href="../perilex-aansluiten-kosten/"]`], ['/blog/laadpaal-installeren-kosten/', `main a[href="../../offerte/?dienst=meterkast"]`]]) {

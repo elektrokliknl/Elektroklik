@@ -241,8 +241,8 @@ footer { background: var(--navy-mid); border-top: 1px solid var(--border); }
 
 /* ===== Laadpaalshop: gedeelde onderdelen voor de hoofdsite ===== */
 /* Navigatie-aanvulling (geldt ook op de rest van de site) */
-.nav-links a.nav-laadpalen, .nav-links a.nav-perilex { color: #fff; border: 1px solid rgba(20,196,180,.45); }
-.nav-links a.nav-laadpalen:hover, .nav-links a.nav-laadpalen.active, .nav-links a.nav-perilex:hover, .nav-links a.nav-perilex.active { color: #fff; background: rgba(20,196,180,.16); }
+.nav-links a.nav-laadpalen, .nav-links a.nav-perilex, .nav-links a.nav-deurbel { color: #fff; border: 1px solid rgba(20,196,180,.45); }
+.nav-links a.nav-laadpalen:hover, .nav-links a.nav-laadpalen.active, .nav-links a.nav-perilex:hover, .nav-links a.nav-perilex.active, .nav-links a.nav-deurbel:hover, .nav-links a.nav-deurbel.active { color: #fff; background: rgba(20,196,180,.16); }
 
 /* Homepage-teaser (gebruikt op de hoofdsite) */
 .lp-teaser { max-width: 1280px; margin: 0 auto; padding: 0 2rem 90px; }

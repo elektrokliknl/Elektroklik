@@ -1,0 +1,19 @@
+/* ElektroKlik – videodeurbelconfigurator: aanvullingen op assets/kookgroep/configurator.css */
+.db-sr { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.db-keuzes { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.db-keuzes .kg-keuze:last-child:nth-child(odd) { grid-column: 1 / -1; }
+.kg-kaart.db-kaart { flex-direction: row; align-items: center; gap: 14px; min-height: 76px; padding: 14px 16px 14px 46px; }
+.kg-kaart.db-kaart::before { top: 50%; margin-top: -10px; }
+.db-ikoon { flex: none; width: 40px; height: 40px; color: var(--kg-p); }
+.db-voorbeeld { margin: -6px 0 18px; padding: 12px; border: 1px solid var(--kg-lijn); border-radius: 14px; background: var(--kg-bg); }
+.db-voorbeeld img { display: block; width: 100%; max-width: 460px; height: auto; margin: 0 auto; }
+.db-voorbeeld figcaption { margin-top: 8px; font-size: .82rem; color: var(--kg-mut); text-align: center; line-height: 1.45; }
+.kg .db-gong { margin: 0; padding: 12px 24px 16px; font-size: .8rem; line-height: 1.5; color: var(--kg-mut); border-top: 1px solid var(--kg-lijn); }
+@media (max-width: 640px) {
+  .db-keuzes { grid-template-columns: 1fr; }
+  .kg-kaart.db-kaart { min-height: 0; gap: 10px; padding: 12px 14px 12px 42px; }
+  .kg-kaart.db-kaart::before { left: 12px; }
+  .db-ikoon { width: 28px; height: 28px; }
+  .db-kaart .kg-kt { font-size: .95rem; }
+  .kg .db-gong { padding: 12px 16px 14px; }
+}

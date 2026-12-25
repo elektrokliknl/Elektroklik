@@ -1,0 +1,42 @@
+{
+  "_uitleg": "Centrale prijzen voor de videodeurbel- en beltrafoconfigurator op /blog/video-deurbel-installeren/. Alle bedragen in euro inclusief btw en voorrijkosten. Een prijs van null betekent: nog geen vast tarief, de klant ziet dan 'Offerte op maat'.",
+  "versie": "2026-12-25",
+  "btwPercentage": 21,
+  "formEndpoint": "https://formspree.io/f/xjgzdzww",
+  "telefoon": "085 060 05 72",
+  "telefoonLink": "+31850600572",
+  "email": "info@elektroklik.nl",
+  "whatsappLink": "https://wa.me/31850600572",
+  "tarieven": {
+    "deurbel": {
+      "label": "Videodeurbel installeren op de bestaande bedrading",
+      "prijs": null
+    },
+    "deurbelTrafo": {
+      "label": "Videodeurbel installeren en beltrafo vervangen, inclusief beltrafo",
+      "prijs": 130
+    },
+    "accu": {
+      "label": "Draadloze videodeurbel monteren",
+      "prijs": null
+    },
+    "trafoVervangen": {
+      "label": "Beltrafo vervangen",
+      "prijs": null
+    },
+    "trafoNieuw": {
+      "label": "Nieuwe beltrafo plaatsen",
+      "prijs": null
+    },
+    "controle": {
+      "label": "Bestaande videodeurbel controleren",
+      "prijs": null
+    }
+  },
+  "offerte": {
+    "inbegrepen": [
+      "Uitgevoerd door gecertificeerde monteurs",
+      "Inclusief btw en voorrijkosten"
+    ]
+  }
+}

@@ -22,14 +22,14 @@
 - Perilex en kookgroep: perilex stopcontact aansluiten, kookgroep aanleggen, inductiekookplaat aansluiten (1-fasig, 2-fasig of 3-fase).
 - Monoblock airco: airco zonder buitenunit plaatsen, geschikt voor appartementen, woningen en bedrijfspanden.
 - Alarm- en camerasystemen: camerabewaking, alarmsystemen en toegangscontrole voor woningen en bedrijfspanden.
-- Video-deurbel installeren: slimme deurbel met camera aansluiten (o.a. eufy en Ring), bedraad of op accu.
+- Video-deurbel installeren: slimme deurbel met camera aansluiten, bedraad of op accu, en beltrafo plaatsen of vervangen. De klant kiest en levert de videodeurbel zelf.
 - Storingen verhelpen: aardlekschakelaar die afslaat, zekering die uitvalt, kortsluiting, stopcontact dat niet werkt.
 
 ## Richtprijzen (indicatief, exacte prijs via offerte)
 
 - Perilex aansluiten bij bestaande kookgroep: kookplaat of fornuis aansluiten exclusief Perilex-stekker 60 euro; kookplaat of fornuis aansluiten inclusief Perilex-stekker 90 euro.
 - Complete nieuwe kookgroep met Perilex: vanaf 259 euro (1-fase), 299 euro (2-fase) of 349 euro (3-fase).
-- Video-deurbel installeren: 60 tot 120 euro.
+- Video-deurbel installeren en beltrafo vervangen: 130 euro inclusief beltrafo, btw en voorrijkosten, bij bestaande deurbeldrading. Andere situaties: offerte op maat.
 - Meterkast vervangen: circa 400 tot 1.995 euro, afhankelijk van het aantal groepen.
 
 ## Laadpaalshop
@@ -50,6 +50,6 @@
 ## Blog en informatie
 
 - Wat kost een perilex aansluiting: https://www.elektroklik.nl/blog/perilex-aansluiten-kosten/
-- Video-deurbel laten installeren, kosten en advies: https://www.elektroklik.nl/blog/video-deurbel-installeren/
+- Video-deurbel laten installeren, kosten berekenen: https://www.elektroklik.nl/blog/video-deurbel-installeren/
 - Alle diensten: https://www.elektroklik.nl/diensten/
 - Contact: https://www.elektroklik.nl/contact/
