@@ -327,6 +327,8 @@ body :is(.page-hero, .dienst-hero, .diensten-hero, .offerte-hero, .page-hero-tb)
   content: ""; position: absolute; bottom: -1px; height: 40px; background: var(--navy); border-radius: 40px 40px 0 0; pointer-events: none;
   left: 0; right: 0;
 }
+/* Langere H1's in de dienstkoppen netjes verdeeld over de regels, niet van rand tot rand */
+body .dienst-hero h1 { max-width: 1000px; margin-left: auto; margin-right: auto; text-wrap: balance; }
 body :is(.diensten-hero, .offerte-hero, .page-hero-tb)::after { left: -100vw; right: -100vw; border-radius: 0; background: linear-gradient(180deg, rgba(10,22,40,0), var(--navy)); height: 40px; }
 body :is(.diensten-hero, .offerte-hero, .page-hero-tb) { padding-bottom: 72px; }
 body .offerte-hero .offerte-trust span { color: #fff; font-weight: 600; }

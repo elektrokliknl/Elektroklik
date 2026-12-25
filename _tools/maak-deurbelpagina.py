@@ -36,7 +36,8 @@ def e(s):
 
 laagste = min(v['prijs'] for k, v in T.items() if k != 'storingKwartier')
 trafo_laagste = min(T['trafoEigen']['prijs'], T['trafo']['prijs'])
-assert laagste == 60 and trafo_laagste == 65, 'Pas de vaste teksten (titel, H1, meta) aan als de laagste prijs verandert.'
+# Titel, H1, meta en Open Graph halen hun vanafprijzen uit config.json (zie TITEL, META, OGD hieronder).
+assert laagste == T['accu']['prijs'], 'De laagste prijs hoort bij de draadloze videodeurbel; pas anders de teksten van TITEL en META aan.'
 
 # ---------- Onderdelen van de bestaande site ----------
 src = open(os.path.join(ROOT, 'diensten/index.html')).read()
@@ -147,7 +148,7 @@ def offer(k):
 
 ld = {'@context': 'https://schema.org', '@graph': [
     bedrijf,
-    {'@type': 'WebPage', '@id': URL + '#pagina', 'url': URL, 'name': 'Videodeurbel laten installeren vanaf €60 | ElektroKlik', 'inLanguage': 'nl-NL',
+    {'@type': 'WebPage', '@id': URL + '#pagina', 'url': URL, 'name': 'Videodeurbel laten installeren vanaf %s | ElektroKlik' % eur(laagste), 'inLanguage': 'nl-NL',
      'isPartOf': {'@type': 'WebSite', 'url': 'https://www.elektroklik.nl/', 'name': 'ElektroKlik'}, 'about': {'@id': URL + '#dienst'},
      'breadcrumb': {'@id': URL + '#kruimelpad'}, 'primaryImageOfPage': OG, 'dateModified': C['versie']},
     {'@type': 'Service', '@id': URL + '#dienst', 'name': 'Videodeurbel laten installeren', 'serviceType': 'Videodeurbel en beltrafo installeren',
@@ -160,10 +161,10 @@ ld = {'@context': 'https://schema.org', '@graph': [
     {'@type': 'FAQPage', '@id': URL + '#faq', 'mainEntity': [{'@type': 'Question', 'name': q, 'acceptedAnswer': {'@type': 'Answer', 'text': txt(a)}} for q, a in FAQ]},
 ]}
 
-TITEL = 'Videodeurbel laten installeren vanaf €60 | ElektroKlik'
-META = 'Ring, eufy of Google Nest deurbel laten installeren vanaf €60? Ook beltrafo vervangen vanaf €65. Bereken direct online uw prijs bij ElektroKlik.'
+TITEL = 'Videodeurbel laten installeren vanaf %s | ElektroKlik' % eur(laagste)
+META = 'Ring, eufy of Google Nest laten installeren? Draadloos vanaf %s, bedraad vanaf %s. Ook alleen uw beltrafo vervangen kan vanaf %s. Bereken uw prijs.' % (eur(T['accu']['prijs']), eur(T['deurbel']['prijs']), eur(trafo_laagste))
 OGT = 'Videodeurbel installeren? Bereken direct uw prijs | ElektroKlik'
-OGD = 'Laat uw videodeurbel professioneel installeren vanaf €60. Ook voor het vervangen van uw beltrafo. Stel uw installatie eenvoudig online samen.'
+OGD = 'Laat uw videodeurbel professioneel installeren vanaf %s. Ook' % eur(laagste) + ' voor het vervangen van uw beltrafo. Stel uw installatie eenvoudig online samen.'
 
 head_tags = src[:src.index('<meta charset')]
 head_tags = head_tags.replace('<!DOCTYPE html>\n<html lang="nl">\n<head>\n', '')

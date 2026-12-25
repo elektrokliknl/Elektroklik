@@ -9,6 +9,8 @@
 //  - <span data-cfg="regels.afstand.keuzes.10-20.prijs">€ 90</span>   elk bedrag uit config.json (ook sommen, zie cfgWaarde)
 //  - JSON-LD: Product (sku "EK-<id>") → offers.price, en bedragen in FAQ-antwoorden
 //  - llms.txt: "vanaf € …"
+//  - Titels en meta-omschrijvingen van de Perilex- en videodeurbelpagina (prijzen uit assets/kookgroep/config.json
+//    en assets/deurbel/config.json), zodat de vanafprijs in Google altijd gelijk is aan die in de calculator
 'use strict';
 const fs = require('fs');
 const path = require('path');
@@ -16,6 +18,24 @@ const path = require('path');
 const ROOT = path.join(__dirname, '..');
 const CHECK = process.argv.includes('--check');
 const config = JSON.parse(fs.readFileSync(path.join(ROOT, 'laadpalen/data/config.json'), 'utf8'));
+const kookgroep = JSON.parse(fs.readFileSync(path.join(ROOT, 'assets/kookgroep/config.json'), 'utf8'));
+const deurbel = JSON.parse(fs.readFileSync(path.join(ROOT, 'assets/deurbel/config.json'), 'utf8'));
+const minVan = o => Math.min(...Object.values(o).map(x => x.prijs));
+const dbT = deurbel.tarieven;
+// Vaste zinsdelen met een prijs in <title> en meta-content (ook og: en twitter:), per pagina. De schrijfwijze (€60 of € 60) blijft behouden.
+const META_PRIJZEN = {
+  'blog/perilex-aansluiten-kosten/index.html': [
+    ['Fornuis aansluiten vanaf ', kookgroep.werk.fornuis.prijs],
+    ['Nieuwe kookgroep met Perilex vanaf ', minVan(kookgroep.compleet)],
+  ],
+  'videodeurbel-installeren/index.html': [
+    ['Videodeurbel laten installeren vanaf ', Math.min(...Object.entries(dbT).filter(([k]) => k !== 'storingKwartier').map(([, v]) => v.prijs))],
+    ['Draadloos vanaf ', dbT.accu.prijs],
+    ['bedraad vanaf ', dbT.deurbel.prijs],
+    ['beltrafo vervangen kan vanaf ', Math.min(dbT.trafoEigen.prijs, dbT.trafo.prijs)],
+    ['professioneel installeren vanaf ', Math.min(...Object.entries(dbT).filter(([k]) => k !== 'storingKwartier').map(([, v]) => v.prijs))],
+  ],
+};
 
 const euro = n => '€ ' + Math.round(n).toString().replace(/\B(?=(\d{3})+(?!\d))/g, '.');
 const prijsVan = id => {
@@ -74,8 +94,17 @@ function verwerk(file) {
   const titel = (s.match(/<title>([^<]*)<\/title>/) || [])[1] || '';
   const laadpaalPagina = /laadpa/i.test(titel);
   const vanaf = 'vanaf ' + euro(prijsVan('min'));
-  const zetVanaf = t => laadpaalPagina ? t.replace(/([Vv])anaf € \d{1,3}(?:\.\d{3})*/g, (m, v) => v + vanaf.slice(1)) : t;
+  const zetVanaf = t => laadpaalPagina ? t.replace(/([Vv])anaf €( ?)\d{1,3}(?:\.\d{3})*/g, (m, v, spatie) => v + 'anaf €' + spatie + euro(prijsVan('min')).slice(2)) : t;
   s = s.replace(/<title>[^<]*<\/title>|<meta\b[^>]*\bcontent="[^"]*"[^>]*>/g, zetVanaf);
+
+  // 2b) Vaste zinsdelen met een prijs in de metadata van de Perilex- en videodeurbelpagina
+  const regels = META_PRIJZEN[rel.split(path.sep).join('/')];
+  if (regels) {
+    const head = s.slice(0, s.indexOf('</head>'));
+    for (const [zin] of regels) if (!head.includes(zin)) fouten.push(`${rel}: zinsdeel "${zin}€…" niet gevonden in de metadata`);
+    const zet = t => regels.reduce((u, [zin, prijs]) => u.split(zin).map((deel, i) => i === 0 ? deel : deel.replace(/^€( ?)\d{1,3}(?:\.\d{3})*(?:,\d{2})?/, (m, spatie) => '€' + spatie + euro(prijs).slice(2))).join(zin), t);
+    s = s.replace(/<title>[^<]*<\/title>|<meta\b[^>]*\bcontent="[^"]*"[^>]*>/g, zet);
+  }
 
   // 3) Gestructureerde gegevens
   s = s.replace(/(<script type="application\/ld\+json">\s*)([\s\S]*?)(\s*<\/script>)/g, (m, a, json, b) => {

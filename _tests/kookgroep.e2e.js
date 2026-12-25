@@ -39,7 +39,7 @@ const veld = (post, naam) => { const m = post.match(new RegExp('name="' + naam.r
   { const { ctx, p, st } = await nieuw(b, { viewport: { width: 1280, height: 900 } });
     assert(!(await p.$('.prijs-tabel')), 'oude prijstabel is weg');
     assert(!(await p.textContent('.artikel > p')).includes('€'), 'geen prijzen in de introductie'); assert((await p.textContent('.faq-blok')).includes('€ 90') && (await p.textContent('.faq-blok')).includes('€ 60 (exclusief Perilex-stekker)'), 'prijzen in de FAQ');
-    assert.strictEqual(await p.title(), 'Perilex laten aansluiten? Vanaf € 60 | ElektroKlik');
+    assert.strictEqual(await p.title(), 'Perilex aansluiten of kookgroep aanleggen | ElektroKlik');
     assert.strictEqual(await prijs(p), 'Kies wat u wilt laten doen');
     assert(await p.isHidden('#kg-vorige'));
     await volgende(p); assert(await p.isVisible('#kgf-werk'), 'eerst een keuze maken');

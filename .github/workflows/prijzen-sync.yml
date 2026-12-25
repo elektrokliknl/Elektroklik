@@ -1,11 +1,11 @@
 name: Prijzen in pagina's bijwerken
 
-# Na het publiceren van nieuwe prijzen via /beheer/ (laadpalen/data/config.json)
+# Na het publiceren van nieuwe prijzen (laadpalen/data/config.json, assets/kookgroep/config.json of assets/deurbel/config.json)
 # worden de vaste prijzen in de HTML, de gegevens voor Google en het Merchant Center-productbestand automatisch gelijkgetrokken.
 on:
   push:
     branches: [main]
-    paths: ['laadpalen/data/config.json']
+    paths: ['laadpalen/data/config.json', 'assets/kookgroep/config.json', 'assets/deurbel/config.json']
   workflow_dispatch:
 
 permissions:
@@ -23,6 +23,7 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 20
+      - run: python3 _tools/maak-deurbelpagina.py
       - run: node _tools/sync-prijzen.js
       - run: node _tools/google-feed.js
       - name: Wijzigingen vastleggen

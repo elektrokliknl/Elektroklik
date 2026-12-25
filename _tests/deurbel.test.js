@@ -114,7 +114,7 @@ t('alle prijzen op de pagina komen uit config.json', () => {
 });
 t('SEO: titel, meta, H1, canonical, Open Graph', () => {
   assert(html.includes('<title>Videodeurbel laten installeren vanaf €60 | ElektroKlik</title>'));
-  assert(html.includes('<meta name="description" content="Ring, eufy of Google Nest deurbel laten installeren vanaf €60? Ook beltrafo vervangen vanaf €65. Bereken direct online uw prijs bij ElektroKlik." />'));
+  assert(html.includes('<meta name="description" content="Ring, eufy of Google Nest laten installeren? Draadloos vanaf €' + C.tarieven.accu.prijs + ', bedraad vanaf €' + C.tarieven.deurbel.prijs + '. Ook alleen uw beltrafo vervangen kan vanaf €' + Math.min(C.tarieven.trafoEigen.prijs, C.tarieven.trafo.prijs) + '. Bereken uw prijs." />'));
   assert.strictEqual((html.match(/<h1[ >]/g) || []).length, 1);
   assert(html.includes('<h1>Videodeurbel laten installeren <span>vanaf €60</span></h1>'));
   assert(html.includes('<link rel="canonical" href="https://www.elektroklik.nl/videodeurbel-installeren/" />'));
