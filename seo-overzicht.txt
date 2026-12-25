@@ -1,0 +1,187 @@
+SEO-OVERZICHT WWW.ELEKTROKLIK.NL
+Peildatum: 25 december 2026, gegevens van de live website (gelijk aan de laatste versie, er staan geen wijzigingen klaar).
+Aantal openbare, indexeerbare pagina's: 26
+
+Gebruikte richtlijnen (indicatief, Google kort af op pixelbreedte, niet op een vast aantal tekens):
+- SEO-titel: maximaal 60 tekens
+- Meta description: maximaal 155 tekens
+Tekens geteld inclusief spaties en leestekens; € en – tellen als 1 teken.
+
+Markeringen: [TITEL TE LANG] [OMSCHRIJVING TE LANG] [TITEL ONTBREEKT] [OMSCHRIJVING ONTBREEKT] [H1 ONTBREEKT] [DUBBELE TITEL] [DUBBELE OMSCHRIJVING] [NIET IN SITEMAP]
+
+======================================================================
+1. https://www.elektroklik.nl/
+Markering: [OMSCHRIJVING TE LANG]
+SEO-titel (59 tekens): Elektricien Amersfoort | Laadpaal & Meterkast | ElektroKlik
+Meta description (163 tekens): Elektricien nodig in Amersfoort of omgeving? ElektroKlik installeert laadpalen, vervangt meterkasten en verzorgt elektra. Vaste prijs vooraf. Vraag uw offerte aan!
+H1: Elektricien voor uw woning of bedrijf
+======================================================================
+2. https://www.elektroklik.nl/diensten/
+Markering: geen
+SEO-titel (52 tekens): Diensten | Elektricien Amersfoort e.o. | ElektroKlik
+Meta description (155 tekens): Alle diensten van ElektroKlik in Amersfoort en omgeving: laadpaal, thuisbatterij, meterkast, perilex, alarm- en camerasystemen, video-deurbel en storingen.
+H1: Waarmee kunnen wij u helpen?
+======================================================================
+3. https://www.elektroklik.nl/laadpalen/
+Markering: [TITEL TE LANG] [OMSCHRIJVING TE LANG]
+SEO-titel (68 tekens): Laadpaal inclusief installatie kopen | Amersfoort e.o. | ElektroKlik
+Meta description (177 tekens): Laadpaal thuis kopen inclusief professionele installatie. Kies uit Easee, Zaptec Go 2 of Peblar, bereken direct uw prijs en laat alles verzorgen door ElektroKlik uit Amersfoort.
+H1: Uw laadpaal thuis, compleet geïnstalleerd.
+======================================================================
+4. https://www.elektroklik.nl/laadpalen/easee-charge-max/
+Markering: [TITEL TE LANG] [OMSCHRIJVING TE LANG]
+SEO-titel (68 tekens): Easee Charge Max inclusief installatie – met MID-meter | ElektroKlik
+Meta description (185 tekens): Easee Charge Max laadpaal inclusief standaardinstallatie. Compact en slim, met MID-gecertificeerde energiemeter voor zakelijke verrekening. Bekijk de prijs en stel uw installatie samen.
+H1: Easee Charge Max inclusief installatie
+======================================================================
+5. https://www.elektroklik.nl/laadpalen/peblar-home/
+Markering: [TITEL TE LANG] [OMSCHRIJVING TE LANG]
+SEO-titel (65 tekens): Peblar Home inclusief installatie – vaste laadkabel | ElektroKlik
+Meta description (179 tekens): Peblar Home laadpaal inclusief standaardinstallatie en load balancing. In Nederland ontwikkeld, met vaste laadkabel van 5 of 7,5 meter en laden met zonne-energie. Bekijk de prijs.
+H1: Peblar Home inclusief installatie
+======================================================================
+6. https://www.elektroklik.nl/laadpalen/peblar-business/
+Markering: [TITEL TE LANG] [OMSCHRIJVING TE LANG]
+SEO-titel (67 tekens): Peblar Business inclusief installatie – met MID-meter | ElektroKlik
+Meta description (174 tekens): Peblar Business laadpaal inclusief standaardinstallatie en load balancing. Tot 22 kW, MID-gecertificeerde energiemeter en vaste laadkabel van 5 of 7,5 meter. Bekijk de prijs.
+H1: Peblar Business inclusief installatie
+======================================================================
+7. https://www.elektroklik.nl/laadpalen/garantie/
+Markering: [OMSCHRIJVING TE LANG]
+SEO-titel (57 tekens): Garantievoorwaarden laadpaal en installatie | ElektroKlik
+Meta description (179 tekens): Garantievoorwaarden van ElektroKlik: 2 jaar aanvullende garantie op de installatie van uw laadpaal, naast de fabrieksgarantie van Easee, Zaptec of Peblar en uw wettelijke rechten.
+H1: Garantievoorwaarden laadpaal en installatie
+======================================================================
+8. https://www.elektroklik.nl/laadpalen/zaptec-go-2/
+Markering: [OMSCHRIJVING TE LANG]
+SEO-titel (58 tekens): Zaptec Go 2 inclusief installatie | ElektroKlik Amersfoort
+Meta description (165 tekens): Zaptec Go 2 laadpaal inclusief standaardinstallatie. Premium ontwerp, MID-gecertificeerde meter, wifi, 4G en Bluetooth. Bekijk de prijs en stel uw installatie samen.
+H1: Zaptec Go 2 inclusief installatie
+======================================================================
+9. https://www.elektroklik.nl/laadpalen/vergelijken/
+Markering: [TITEL TE LANG] [OMSCHRIJVING TE LANG]
+SEO-titel (65 tekens): Laadpalen vergelijken: Easee, Zaptec Go 2 en Peblar | ElektroKlik
+Meta description (163 tekens): Vergelijk de Easee Charge Max, Zaptec Go 2 en Peblar Home en Business naast elkaar: prijs inclusief installatie, functies, MID-meter, load balancing en toepassing.
+H1: Laadpalen vergelijken
+======================================================================
+10. https://www.elektroklik.nl/laadpalen/werkgebied/
+Markering: [OMSCHRIJVING TE LANG]
+SEO-titel (60 tekens): Laadpaal installeren in Amersfoort en omgeving | ElektroKlik
+Meta description (191 tekens): ElektroKlik installeert laadpalen in Amersfoort en tot circa 70 km daaromheen: Utrecht, Hilversum, Veenendaal, Ede, Barneveld, Harderwijk, Apeldoorn, Almere en meer. Voorrijkosten inbegrepen.
+H1: Laadpaal installeren in Amersfoort en omgeving
+======================================================================
+11. https://www.elektroklik.nl/laadpalen/samenstellen/
+Markering: [TITEL TE LANG] [OMSCHRIJVING TE LANG]
+SEO-titel (66 tekens): Stel uw laadpaal samen – prijs inclusief installatie | ElektroKlik
+Meta description (168 tekens): Stel in een paar stappen uw laadpaal en installatie samen en bekijk direct uw persoonlijke prijsindicatie. Easee, Zaptec Go 2 of Peblar, geïnstalleerd door ElektroKlik.
+H1: Stel uw laadpaal samen
+======================================================================
+12. https://www.elektroklik.nl/meterkasten-en-elektra/
+Markering: [TITEL TE LANG] [OMSCHRIJVING TE LANG]
+SEO-titel (61 tekens): Meterkasten en Elektra | Elektricien Amersfoort | ElektroKlik
+Meta description (188 tekens): Meterkast vervangen, uitbreiden of extra groep plaatsen? ElektroKlik is uw elektricien in Amersfoort en omgeving voor meterkastwerk, kookgroep, Perilex, extra stopcontacten en verlichting.
+H1: Meterkasten en elektra
+======================================================================
+13. https://www.elektroklik.nl/alarm-en-camerasystemen/
+Markering: [OMSCHRIJVING TE LANG]
+SEO-titel (52 tekens): Alarm- en camerasystemen | Beveiliging | ElektroKlik
+Meta description (187 tekens): Alarm- en camerasystemen laten installeren voor uw woning of klein bedrijfspand? ElektroKlik verzorgt alarm, camerabewaking, toegangscontrole en nette afwerking in Amersfoort en omgeving.
+H1: Alarm- en camerasystemen
+======================================================================
+14. https://www.elektroklik.nl/thuisbatterij/
+Markering: [TITEL TE LANG] [OMSCHRIJVING TE LANG]
+SEO-titel (71 tekens): Thuisbatterij installeren in Amersfoort | Kosten & advies | ElektroKlik
+Meta description (186 tekens): Thuisbatterij laten installeren in Amersfoort en omgeving. Sla uw zonne-energie op en haal er meer uit na het einde van de salderingsregeling in 2027. Vraag vrijblijvend een offerte aan.
+H1: Thuisbatterij laten installeren in Amersfoort en omgeving
+======================================================================
+15. https://www.elektroklik.nl/offerte/
+Markering: [OMSCHRIJVING TE LANG]
+SEO-titel (57 tekens): Offerte aanvragen | Vrijblijvend | ElektroKlik Amersfoort
+Meta description (171 tekens): Vraag in 2 minuten een vrijblijvende offerte aan voor uw laadpaal, thuisbatterij, meterkast, beveiliging of storing. Reactie binnen 1 werkdag. ElektroKlik, Amersfoort e.o.
+H1: Vraag uw vrijblijvende offerte aan
+======================================================================
+16. https://www.elektroklik.nl/contact/
+Markering: [TITEL TE LANG] [OMSCHRIJVING TE LANG]
+SEO-titel (62 tekens): Contact Elektricien | Bel of App ElektroKlik – Amersfoort e.o.
+Meta description (189 tekens): Neem contact op met ElektroKlik – gediplomeerde elektricien in Amersfoort en omgeving. Bereikbaar via telefoon, WhatsApp of contactformulier voor meterkast, laadpaal, camerasysteem en meer.
+H1: Neem contact op
+======================================================================
+17. https://www.elektroklik.nl/over-ons/
+Markering: [TITEL TE LANG] [OMSCHRIJVING TE LANG]
+SEO-titel (66 tekens): Over Ons | Gediplomeerde Elektricien ElektroKlik – Amersfoort e.o.
+Meta description (171 tekens): Maak kennis met ElektroKlik: een team van gediplomeerde elektrotechnici in Amersfoort en omgeving. Betrouwbaar, persoonlijk en vakkundig – voor particulieren en bedrijven.
+H1: Vakmanschap staat voorop
+======================================================================
+18. https://www.elektroklik.nl/blog/
+Markering: [TITEL TE LANG] [OMSCHRIJVING TE LANG]
+SEO-titel (65 tekens): Blog | Tips & Kosten van een Elektricien | ElektroKlik Amersfoort
+Meta description (156 tekens): Praktische artikelen van een gecertificeerd elektricien uit Amersfoort: kosten van perilex, kookgroep, laadpaal en meterkast, plus hulp bij storingen thuis.
+H1: Elektra Blog
+======================================================================
+19. https://www.elektroklik.nl/blog/perilex-aansluiten-kosten/
+Markering: [OMSCHRIJVING TE LANG]
+SEO-titel (50 tekens): Perilex laten aansluiten? Vanaf € 60 | ElektroKlik
+Meta description (161 tekens): Perilex laten aansluiten door een elektricien? Bekijk de mogelijkheden vanaf € 60. Bereken direct uw prijs bij ElektroKlik en vraag eenvoudig uw installatie aan.
+H1: Perilex aansluiten of kookgroep laten installeren
+======================================================================
+20. https://www.elektroklik.nl/videodeurbel-installeren/
+Markering: geen
+SEO-titel (54 tekens): Videodeurbel laten installeren vanaf €60 | ElektroKlik
+Meta description (144 tekens): Ring, eufy of Google Nest deurbel laten installeren vanaf €60? Ook beltrafo vervangen vanaf €65. Bereken direct online uw prijs bij ElektroKlik.
+H1: Videodeurbel laten installeren vanaf €60
+======================================================================
+21. https://www.elektroklik.nl/blog/salderingsregeling-2027/
+Markering: [TITEL TE LANG] [OMSCHRIJVING TE LANG]
+SEO-titel (77 tekens): Einde salderingsregeling 2027: wat betekent het + thuisbatterij | ElektroKlik
+Meta description (187 tekens): De salderingsregeling stopt per 1 januari 2027. Wat betekent dit voor uw zonnepanelen, en is een thuisbatterij dan slim? Een gecertificeerd elektricien uit Amersfoort legt het helder uit.
+H1: Einde salderingsregeling in 2027: wat betekent het voor u?
+======================================================================
+22. https://www.elektroklik.nl/blog/laadpaal-installeren-kosten/
+Markering: [OMSCHRIJVING TE LANG]
+SEO-titel (55 tekens): Laadpaal laten installeren? Vanaf € 1.475 | ElektroKlik
+Meta description (187 tekens): Een laadpaal inclusief installatie en load balancing kost bij ElektroKlik vanaf € 1.475 incl. btw. Bekijk de prijzen per laadpaal, wat er is inbegrepen en waar uw totaalprijs van afhangt.
+H1: Laadpaal laten installeren: kosten vanaf € 1.475
+======================================================================
+23. https://www.elektroklik.nl/blog/laadpaal-1-fase-of-3-fase/
+Markering: [OMSCHRIJVING TE LANG]
+SEO-titel (59 tekens): 1-fase of 3-fase laadpaal: wat heeft u nodig? | ElektroKlik
+Meta description (157 tekens): Wat is het verschil tussen een 1-fase en 3-fase laadpaal? Laadsnelheid in kW en kilometers per uur, hoe u uw aansluiting herkent en wanneer 3-fase zin heeft.
+H1: 1-fase of 3-fase laadpaal: wat heeft u nodig?
+======================================================================
+24. https://www.elektroklik.nl/blog/laadpaal-load-balancing/
+Markering: [TITEL TE LANG] [OMSCHRIJVING TE LANG]
+SEO-titel (79 tekens): Load balancing bij een laadpaal: wat is het en heeft u het nodig? | ElektroKlik
+Meta description (175 tekens): Wat is load balancing bij een laadpaal, waarom voorkomt het dat uw hoofdzekering doorslaat en wat heeft u ervoor nodig? Bij ElektroKlik is load balancing standaard inbegrepen.
+H1: Load balancing bij een laadpaal: wat is het?
+======================================================================
+25. https://www.elektroklik.nl/privacyverklaring/
+Markering: [OMSCHRIJVING TE LANG]
+SEO-titel (31 tekens): Privacyverklaring | ElektroKlik
+Meta description (159 tekens): Lees hoe ElektroKlik omgaat met uw persoonsgegevens bij aanvragen, offertes, laadpaalinstallaties, foto’s, cookies en contact via e-mail, telefoon en WhatsApp.
+H1: Privacyverklaring ElektroKlik
+======================================================================
+26. https://www.elektroklik.nl/algemene-voorwaarden/
+Markering: [NIET IN SITEMAP]
+SEO-titel (34 tekens): Algemene voorwaarden | ElektroKlik
+Meta description (148 tekens): De algemene voorwaarden van ElektroKlik voor offertes en opdrachten, zoals de installatie van laadpalen: betaling, planning, garantie en bedenktijd.
+H1: Algemene voorwaarden ElektroKlik
+======================================================================
+
+SAMENVATTING
+Te lange titel (13): /laadpalen/, /laadpalen/easee-charge-max/, /laadpalen/peblar-home/, /laadpalen/peblar-business/, /laadpalen/vergelijken/, /laadpalen/samenstellen/, /meterkasten-en-elektra/, /thuisbatterij/, /contact/, /over-ons/, /blog/, /blog/salderingsregeling-2027/, /blog/laadpaal-load-balancing/
+Te lange omschrijving (23): /, /laadpalen/, /laadpalen/easee-charge-max/, /laadpalen/peblar-home/, /laadpalen/peblar-business/, /laadpalen/garantie/, /laadpalen/zaptec-go-2/, /laadpalen/vergelijken/, /laadpalen/werkgebied/, /laadpalen/samenstellen/, /meterkasten-en-elektra/, /alarm-en-camerasystemen/, /thuisbatterij/, /offerte/, /contact/, /over-ons/, /blog/, /blog/perilex-aansluiten-kosten/, /blog/salderingsregeling-2027/, /blog/laadpaal-installeren-kosten/, /blog/laadpaal-1-fase-of-3-fase/, /blog/laadpaal-load-balancing/, /privacyverklaring/
+Ontbrekende titel, omschrijving of H1: geen
+Dubbele titels: geen
+Dubbele omschrijvingen: geen
+Binnen beide richtlijnen (3): /diensten/, /videodeurbel-installeren/, /algemene-voorwaarden/
+Indexeerbaar maar niet in de sitemap: /algemene-voorwaarden/
+
+NIET MEEGENOMEN (niet indexeerbaar)
+- /404.html (foutpagina, noindex)
+- /beheer/ (noindex, nofollow)
+- /uw-offerte/ (noindex, nofollow)
+- /laadpalen/bedankt/ (noindex, nofollow)
+- /blog/video-deurbel-installeren/ (doorverwijzing naar /videodeurbel-installeren/)
+- /contact.html, /diensten.html, /offerte.html, /over-ons.html, /privacy.html (doorverwijzingen naar de nieuwe adressen)
+- /laadpalen/alfen-eve-single-pro-line/, /laadpalen/alfen-eve-single-s-line/ (doorverwijzing naar /laadpalen/, noindex)
+- /laadpalen/easee-charge-up/ (doorverwijzing naar /laadpalen/easee-charge-max/, noindex)
