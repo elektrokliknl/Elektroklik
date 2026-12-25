@@ -51,7 +51,7 @@ function paginas(dir, uit = []) {
   assert.strictEqual(await p.$$eval('.services-grid > *', l => l.length), 6, 'diensten inclusief Perilex en videodeurbel');
   const db = JSON.parse(fs.readFileSync(path.join(ROOT, 'assets/deurbel/config.json'), 'utf8'));
   const minDb = Math.min(...Object.entries(db.tarieven).filter(([k]) => k !== 'storingKwartier').map(([, v]) => v.prijs));
-  assert(tekst.includes('Vanaf € ' + minDb), 'laagste videodeurbelprijs');
+  assert(tekst.includes('vanaf € ' + minDb), 'laagste videodeurbelprijs');
   assert(fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8').match(/data-db-min>€ (\d+)</g).every(m => m.includes('€ ' + minDb + '<')), 'vaste videodeurbelprijs in de HTML klopt');
 
   // Doorklikken vanaf de homepage
