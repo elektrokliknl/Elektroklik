@@ -31,9 +31,9 @@ function paginas(dir, uit = []) {
   const ctx = await mk({ viewport: { width: 1280, height: 900 } });
   const p = await ctx.newPage();
 
-  // 1) Drie keuzes bovenaan de homepage, met de juiste bestemming en prijs
+  // 1) Prijscalculators in de groene band, met de juiste bestemming en prijs
   await p.goto(BASE + '/'); await p.waitForTimeout(500);
-  const keuzes = await p.$$eval('.hero .hk-kaart', l => l.map(a => [a.querySelector('strong').textContent, a.querySelector('.hk-knop').textContent.replace('→', '').trim(), a.getAttribute('href')]));
+  const keuzes = await p.$$eval('#prijs-berekenen .hk-kaart', l => l.map(a => [a.querySelector('strong').textContent, a.querySelector('.hk-knop').textContent.replace('→', '').trim(), a.getAttribute('href')]));
   assert.deepStrictEqual(keuzes, [
     ['Laadpaal installeren', 'Bereken mijn prijs', 'laadpalen/samenstellen/'],
     ['Perilex & kookgroep aansluiten', 'Bereken mijn prijs', 'blog/perilex-aansluiten-kosten/#samenstellen'],
@@ -43,12 +43,17 @@ function paginas(dir, uit = []) {
   const lp = JSON.parse(fs.readFileSync(path.join(ROOT, 'laadpalen/data/config.json'), 'utf8'));
   const kg = JSON.parse(fs.readFileSync(path.join(ROOT, 'assets/kookgroep/config.json'), 'utf8'));
   const minLp = Math.min(...lp.producten.map(x => x.vanafprijs)), minKg = Math.min(...Object.values(kg.werk).map(w => w.prijs));
-  const tekst = await p.textContent('.hero .hk');
+  const tekst = await p.textContent('#prijs-berekenen .hk');
   assert(tekst.includes('€ ' + minLp.toLocaleString('nl-NL')), 'laagste laadpaalprijs');
   assert(tekst.includes('€ ' + minKg), 'laagste Perilex-prijs');
   assert(fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8').match(/data-kg-min="werk">€ (\d+)</g).every(m => m.includes('€ ' + minKg + '<')), 'vaste Perilex-prijs in de HTML klopt');
   assert(await p.$('#homeFunnelForm'), 'algemeen offerteformulier blijft op de homepage');
-  assert.strictEqual(await p.$$eval('.services-grid > *', l => l.length), 6, 'diensten inclusief Perilex en videodeurbel');
+  assert.deepStrictEqual(await p.$$eval('.hp4-dienst', l => l.map(a => [a.querySelector('h3').textContent, a.getAttribute('href')])), [
+    ['Laadpalen', 'laadpalen/'], ['Perilex en kookgroepen', 'blog/perilex-aansluiten-kosten/'], ["Videodeurbellen en beltrafo's", 'videodeurbel-installeren/'],
+    ['Meterkasten en elektra', 'meterkasten-en-elektra/'], ['Alarm- en camerasystemen', 'alarm-en-camerasystemen/'], ['Thuisbatterijen', 'thuisbatterij/'],
+  ], 'zes aanklikbare dienstkaarten');
+  assert.deepStrictEqual(await p.$$eval('.hp4-hero .hp4-btn', l => l.map(a => a.getAttribute('href'))), ['#offerte-aanvragen', '#prijs-berekenen'], 'knoppen bovenaan');
+  assert(await p.$('#offerte-aanvragen #homeFunnelForm') && await p.$('#prijs-berekenen'), 'ankers van de knoppen bestaan');
   const db = JSON.parse(fs.readFileSync(path.join(ROOT, 'assets/deurbel/config.json'), 'utf8'));
   const minDb = Math.min(...Object.entries(db.tarieven).filter(([k]) => k !== 'storingKwartier').map(([, v]) => v.prijs));
   assert(tekst.includes('vanaf € ' + minDb), 'laagste videodeurbelprijs');
@@ -107,11 +112,11 @@ function paginas(dir, uit = []) {
     await c.close();
   }
 
-  // 6) Mobiel: keuzes bovenaan zichtbaar, vaste prijsknop op de Perilex-pagina
+  // 6) Mobiel: knoppen bovenaan in beeld, vaste prijsknop op de Perilex-pagina
   const m = await mk({ ...devices['iPhone 13'] }); const mp = await m.newPage();
   await mp.goto(BASE + '/'); await mp.waitForTimeout(400);
-  const eerste = await mp.$eval('.hk-kaart', a => a.getBoundingClientRect().bottom);
-  assert(eerste < (await mp.evaluate(() => innerHeight)), 'eerste keuze direct in beeld op mobiel');
+  const knop = await mp.$eval('.hp4-btn-2', a => a.getBoundingClientRect().bottom);
+  assert(knop < (await mp.evaluate(() => innerHeight)), 'beide knoppen direct in beeld op mobiel');
   assert(await mp.evaluate(() => document.documentElement.scrollWidth <= innerWidth), 'geen zijscroll mobiel');
   await mp.goto(BASE + PERILEX); await mp.waitForTimeout(400);
   const zichtbaar = () => mp.$eval('#kgSticky', e => e.classList.contains('zichtbaar'));

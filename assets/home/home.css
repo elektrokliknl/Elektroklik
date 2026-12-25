@@ -130,3 +130,7 @@ body .werk-sectie { padding-top: 104px; }
   body .werk-sectie { padding-top: 64px; }
   .hp4-over-beeld { height: 320px; }
 }
+
+/* Twee alinea's in Over ElektroKlik */
+.hp4-over-tekst > p + p { margin-top: -.6rem; }
+.hf-sectie .hp4-intro { margin-bottom: .9rem; }
