@@ -48,8 +48,7 @@ body .hp4-trust .trust-item span { color: #64748b; }
 .hp4-dienst { display: flex; flex-direction: column; background: #fff; border: 1px solid #e3ecea; border-radius: 20px; overflow: hidden; text-decoration: none; color: inherit; box-shadow: 0 2px 6px rgba(10,22,40,.04); transition: transform .25s, box-shadow .25s; }
 .hp4-dienst:hover { transform: translateY(-4px); box-shadow: 0 20px 44px rgba(10,22,40,.10); }
 .hp4-dienst:focus-visible { outline: 3px solid #14c4b4; outline-offset: 3px; }
-.hp4-dienst img { width: 100%; height: 220px; flex: none; object-fit: cover; display: block; }
-.hp4-dienst img.hp4-boven { object-position: 50% 0; }
+.hp4-dienst img { width: 100%; height: auto; aspect-ratio: 8 / 5; flex: none; object-fit: cover; display: block; }
 .hp4-dienst > div { display: flex; flex-direction: column; gap: .6rem; padding: 1.4rem 1.5rem 1.5rem; flex: 1; }
 .hp4-dienst h3 { font-size: 1.2rem; font-weight: 800; color: #0a1628; }
 .hp4-dienst p { color: #475569; font-size: .94rem; line-height: 1.65; flex: 1; }
@@ -124,8 +123,6 @@ body .werk-sectie { padding-top: 104px; }
   .hp4-sectie, .hp4-prijs { padding: 64px 0; }
   .hp4-kop { margin-bottom: 2rem; }
   .hp4-diensten { grid-template-columns: 1fr; gap: 1rem; }
-  .hp4-dienst { flex-direction: row; }
-  .hp4-dienst img { width: 108px; height: auto; align-self: stretch; }
   .hp4-dienst > div { padding: 1rem 1rem 1.05rem; gap: .4rem; }
   .hp4-dienst h3 { font-size: 1.04rem; }
   .hp4-dienst p { font-size: .86rem; line-height: 1.5; }
