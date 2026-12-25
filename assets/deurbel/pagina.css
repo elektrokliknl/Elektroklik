@@ -56,7 +56,6 @@ body:not(.shop) main > .artikel.db-pagina:first-child { padding-top: 104px; }
 .db-galerij { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
 .db-galerij figure { margin: 0; background: #fff; border: 1px solid var(--border); border-radius: 16px; overflow: hidden; }
 .db-galerij img { display: block; width: 100%; height: auto; aspect-ratio: 3 / 4; object-fit: cover; }
-.db-galerij figcaption { padding: .7rem .85rem; font-size: .84rem; color: var(--text-body); line-height: 1.45; }
 .artikel .db-rkop { margin-top: 1.8rem; }
 .db-reviews { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
 .db-review { margin: 0; background: #fff; border: 1px solid var(--border); border-radius: 16px; padding: 1rem 1.1rem; }
@@ -111,7 +110,6 @@ body:not(.shop) main > .artikel.db-pagina:first-child { padding-top: 104px; }
   .artikel .db-onder { font-size: .86rem; line-height: 1.5; margin-bottom: .7rem; }
   .artikel h2 { font-size: 1.25rem; margin-top: 2.2rem; }
   .db-galerij { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
-  .db-galerij figcaption { font-size: .74rem; padding: .5rem .55rem; }
   .prijs-tabel { font-size: .86rem; }
   .prijs-tabel th, .prijs-tabel td { padding: .65rem .7rem; }
   .db-cta-knoppen a { width: 100%; }

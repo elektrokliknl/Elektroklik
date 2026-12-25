@@ -267,7 +267,7 @@ body = '''<main id="inhoud">
 rijen = '\n'.join('        <tr><td>%s</td><td>%s</td></tr>' % (e(T[k]['tabel'] if k != 'deurbel' else 'Bedrade videodeurbel aansluiten'), p(k)) for k in TABEL)
 werk_html = '\n'.join('      <div class="db-werkkaart">%s<h3>%s</h3>%s%s</div>' % (ikoon(k), t, b, ('<p><a class="db-routeknop" href="%s">%s <span aria-hidden="true">→</span></a></p>' % knop) if knop else '') for k, t, b, knop in werk)
 merk_html = '\n'.join('      <div class="db-merk"><h3>%s</h3><p>%s</p></div>' % (t, e(b)) for t, b in merken)
-foto_html = '\n'.join('      <figure><img src="../img/werk/%s" width="%d" height="%d" alt="%s" loading="lazy" decoding="async"><figcaption>%s</figcaption></figure>' % (f, w, h, e(a), e(c)) for f, w, h, a, c in fotos)
+foto_html = '\n'.join('      <figure><img src="../img/werk/%s" width="%d" height="%d" alt="%s" loading="lazy" decoding="async"></figure>' % (f, w, h, e(a)) for f, w, h, a, c in fotos)
 review_html = '\n'.join('      <blockquote class="db-review"><p class="db-sterren" aria-label="5 van 5 sterren">★★★★★</p><p>“%s”</p><p class="db-rnaam"><strong>%s</strong> · %s</p></blockquote>' % (e(t), e(n), e(b)) for t, n, b in reviews)
 faq_html = '\n'.join('    <details class="db-faq"><summary><h3>%s</h3></summary><div><p>%s</p></div></details>' % (q, a) for q, a in FAQ)
 
