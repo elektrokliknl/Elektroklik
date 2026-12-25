@@ -103,7 +103,7 @@ function verwerk(file) {
     const head = s.slice(0, s.indexOf('</head>'));
     for (const [zin] of regels) if (!head.includes(zin)) fouten.push(`${rel}: zinsdeel "${zin}€…" niet gevonden in de metadata`);
     const zet = t => regels.reduce((u, [zin, prijs]) => u.split(zin).map((deel, i) => i === 0 ? deel : deel.replace(/^€( ?)\d{1,3}(?:\.\d{3})*(?:,\d{2})?/, (m, spatie) => '€' + spatie + euro(prijs).slice(2))).join(zin), t);
-    s = s.replace(/<title>[^<]*<\/title>|<meta\b[^>]*\bcontent="[^"]*"[^>]*>/g, zet);
+    s = s.replace(/<title>[^<]*<\/title>|<meta\b[^>]*\bcontent="[^"]*"[^>]*>|<script type="application\/ld\+json">[\s\S]*?<\/script>/g, zet);
   }
 
   // 3) Gestructureerde gegevens
