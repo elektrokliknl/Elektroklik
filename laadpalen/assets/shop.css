@@ -4,7 +4,7 @@
    Licht, rustig contentgedeelte met de bestaande navy-header.
    ========================================================= */
 :root {
-  --ek-primary: #0b7f75;        /* hoofdkleur actieknoppen (AA-contrast met wit) */
+  --ek-primary: #0a766c;        /* hoofdkleur actieknoppen (AA-contrast met wit) */
   --ek-primary-hover: #096a62;
   --ek-primary-soft: #e6f5f3;
   --ek-petrol: #0a4a63;         /* uit het logo */
@@ -145,7 +145,8 @@ body.shop main { display: block; }
 .usp { background: #fff; border: 1px solid var(--ek-line); border-radius: var(--ek-radius); padding: 24px; }
 .usp .ic { width: 44px; height: 44px; border-radius: 12px; background: var(--ek-primary-soft); color: var(--ek-primary); display: flex; align-items: center; justify-content: center; margin-bottom: 14px; }
 .usp .ic svg { width: 22px; height: 22px; }
-.usp h3 { font-size: 1.08rem; margin-bottom: .35rem; }
+.usp h3, .usp .usp-kop { font-size: 1.08rem; margin-bottom: .35rem; }
+.usp .usp-kop { font-family: 'Exo 2', sans-serif; font-weight: 700; color: var(--ek-ink); letter-spacing: -.01em; line-height: normal; }
 .usp p { font-size: .95rem; color: var(--ek-muted); }
 
 /* ---------- Stappen ---------- */
@@ -804,3 +805,10 @@ nav.subnav { position: sticky; top: 72px; left: auto; right: auto; z-index: 50; 
 /* ---------- Configurator: installatiemoment ---------- */
 .moment-q { margin-bottom: 20px; }
 .cta-actions .cta-tel { color: #fff; text-decoration: underline; }
+
+/* Ruimte vasthouden tot de configurator en de vergelijkingstabel geladen zijn, zodat de pagina niet verspringt */
+#stepHost:has(> noscript) { min-height: 1200px; }
+#compare:empty { min-height: 1520px; }
+@media (max-width: 1200px) { #compare:empty { min-height: 1640px; } }
+@media (max-width: 900px) { #compare:empty { min-height: 1800px; } }
+@media (max-width: 640px) { #stepHost:has(> noscript) { min-height: 1940px; } }

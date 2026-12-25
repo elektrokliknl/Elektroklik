@@ -1,5 +1,5 @@
 /* ElektroKlik – kookgroep- en Perilex-configurator (in de stijl van de laadpalenconfigurator) */
-.kg { --kg-p: #0b7f75; --kg-p2: #0e9a86; --kg-ink: #0f1b2d; --kg-tekst: #334155; --kg-mut: #5b6b80; --kg-lijn: #e3e8ef; --kg-bg: #f5f7fa; --kg-zacht: #e6f5f3; --kg-warn: #8a4b00; --kg-warnbg: #fff7e8; --kg-err: #c62828;
+.kg { --kg-p: #0a766c; --kg-p2: #0e9a86; --kg-ink: #0f1b2d; --kg-tekst: #334155; --kg-mut: #5b6b80; --kg-lijn: #e3e8ef; --kg-bg: #f5f7fa; --kg-zacht: #e6f5f3; --kg-warn: #8a4b00; --kg-warnbg: #fff7e8; --kg-err: #c62828;
   margin: 1.4rem 0 2.4rem; font-family: 'DM Sans', system-ui, sans-serif; color: var(--kg-tekst); }
 .kg *, .kg *::before, .kg *::after { box-sizing: border-box; }
 .kg-kaartvak { background: #fff; border: 1px solid var(--kg-lijn); border-radius: 18px; box-shadow: 0 14px 36px rgba(15, 27, 45, .07); position: relative; }
@@ -110,4 +110,16 @@ body:has(.kg) { overflow-x: clip; }
   .kg-knoppen { flex: 1 1 100%; } .kg-knoppen .kg-knop { flex: 1; }
   .kg-prijs { font-size: 1.2rem; }
   body.kg-in-beeld .whatsapp-btn { bottom: calc(var(--kg-voet-h, 200px) + 12px); width: 48px; height: 48px; font-size: 1.3rem; }
+}
+
+/* Ruimte vasthouden tot de calculator geladen is, zodat de pagina niet verspringt */
+#kookgroep:has(> noscript) { min-height: 740px; }
+#deurbel:has(> noscript) { min-height: 510px; }
+#kookgroep #kg-stap:empty { min-height: 570px; }
+#deurbel #kg-stap:empty { min-height: 310px; }
+@media (max-width: 640px) {
+  #kookgroep:has(> noscript) { min-height: 1150px; }
+  #deurbel:has(> noscript) { min-height: 720px; }
+  #kookgroep #kg-stap:empty { min-height: 950px; }
+  #deurbel #kg-stap:empty { min-height: 470px; }
 }

@@ -79,8 +79,13 @@
     return '<svg viewBox="0 0 120 170"' + a + '><rect x="16" y="10" width="88" height="146" rx="14" fill="#f3f5f7" stroke="#b9c1cb"/><rect x="34" y="30" width="52" height="22" rx="4" fill="#26303a"/><rect x="40" y="36" width="24" height="3" rx="1.5" fill="#7fd1c6"/><circle cx="60" cy="112" r="15" fill="#2c343d"/><circle cx="60" cy="112" r="6" fill="#47515c"/><text x="60" y="78" fill="#55606c" font-size="8" font-family="sans-serif" text-anchor="middle"></text></svg>';
   };
   EK.imgUrl = function (src) { return src.indexOf('http') === 0 || src.charAt(0) === '/' ? src : BASE + src; };
+  // Afmetingen van de productfoto's, zodat de browser vooraf ruimte vrijhoudt (de opmaak bepaalt de getoonde grootte)
+  var MAAT = { 'easee-voorkant-2.webp': [445, 600], 'peblar-voorkant.webp': [650, 650], 'peblar-zijaanzicht.webp': [650, 650], 'zaptec-go-2-voorkant.webp': [650, 650], 'zaptec-go-2-zijaanzicht.webp': [650, 650], 'werk-laadpaal-zaptec.jpg': [675, 900] };
+  EK.maat = function (src) { var m = MAAT[String(src).split('/').pop()]; return m ? ' width="' + m[0] + '" height="' + m[1] + '"' : ''; };
   EK.productMedia = function (p, cls) {
-    if (p.afbeelding) return '<img src="' + EK.esc(EK.imgUrl(p.afbeelding)) + '" alt="' + EK.esc(p.afbeeldingAlt || p.naam) + '" loading="lazy" class="' + (cls || '') + '">';
+    if (p.afbeelding) {
+      return '<img src="' + EK.esc(EK.imgUrl(p.afbeelding)) + '" alt="' + EK.esc(p.afbeeldingAlt || p.naam) + '"' + EK.maat(p.afbeelding) + ' loading="lazy" class="' + (cls || '') + '">';
+    }
     return EK.illustratie(p.id, p.naam);
   };
   /** Bij laadpalen met vaste laadkabel: korte toelichting op de kabellengtes en prijzen. */

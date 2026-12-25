@@ -57,6 +57,7 @@
     .steps-grid { display: grid; grid-template-columns: repeat(4,1fr); gap: 1.5rem; }
     .step-card { background: var(--card-bg); border: 1px solid var(--border); border-radius: 16px; padding: 1.8rem; }
     .step-number { font-family: 'Exo 2'; font-size: 2.5rem; font-weight: 900; color: rgba(0,212,255,.15); line-height: 1; margin-bottom: .8rem; }
+    .step-number::before { content: attr(data-n); }
     .step-card h3 { font-size: 1rem; margin-bottom: .5rem; }
     .step-card p { color: var(--text-body); line-height: 1.6; font-size: .9rem; }
     .faq-list { max-width: 800px; margin: 0 auto; }
@@ -165,7 +166,7 @@
 
 <nav id="navbar">
   <div class="nav-inner">
-    <a class="logo" href="../"><img src="../logo-wit.png" alt="ElektroKlik elektricien en elektrotechniek" class="site-logo-img"></a>
+    <a class="logo" href="../"><img src="../logo-wit.webp" alt="ElektroKlik elektricien en elektrotechniek" class="site-logo-img" width="194" height="34"></a>
     <ul class="nav-links">
       <li><a href="../" id="nav-home">Home</a></li>
       <li><a href="../laadpalen/" id="nav-laadpalen" class="nav-laadpalen">Laadpalen</a></li>
@@ -307,22 +308,22 @@
     </div>
     <div class="steps-grid">
       <div class="step-card">
-        <div class="step-number">01</div>
+        <div class="step-number" data-n="01" aria-hidden="true"></div>
         <h3>Stel uw vraag of vraag een offerte aan</h3>
         <p>Beschrijf kort wat u wilt. Via het formulier, telefoon of WhatsApp – wij reageren snel.</p>
       </div>
       <div class="step-card">
-        <div class="step-number">02</div>
+        <div class="step-number" data-n="02" aria-hidden="true"></div>
         <h3>Beoordeling en prijs</h3>
         <p>Wij beoordelen uw situatie en geven een heldere prijs vooraf, zonder verrassingen achteraf.</p>
       </div>
       <div class="step-card">
-        <div class="step-number">03</div>
+        <div class="step-number" data-n="03" aria-hidden="true"></div>
         <h3>Uitvoering op locatie</h3>
         <p>We komen op het afgesproken moment, werken netjes en zorgen voor een goede afwerking.</p>
       </div>
       <div class="step-card">
-        <div class="step-number">04</div>
+        <div class="step-number" data-n="04" aria-hidden="true"></div>
         <h3>Oplevering</h3>
         <p>Na afloop testen we alles en leggen we kort uit wat er is gedaan. U ontvangt een nette factuur.</p>
       </div>
@@ -395,13 +396,13 @@
 <footer>
   <div class="footer-main">
     <div class="footer-brand">
-      <img src="../logo-wit.png" alt="ElektroKlik elektricien" class="site-logo-img">
+      <img src="../logo-wit.webp" alt="ElektroKlik elektricien" class="site-logo-img" width="194" height="34">
       <p>Professionele elektrotechnische werkzaamheden voor particulieren en bedrijven. Heldere communicatie, vakkundige uitvoering en maatwerk voor iedere klant.</p>
-      <div class="social-links"><a href="https://www.facebook.com/people/ElektroKliknl/61563486633011/" aria-label="Facebook">f</a><a href="https://www.linkedin.com/in/elektro-klik-503481358/" aria-label="LinkedIn">in</a><a href="https://wa.me/31850600572" target="_blank" aria-label="WhatsApp">💬</a></div>
+      <div class="social-links"><a href="https://www.facebook.com/people/ElektroKliknl/61563486633011/" aria-label="Facebook">f</a><a href="https://www.linkedin.com/in/elektro-klik-503481358/" ><span aria-hidden="true">in</span><span class="vh">LinkedIn</span></a><a href="https://wa.me/31850600572" target="_blank" aria-label="WhatsApp">💬</a></div>
     </div>
-    <div class="footer-col"><h4>Navigatie</h4><a href="../">Home</a><a href="../diensten/">Diensten</a><a href="../blog/">Blog</a><a href="../over-ons/">Over Ons</a><a href="../contact/">Contact</a><a href="../offerte/">Offerte aanvragen</a></div>
-    <div class="footer-col"><h4>Diensten</h4><a href="../laadpalen/">Laadpalen</a><a href="../blog/perilex-aansluiten-kosten/">Perilex en kookgroep</a><a href="../videodeurbel-installeren/">Videodeurbel</a><a href="../meterkasten-en-elektra/">Meterkasten en elektra</a><a href="../thuisbatterij/">Thuisbatterij</a><a href="../alarm-en-camerasystemen/">Alarm- en camerasystemen</a></div>
-    <div class="footer-col"><h4>Contact</h4><a href="mailto:info@elektroklik.nl">info@elektroklik.nl</a><a href="tel:+31850600572">085 060 05 72</a><a href="https://wa.me/31850600572" target="_blank">WhatsApp</a><a href="../contact/">Contactformulier</a></div>
+    <div class="footer-col"><h2 class="footer-kop">Navigatie</h2><a href="../">Home</a><a href="../diensten/">Diensten</a><a href="../blog/">Blog</a><a href="../over-ons/">Over Ons</a><a href="../contact/">Contact</a><a href="../offerte/">Offerte aanvragen</a></div>
+    <div class="footer-col"><h2 class="footer-kop">Diensten</h2><a href="../laadpalen/">Laadpalen</a><a href="../blog/perilex-aansluiten-kosten/">Perilex en kookgroep</a><a href="../videodeurbel-installeren/">Videodeurbel</a><a href="../meterkasten-en-elektra/">Meterkasten en elektra</a><a href="../thuisbatterij/">Thuisbatterij</a><a href="../alarm-en-camerasystemen/">Alarm- en camerasystemen</a></div>
+    <div class="footer-col"><h2 class="footer-kop">Contact</h2><a href="mailto:info@elektroklik.nl">info@elektroklik.nl</a><a href="tel:+31850600572">085 060 05 72</a><a href="https://wa.me/31850600572" target="_blank">WhatsApp</a><a href="../contact/">Contactformulier</a></div>
   </div>
   <div class="footer-bottom"><span>© 2026 ElektroKlik. Alle rechten voorbehouden. · <a href="../privacyverklaring/" style="color:inherit">Privacyverklaring</a> · <a href="#cookies" onclick="window.ekCookieInstellingen &amp;&amp; window.ekCookieInstellingen(); return false;" style="color:inherit">Cookie-instellingen</a> ⚡ Vakmanschap &amp; Kwaliteit</span></div>
 </footer>

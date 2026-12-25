@@ -10,7 +10,7 @@ body:not(.shop) main > .artikel.db-pagina:first-child { padding-top: 104px; }
 
 /* Bovenkant: compact, zodat de configurator snel in beeld is */
 .db-kruimel { font-size: .8rem; color: var(--gray-mid); margin-bottom: .55rem; }
-.db-kruimel a { color: var(--gray-mid); text-decoration: none; }
+.db-kruimel a { color: var(--gray-mid); text-decoration: underline; text-underline-offset: 2px; }
 .db-kruimel a:hover { color: var(--electric); text-decoration: underline; }
 .db-sub { display: inline-block; margin: 0 0 .6rem !important; font-size: .78rem !important; font-weight: 700; letter-spacing: 1.2px; text-transform: uppercase; color: #0b7f75 !important; line-height: 1.4 !important; }
 .artikel .db-lead { font-size: 1rem; margin-bottom: .55rem; }

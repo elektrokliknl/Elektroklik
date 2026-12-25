@@ -38,7 +38,7 @@ body .hp4-trust .trust-item span { color: #64748b; }
 /* ---------- Algemene sectie-opmaak ---------- */
 .hp4-sectie { padding: 104px 0; background: #f7faf9; }
 .hp4-kop { max-width: 720px; margin-bottom: 3rem; }
-.hp4-sectie .section-label, .hp4-prijs .section-label { color: #0b7f75; }
+.hp4-sectie .section-label, .hp4-prijs .section-label { color: #0a766c; }
 .hp4-sectie h2, .hp4-prijs h2 { font-size: clamp(2rem, 3.4vw, 2.9rem); font-weight: 900; letter-spacing: -.8px; line-height: 1.1; color: #0a1628; text-wrap: balance; }
 .hp4-sectie h2 span { color: #0b8f80; }
 .hp4-kop p { color: #475569; line-height: 1.7; margin-top: 1rem; }
@@ -54,7 +54,7 @@ body .hp4-trust .trust-item span { color: #64748b; }
 .hp4-dienst p { color: #475569; font-size: .94rem; line-height: 1.65; flex: 1; }
 .hp4-dienst p strong { color: #0a1628; }
 .hp4-tag { align-self: flex-start; margin-top: .4rem; font-size: .78rem; font-weight: 800; letter-spacing: .3px; padding: .35rem .7rem; border-radius: 999px; background: #f1f5f9; color: #475569; }
-.hp4-tag-online { background: #e7f6f3; color: #0b7f75; }
+.hp4-tag-online { background: #e7f6f3; color: #0a766c; }
 
 /* ---------- Online prijs berekenen ---------- */
 .hp4-prijs { position: relative; padding: 104px 0; background: linear-gradient(135deg, #0a6d7c 0%, #0e9a86 50%, #22bf83 100%); overflow: hidden; }
@@ -81,7 +81,7 @@ body .werk-sectie { padding-top: 104px; }
 .hp4-over-tekst > p { color: #475569; line-height: 1.75; margin: 1.1rem 0 1.5rem; }
 .hp4-punten-donker li { color: #0a1628; font-weight: 600; }
 .hp4-punten-donker svg { background: #e7f6f3; color: #0b8f80; }
-.hp4-link { display: inline-flex; gap: .4rem; margin-top: 1.8rem; color: #0b8f80; font-weight: 800; text-decoration: none; }
+.hp4-link { display: inline-flex; gap: .4rem; margin-top: 1.8rem; color: #0b7f75; font-weight: 800; text-decoration: none; }
 .hp4-link:hover { text-decoration: underline; }
 
 /* ---------- Tablet ---------- */
@@ -143,8 +143,8 @@ body .werk-sectie { padding-top: 104px; }
 .hp4-storing-ikoon svg { width: 24px; height: 24px; }
 .hp4-storing-tekst h3 { font-size: 1.2rem; font-weight: 800; color: #0a1628; margin-bottom: .2rem; }
 .hp4-storing-tekst > span { color: #475569; font-size: .94rem; line-height: 1.55; }
-.hp4-storing-knop { white-space: nowrap; padding: .75rem 1.1rem; border-radius: 12px; background: #0b8f80; color: #fff; font-weight: 800; font-size: .9rem; }
-.hp4-storing:hover .hp4-storing-knop { background: #097a6d; }
+.hp4-storing-knop { white-space: nowrap; padding: .75rem 1.1rem; border-radius: 12px; background: #0b7f75; color: #fff; font-weight: 800; font-size: .9rem; }
+.hp4-storing:hover .hp4-storing-knop { background: #086b62; }
 @media (max-width: 640px) {
   .hp4-storing { grid-template-columns: auto minmax(0, 1fr); gap: .5rem .9rem; margin-top: 1rem; padding: 1rem; align-items: start; }
   .hp4-storing-ikoon { width: 42px; height: 42px; border-radius: 12px; }

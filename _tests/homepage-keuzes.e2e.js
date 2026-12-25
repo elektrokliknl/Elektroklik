@@ -86,7 +86,7 @@ function paginas(dir, uit = []) {
     const nav = html.slice(html.indexOf('class="nav-links"'), html.indexOf('</ul>', html.indexOf('class="nav-links"')));
     assert(/Laadpalen<\/a><\/li>\s*<li><a href="[^"]*blog\/perilex-aansluiten-kosten\/" id="nav-perilex"/.test(nav), 'Perilex naast Laadpalen: ' + u);
     assert(/<a href="[^"]*blog\/perilex-aansluiten-kosten\/" onclick="toggleMobileNav\(\)">Perilex en kookgroep<\/a>/.test(html), 'mobiel menu: ' + u);
-    assert(/<h4>Diensten<\/h4>(<a [^>]*>Laadpalen<\/a>)?<a href="[^"]*blog\/perilex-aansluiten-kosten\/">Perilex en kookgroep<\/a>/.test(html), 'footer: ' + u);
+    assert(/<h2 class="footer-kop">Diensten<\/h2>(<a [^>]*>Laadpalen<\/a>)?<a href="[^"]*blog\/perilex-aansluiten-kosten\/">Perilex en kookgroep<\/a>/.test(html), 'footer: ' + u);
     // Menu: Diensten weg, Videodeurbel na Perilex, Blog als laatste vóór de offerteknop
     const ids = [...nav.matchAll(/<a [^>]*>([^<]+)<\/a>/g)].map(x => x[1]);
     assert.deepStrictEqual(ids, ['Home', 'Laadpalen', 'Perilex', 'Videodeurbel', 'Over Ons', 'Contact', 'Blog', 'Offerte aanvragen'], 'menuvolgorde: ' + u);
