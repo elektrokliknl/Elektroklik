@@ -59,6 +59,12 @@
     .hf-storing-bel svg { flex:none; margin-top:2px; color:#ea580c; }
     .hf-storing-bel p { margin:0; font-size:.84rem; line-height:1.5; }
     .hf-storing-bel a { color:#c2410c; font-weight:800; white-space:nowrap; }
+    .hf-storing-bel p + p { margin-top:4px; }
+    .hf-storing-info { margin:8px 0 0; padding:8px 11px; background:#fff7ed; border:1px solid #fed7aa; border-radius:8px; font-size:.8rem; line-height:1.5; color:#7c2d12; }
+    .hf-storing-info a { color:#c2410c; font-weight:800; white-space:nowrap; }
+    .hf-groep-hint { font-weight:500; color:#94a3b8; font-size:.72rem; text-transform:none; letter-spacing:0; }
+    .hf-radio-pil input[type=checkbox] { position:absolute; opacity:0; width:0; height:0; }
+    #homeFunnel textarea.fout { border-color:#ef4444; }
     #homeFunnel textarea { width:100%; padding:11px 13px; background:#fff; border:1px solid #d5dbe6; border-radius:8px; color:#0f172a; font-family:'DM Sans',sans-serif; font-size:.9rem; line-height:1.5; outline:none; resize:vertical; min-height:80px; transition:border-color .18s, box-shadow .18s; }
     #homeFunnel textarea::placeholder { color:#9aa6b8; }
     #homeFunnel textarea:focus { border-color:var(--teal-light); box-shadow:0 0 0 3px rgba(20,196,180,.16); }
@@ -794,46 +800,56 @@
             <div id="hf-vragen-storing" class="hf-verborgen">
               <div class="hf-storing-bel">
                 <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
-                <p><strong>Is het dringend?</strong> Bel ons direct op <a href="tel:+31850600572">085 060 05 72</a>.</p>
-              </div>
-              <div class="hf-veld">
-                <span class="hf-groep-label">Wat is er aan de hand?</span>
-                <div class="hf-radio-rij" role="radiogroup">
-                  <label class="hf-radio-pil"><input type="radio" name="hf_st_wat" value="Aardlekschakelaar slaat af"><span>Aardlekschakelaar slaat af</span></label>
-                  <label class="hf-radio-pil"><input type="radio" name="hf_st_wat" value="Eén groep valt uit"><span>Eén groep valt uit</span></label>
-                  <label class="hf-radio-pil"><input type="radio" name="hf_st_wat" value="Stroom in het hele huis weg"><span>Stroom in het hele huis weg</span></label>
-                  <label class="hf-radio-pil"><input type="radio" name="hf_st_wat" value="Stopcontact of lamp werkt niet"><span>Stopcontact of lamp werkt niet</span></label>
-                  <label class="hf-radio-pil"><input type="radio" name="hf_st_wat" value="Anders"><span>Anders</span></label>
+                <div>
+                  <p><strong>Is het dringend?</strong> Bel ons direct op <a href="tel:+31850600572">085 060 05 72</a>.</p>
+                  <p class="hf-storing-112"><strong>Rook, brand of direct gevaar?</strong> Bel direct <a href="tel:112">112</a>.</p>
                 </div>
               </div>
               <div class="hf-veld">
-                <span class="hf-groep-label">Wanneer gebeurt het?</span>
-                <div class="hf-radio-rij" role="radiogroup">
-                  <label class="hf-radio-pil"><input type="radio" name="hf_st_wanneer" value="Steeds opnieuw"><span>Steeds opnieuw</span></label>
-                  <label class="hf-radio-pil"><input type="radio" name="hf_st_wanneer" value="Af en toe"><span>Af en toe</span></label>
-                  <label class="hf-radio-pil"><input type="radio" name="hf_st_wanneer" value="Bij een bepaald apparaat"><span>Bij een bepaald apparaat</span></label>
-                  <label class="hf-radio-pil"><input type="radio" name="hf_st_wanneer" value="Eén keer gebeurd"><span>Eén keer gebeurd</span></label>
+                <span class="hf-groep-label">Wat is er aan de hand? <span class="hf-groep-hint">Meerdere antwoorden mogelijk</span></span>
+                <div class="hf-radio-rij" id="hf-st-wat-rij">
+                  <label class="hf-radio-pil"><input type="checkbox" class="hf-st-wat" value="De aardlekschakelaar slaat af"><span>De aardlekschakelaar slaat af</span></label>
+                  <label class="hf-radio-pil"><input type="checkbox" class="hf-st-wat" value="Een groep of zekering valt uit"><span>Een groep of zekering valt uit</span></label>
+                  <label class="hf-radio-pil"><input type="checkbox" class="hf-st-wat" value="Geen stroom in de hele woning"><span>Geen stroom in de hele woning</span></label>
+                  <label class="hf-radio-pil"><input type="checkbox" class="hf-st-wat" value="Geen stroom in een deel van de woning"><span>Geen stroom in een deel van de woning</span></label>
+                  <label class="hf-radio-pil"><input type="checkbox" class="hf-st-wat" value="Kortsluiting"><span>Kortsluiting</span></label>
+                  <label class="hf-radio-pil"><input type="checkbox" class="hf-st-wat" value="Stopcontact werkt niet"><span>Stopcontact werkt niet</span></label>
+                  <label class="hf-radio-pil"><input type="checkbox" class="hf-st-wat" value="Verlichting werkt niet of knippert"><span>Verlichting werkt niet of knippert</span></label>
+                  <label class="hf-radio-pil"><input type="checkbox" class="hf-st-wat" value="Storing bij het inschakelen van een apparaat"><span>Storing bij het inschakelen van een apparaat</span></label>
+                  <label class="hf-radio-pil"><input type="checkbox" class="hf-st-wat" value="Anders / oorzaak onbekend"><span>Anders / oorzaak onbekend</span></label>
                 </div>
+                <input type="hidden" name="hf_st_wat" id="hf-st-wat" value="">
+              </div>
+              <div class="hf-veld hf-verborgen" id="hf-st-buren-veld">
+                <span class="hf-groep-label">Hebben uw buren ook geen stroom?</span>
+                <div class="hf-radio-rij" role="radiogroup">
+                  <label class="hf-radio-pil"><input type="radio" name="hf_st_buren" value="Ja"><span>Ja</span></label>
+                  <label class="hf-radio-pil"><input type="radio" name="hf_st_buren" value="Nee"><span>Nee</span></label>
+                  <label class="hf-radio-pil"><input type="radio" name="hf_st_buren" value="Weet ik niet"><span>Weet ik niet</span></label>
+                </div>
+                <p class="hf-storing-info hf-verborgen" id="hf-st-buren-info">Dan ligt de storing waarschijnlijk niet in uw woning. Bel het Nationaal Storingsnummer <a href="tel:08009009">0800-9009</a>.</p>
               </div>
               <div class="hf-veld hf-verborgen" id="hf-st-apparaat-veld">
-                <label for="hf-st-apparaat">Bij welk apparaat?</label>
+                <label for="hf-st-apparaat">Welk apparaat?</label>
                 <input type="text" id="hf-st-apparaat" name="Storing bij apparaat" placeholder="Bijv. wasmachine, oven of waterkoker">
               </div>
               <div class="hf-veld">
                 <span class="hf-groep-label">Hoe snel wilt u geholpen worden?</span>
                 <div class="hf-radio-rij" role="radiogroup">
                   <label class="hf-radio-pil"><input type="radio" name="hf_st_spoed" value="Zo snel mogelijk"><span>Zo snel mogelijk</span></label>
-                  <label class="hf-radio-pil"><input type="radio" name="hf_st_spoed" value="Binnen een paar dagen"><span>Binnen een paar dagen</span></label>
-                  <label class="hf-radio-pil"><input type="radio" name="hf_st_spoed" value="Geen haast"><span>Geen haast</span></label>
+                  <label class="hf-radio-pil"><input type="radio" name="hf_st_spoed" value="Binnen enkele dagen"><span>Binnen enkele dagen</span></label>
+                  <label class="hf-radio-pil"><input type="radio" name="hf_st_spoed" value="Binnen een week"><span>Binnen een week</span></label>
+                  <label class="hf-radio-pil"><input type="radio" name="hf_st_spoed" value="In overleg"><span>In overleg</span></label>
                 </div>
               </div>
               <div class="hf-veld">
-                <label for="hf-st-omschrijving">Omschrijf kort wat er gebeurt</label>
+                <label for="hf-st-omschrijving">Omschrijf kort wat er gebeurt <span class="hf-groep-hint" id="hf-st-omschrijving-hint">(optioneel)</span></label>
                 <textarea id="hf-st-omschrijving" name="Omschrijving storing" rows="3" placeholder="Bijv. sinds gisteren slaat de aardlekschakelaar af zodra de wasmachine aangaat."></textarea>
+                <span class="hf-fout" id="hf-fout-st-omschrijving">Omschrijf kort wat er aan de hand is.</span>
               </div>
               <div class="hf-veld hf-fotos" data-dienst="storing">
-                <span class="hf-groep-label">Foto van uw meterkast (optioneel)</span>
-                <p class="hf-fotos-uitleg">Op een foto van de meterkast zien wij welke groep of schakelaar is uitgeschakeld. U hoeft niets open te schroeven.</p>
+                <span class="hf-groep-label">Foto’s van de situatie (optioneel)</span>
+                <p class="hf-fotos-uitleg">Met een foto van uw meterkast of de plek van de storing kunnen wij uw aanvraag beter beoordelen. Maak alleen foto’s wanneer dit veilig kan. U hoeft niets open te schroeven.</p>
                 <ul class="hf-fotos-lijst"></ul>
                 <input type="file" id="hf-st-fotos" class="hf-fotos-input" accept="image/*,.heic,.heif" multiple>
                 <label for="hf-st-fotos" class="hf-fotos-knop"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg><span>Kies of maak een foto</span></label>
@@ -1044,7 +1060,7 @@
       if (fEl) fEl.style.display='none';
       return true;
     }
-    if (stap === 2) return true;
+    if (stap === 2) return typeof window.hfStoringOk === 'function' ? window.hfStoringOk() : true;
     if (stap === 3) {
       var ok = true;
       var naam = document.getElementById('hf-naam');
@@ -1102,14 +1118,48 @@
     });
   });
 
-  // Storing: apparaat-veld alleen tonen bij "Bij een bepaald apparaat"
-  document.querySelectorAll('input[name="hf_st_wanneer"]').forEach(function(r){
-    r.addEventListener('change', function(){
-      var aan = r.checked && r.value === 'Bij een bepaald apparaat';
-      var v = document.getElementById('hf-st-apparaat-veld'); if (v) v.classList.toggle('hf-verborgen', !aan);
-      var i = document.getElementById('hf-st-apparaat'); if (!aan && i) i.value = '';
+  // Storing: meerdere antwoorden, vervolgvragen en verplichte omschrijving bij "Anders"
+  (function(){
+    var vakjes = document.querySelectorAll('.hf-st-wat');
+    if (!vakjes.length) return;
+    var verborgen = document.getElementById('hf-st-wat');
+    function toon(id, aan){ var el = document.getElementById(id); if (el) el.classList.toggle('hf-verborgen', !aan); }
+    function gekozen(v){ return Array.prototype.some.call(vakjes, function(x){ return x.checked && x.value === v; }); }
+    function bijwerken(){
+      var lijst = [];
+      vakjes.forEach(function(x){
+        var l = x.closest('.hf-radio-pil'); if (l) l.classList.toggle('geselecteerd', x.checked);
+        if (x.checked) lijst.push(x.value);
+      });
+      if (verborgen) verborgen.value = lijst.join(', ');
+      var geenStroom = gekozen('Geen stroom in de hele woning');
+      toon('hf-st-buren-veld', geenStroom);
+      if (!geenStroom) {
+        document.querySelectorAll('input[name="hf_st_buren"]').forEach(function(r){ r.checked = false; var l = r.closest('.hf-radio-pil'); if (l) l.classList.remove('geselecteerd'); });
+        toon('hf-st-buren-info', false);
+      }
+      var apparaat = gekozen('Storing bij het inschakelen van een apparaat');
+      toon('hf-st-apparaat-veld', apparaat);
+      var i = document.getElementById('hf-st-apparaat'); if (!apparaat && i) i.value = '';
+      var anders = gekozen('Anders / oorzaak onbekend');
+      var hint = document.getElementById('hf-st-omschrijving-hint');
+      if (hint) hint.textContent = anders ? '' : '(optioneel)';
+      if (!anders) hfFout(document.getElementById('hf-st-omschrijving'), 'hf-fout-st-omschrijving', false);
+    }
+    vakjes.forEach(function(x){ x.addEventListener('change', bijwerken); });
+    document.querySelectorAll('input[name="hf_st_buren"]').forEach(function(r){
+      r.addEventListener('change', function(){ toon('hf-st-buren-info', r.checked && r.value === 'Ja'); });
     });
-  });
+    var oms = document.getElementById('hf-st-omschrijving');
+    if (oms) oms.addEventListener('input', function(){ if (oms.value.trim()) hfFout(oms, 'hf-fout-st-omschrijving', false); });
+    window.hfStoringOk = function(){
+      if (hfGetDienst() !== 'storing' || !gekozen('Anders / oorzaak onbekend')) return true;
+      var leeg = !oms || oms.value.trim().length < 3;
+      hfFout(oms, 'hf-fout-st-omschrijving', leeg);
+      if (leeg && oms) { oms.scrollIntoView({ block: 'center' }); try { oms.focus({ preventScroll: true }); } catch (e) {} }
+      return !leeg;
+    };
+  })();
 
   // Meterkast vervolgvragen: Kookgroep en Extra groep
   (function(){
