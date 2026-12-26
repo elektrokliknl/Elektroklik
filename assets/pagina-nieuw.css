@@ -85,8 +85,12 @@ body.np-pagina .internal-link:hover { background: #e7f6f3; border-color: #0b8f80
 /* Kop van dienstpagina's iets kleiner dan op de homepage */
 body .hero.hero-v3.np-hero h1 { font-size: clamp(2.2rem, 3.5vw, 3.1rem); }
 
-/* Meterkast: de voor-en-na-foto in het vierkante vak, op mobiel als enige foto */
-.np-beeld-mk .hp4-f2 { object-position: 50% 50%; }
+/* Meterkast: voor-en-nafoto groot links (breed genoeg voor beide labels), op mobiel als enige foto */
+.hp4-beeld.np-beeld-mk { grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); height: 470px; }
+.np-beeld-mk .hp4-f1 { object-position: 50% 40%; }
+.np-beeld-mk .hp4-f2 { object-position: 50% 58%; }
+@media (max-width: 1200px) { .hp4-beeld.np-beeld-mk { grid-template-columns: minmax(0, 1.9fr) minmax(0, 1fr); height: 400px; } }
+@media (max-width: 640px) { .hp4-beeld.np-beeld-mk { height: auto; } .hp4-beeld.np-beeld-mk img.hp4-f1 { aspect-ratio: 1 / 1; } }
 
 /* Twee foto's naast elkaar (thuisbatterij) */
 .hp4-beeld.np-beeld-2 { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-rows: minmax(0, 1fr); }
@@ -96,8 +100,6 @@ body .hero.hero-v3.np-hero h1 { font-size: clamp(2.2rem, 3.5vw, 3.1rem); }
 @media (max-width: 640px) {
   .np-hero .np-kruimel { margin-bottom: .6rem; }
   .hp4-beeld.np-beeld-2 .hp4-f1 { display: none; }
-  .hp4-beeld.np-beeld-mk .hp4-f1 { display: none; }
-  .hp4-beeld.np-beeld-mk .hp4-f2 { display: block; aspect-ratio: 1 / 1; height: auto; }
   body .hero.hero-v3.np-hero h1 { font-size: 1.9rem; }
   .hp4-beeld.np-beeld-2 .hp4-f2 { display: block; margin-top: 0; height: auto; aspect-ratio: 4 / 3; object-position: 50% 60%; }
   body.np-pagina .feature-card .icon.np-ikoon { width: 42px; height: 42px; margin-bottom: .9rem; }
