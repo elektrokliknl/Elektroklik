@@ -234,3 +234,13 @@ body.np-pagina .mk-merk h3 { font-size: .95rem; margin: 0; color: #334155; font-
 .mk-merk { padding: 1rem; justify-content: center; }
 .mk-merk .mk-merk-logo { margin-bottom: 0; height: 88px; }
 @media (max-width: 640px) { .mk-merk { padding: .6rem; } .mk-merk .mk-merk-logo { height: 64px; } }
+
+/* Onderdelen zonder foto: lijst over de volle breedte */
+.mk-onderdelen.mk-zonder-foto { grid-template-columns: 1fr; }
+.mk-zonder-foto .mk-lijst { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+@media (max-width: 900px) { .mk-zonder-foto .mk-lijst { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 768px) { .mk-zonder-foto .mk-lijst { grid-template-columns: 1fr; } }
+
+/* Prijsindicatie bij de kosten */
+.mk-indicatie { background: #eaf6f3; border-left: 3px solid #0b8f80; border-radius: 0 12px 12px 0; padding: .8rem 1rem; color: #334155 !important; }
+.mk-indicatie strong { color: #0a1628; }
