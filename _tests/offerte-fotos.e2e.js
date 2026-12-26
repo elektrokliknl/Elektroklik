@@ -105,7 +105,7 @@ const FOTO = n => ({ name: 'meterkast' + n + '.png', mimeType: 'image/png', buff
     assert.strictEqual(uploads(posts[0]).length, 0, 'geen meterkastfoto’s bij storing'); assert.strictEqual(veld(posts[0], 'Foto’s meterkast'), null);
 
     // 6) Meterkastpagina → offerte met meterkast gekozen
-    await p.goto(BASE + '/meterkasten-en-elektra/'); await p.click('.hero .btn-primary, button.btn-primary >> nth=0');
+    await p.goto(BASE + '/meterkasten-en-elektra/'); await p.click('.np-hero .hp4-btn-1');
     await p.waitForURL('**/offerte/?dienst=groepenkast'); await p.waitForSelector('#hf-stap2:not(.hf-verborgen)');
     assert(await p.$eval('input[name=hf_dienst][value=groepenkast]', i => i.checked));
 

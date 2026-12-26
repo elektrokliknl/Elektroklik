@@ -107,3 +107,103 @@ body .hero.hero-v3.np-hero h1 { font-size: clamp(2.2rem, 3.5vw, 3.1rem); }
 body.np-pagina .artikel .cta-blok { background: linear-gradient(180deg, #eaf6f3 0%, #f5f8fb 100%); border: 1px solid #d5e9e5; border-radius: 20px; box-shadow: 0 2px 6px rgba(10,22,40,.04); }
 body.np-pagina .artikel .cta-blok .btn-primary { background: #0b8f80; color: #fff; border-radius: 14px; box-shadow: 0 10px 24px rgba(11,143,128,.25); }
 body.np-pagina .artikel .cta-blok .btn-primary:hover { background: #097a6d; }
+
+/* ===== Meterkastpagina ===== */
+.hp4-hero .mk-foto-tip { display: flex; align-items: center; gap: .45rem; margin-top: .7rem; color: #0b7f75; font-size: .9rem; font-weight: 600; }
+.mk-foto-tip svg { width: 18px; height: 18px; flex: none; }
+body.np-pagina .mk-band { background: #f5f8fb; border-top: 1px solid #e6eeec; border-bottom: 1px solid #e6eeec; }
+body.np-pagina .mk-band.mk-wit { background: #fff; }
+.mk-sectie .mk-kop { max-width: 760px; margin-bottom: 2rem; }
+.mk-kop .section-label { margin-bottom: .6rem; }
+body.np-pagina .mk-kop h2 { font-size: clamp(1.7rem, 3vw, 2.4rem); font-weight: 900; letter-spacing: -.5px; line-height: 1.15; color: #0a1628; margin-bottom: 1rem; }
+body.np-pagina .mk-kop h2 span { color: #0b8f80; }
+.mk-kop p { color: #475569; line-height: 1.75; margin-bottom: .8rem; }
+.mk-twee { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; }
+body.np-pagina .mk-twee .feature-card { padding: 1.8rem; background: #fff; }
+
+/* Compacte oproep met camera-icoon */
+.mk-cta { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 1.2rem; margin-top: 1.5rem; padding: 1.3rem 1.5rem; background: linear-gradient(180deg, #eaf6f3 0%, #f2f9f7 100%); border: 1px solid #d5e9e5; border-radius: 20px; }
+.mk-cta .mk-cta-ikoon { width: 48px; height: 48px; border-radius: 14px; }
+.mk-cta .mk-cta-ikoon svg { width: 24px; height: 24px; }
+.mk-cta-tekst p { margin: 0; color: #475569; line-height: 1.6; font-size: .95rem; }
+.mk-cta-tekst p.mk-cta-kop { color: #0a1628; font-weight: 800; font-size: 1.05rem; margin-bottom: .2rem; }
+.mk-cta .hp4-btn { white-space: nowrap; }
+.mk-cta-groot { margin-top: 2.5rem; }
+
+/* Merkkaarten: alle vier even groot en gelijk behandeld */
+.mk-merken { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1.2rem; }
+.mk-merk { background: #fff; border: 1px solid #e3ecea; border-radius: 20px; padding: 1.5rem; box-shadow: 0 2px 6px rgba(10,22,40,.04); display: flex; flex-direction: column; }
+.mk-merk-logo { height: 72px; border-radius: 14px; background: #f5f8fb; border: 1px solid #edf2f1; display: grid; place-items: center; margin-bottom: 1.1rem; padding: 0 1rem; }
+.mk-merk-logo span { font-family: 'Exo 2', sans-serif; font-weight: 800; font-size: 1.25rem; color: #334155; letter-spacing: .2px; text-align: center; line-height: 1.15; }
+.mk-merk-logo img { max-height: 40px; max-width: 80%; width: auto; height: auto; object-fit: contain; }
+body.np-pagina .mk-merk h3 { color: #0a1628; font-weight: 800; font-size: 1.05rem; margin-bottom: .55rem; }
+.mk-merk p { color: #475569; line-height: 1.65; font-size: .93rem; margin: 0; }
+.mk-merken-noot { max-width: 760px; margin: 1.8rem auto 0; text-align: center; color: #475569; line-height: 1.7; }
+
+/* Onderdelen van een groepenkast */
+.mk-onderdelen { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, .65fr); gap: 3rem; align-items: start; }
+.mk-lijst { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 1rem 1.5rem; }
+.mk-lijst li { display: flex; gap: .9rem; align-items: flex-start; }
+.mk-lijst .np-ikoon { width: 40px; height: 40px; border-radius: 12px; flex: none; }
+.mk-lijst .np-ikoon svg { width: 20px; height: 20px; }
+body.np-pagina .mk-lijst h3 { font-size: .98rem; font-weight: 800; color: #0a1628; margin: .15rem 0 .2rem; }
+.mk-lijst p { color: #475569; line-height: 1.55; font-size: .9rem; margin: 0; }
+.mk-noot { margin-top: 1.5rem; color: #475569; font-style: italic; }
+.mk-foto { margin: 0; position: sticky; top: 100px; }
+.mk-foto img { width: 100%; height: auto; border-radius: 20px; box-shadow: 0 18px 40px rgba(10,22,40,.12); display: block; }
+.mk-foto figcaption, .mk-werk-foto figcaption { color: #64748b; font-size: .85rem; margin-top: .6rem; line-height: 1.45; }
+
+/* Kosten */
+.mk-kosten { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr); gap: 3rem; align-items: start; }
+.mk-prijskaart { background: #f5f8fb; border: 1px solid #e3ecea; border-radius: 20px; padding: 1.6rem 1.7rem; }
+body.np-pagina .mk-prijskaart h3 { font-size: 1.05rem; font-weight: 800; color: #0a1628; margin-bottom: 1rem; }
+.mk-checks { list-style: none; padding: 0; margin: 0; display: grid; gap: .6rem; }
+.mk-checks li { display: flex; gap: .6rem; align-items: flex-start; color: #334155; line-height: 1.5; font-size: .95rem; }
+.mk-checks svg { width: 18px; height: 18px; flex: none; color: #0b8f80; margin-top: 2px; stroke-width: 2.4; }
+
+/* Veilig en vakmanschap */
+.mk-veilig-sectie { padding-top: 64px; padding-bottom: 64px; }
+.mk-veilig { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 1.5rem; max-width: 900px; margin: 0 auto; }
+.mk-veilig .mk-veilig-ikoon { width: 56px; height: 56px; border-radius: 16px; }
+.mk-veilig .mk-veilig-ikoon svg { width: 28px; height: 28px; }
+body.np-pagina .mk-veilig h2 { font-size: clamp(1.5rem, 2.6vw, 2rem); font-weight: 900; color: #0a1628; margin-bottom: .8rem; }
+body.np-pagina .mk-veilig h2 span { color: #0b8f80; }
+.mk-veilig p { color: #475569; line-height: 1.75; margin-bottom: .7rem; }
+
+/* Ons werk */
+.mk-werk { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.4rem; }
+.mk-werk-foto { margin: 0; }
+.mk-werk-foto img { width: 100%; height: auto; aspect-ratio: 1 / 1; object-fit: cover; border-radius: 18px; display: block; box-shadow: 0 10px 28px rgba(10,22,40,.08); }
+
+/* Veelgestelde vragen: antwoorden met alinea's en een link */
+body.np-pagina .faq-answer p { margin: 0 0 .5rem; }
+.mk-faq-link a { color: #0b7f75; font-weight: 700; text-decoration: none; }
+.mk-faq-link a:hover { text-decoration: underline; }
+
+/* Afsluitende oproep */
+body.np-pagina .cta-band h2 span { color: #0b8f80; }
+.mk-slot-knoppen { justify-content: center; margin-bottom: 2rem; }
+.mk-wa { width: 18px; height: 18px; margin-right: .1rem; vertical-align: -3px; }
+
+@media (max-width: 1100px) {
+  .mk-merken { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 900px) {
+  .mk-onderdelen, .mk-kosten { grid-template-columns: 1fr; gap: 2rem; }
+  .mk-foto { position: static; max-width: 420px; }
+  .mk-werk { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 768px) {
+  .mk-twee, .mk-lijst { grid-template-columns: 1fr; }
+  .mk-cta { grid-template-columns: auto minmax(0, 1fr); }
+  .mk-cta .hp4-btn { grid-column: 1 / -1; white-space: normal; text-align: center; justify-content: center; }
+}
+@media (max-width: 640px) {
+  .mk-merken { grid-template-columns: 1fr; }
+  .mk-merk-logo { height: 60px; }
+  .mk-werk { grid-template-columns: 1fr; }
+  .mk-cta { padding: 1.1rem; gap: .9rem; }
+  .mk-cta .mk-cta-ikoon { width: 40px; height: 40px; }
+  .mk-veilig { grid-template-columns: 1fr; gap: 1rem; }
+  .hp4-hero .mk-foto-tip { font-size: .85rem; }
+}

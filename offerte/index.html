@@ -1267,7 +1267,7 @@
   // Vooraf ingevuld vanaf een knop elders op de site, bijv. offerte/?dienst=meterkast
   (function(){
     var q = new URLSearchParams(location.search).get('dienst');
-    if (q !== 'meterkast' && q !== 'storing' && q !== 'groepenkast' && q !== 'thuisbatterij') return;
+    if (q !== 'meterkast' && q !== 'meterkast-uitbreiden' && q !== 'storing' && q !== 'groepenkast' && q !== 'thuisbatterij') return;
     function kies(naam, waarde){
       var r = document.querySelector('input[name="'+naam+'"][value="'+waarde+'"]');
       if (!r) return;
@@ -1277,6 +1277,7 @@
     if (q === 'storing') { kies('hf_dienst', 'storing'); hfToon(2, true); return; }
     if (q === 'groepenkast') { kies('hf_dienst', 'groepenkast'); hfToon(2, true); return; }
     if (q === 'thuisbatterij') { kies('hf_dienst', 'thuisbatterij'); hfToon(2, true); return; }
+    if (q === 'meterkast-uitbreiden') { kies('hf_dienst', 'groepenkast'); kies('hf_gk_werk', 'Uitbreiding'); hfToon(2, true); return; }
     kies('hf_dienst', 'groepenkast');
     kies('hf_gk_werk', 'Meterkast vervangen');
     hfToon(2, true);
