@@ -1,6 +1,6 @@
 # ElektroKlik
 
-> Gecertificeerd elektrotechnisch bedrijf in Amersfoort. Wij verzorgen elektrawerk voor particulieren en bedrijven in Amersfoort en omgeving, waaronder het installeren van laadpalen, het vervangen en uitbreiden van meterkasten, perilex- en kookgroepaansluitingen, monoblock airco's, alarm- en camerasystemen, video-deurbellen en het verhelpen van storingen. Werkzaamheden worden uitgevoerd volgens de geldende normen.
+> Gecertificeerd elektrotechnisch bedrijf in Amersfoort. Wij verzorgen elektrawerk voor particulieren en bedrijven in Amersfoort en omgeving, waaronder het installeren van laadpalen, het vervangen en uitbreiden van meterkasten, perilex- en kookgroepaansluitingen, thuisbatterijen, alarm- en camerasystemen, video-deurbellen en het verhelpen van storingen. Werkzaamheden worden uitgevoerd volgens de geldende normen.
 
 ## Bedrijfsgegevens
 
@@ -11,7 +11,7 @@
 - Telefoon: 085 060 05 72 (+31 85 060 05 72)
 - E-mail: info@elektroklik.nl
 - Website: https://www.elektroklik.nl
-- Offerte aanvragen: https://offerte.elektroklik.nl
+- Offerte aanvragen: https://www.elektroklik.nl/offerte/
 - Doelgroep: particulieren en bedrijven (geen utiliteitsbouw)
 - Beoordelingen: 5,0 sterren op Google, Zoofy en Trustoo
 
@@ -20,7 +20,7 @@
 - Laadpaal installeren: thuis of zakelijk, inclusief load balancing, geschikt voor 1-fase en 3-fase, alle merken laadpalen.
 - Meterkast en elektra: meterkast vervangen of uitbreiden, extra groep aanleggen, groepenkast vernieuwen.
 - Perilex en kookgroep: perilex stopcontact aansluiten, kookgroep aanleggen, inductiekookplaat aansluiten (1-fasig, 2-fasig of 3-fase).
-- Monoblock airco: airco zonder buitenunit plaatsen, geschikt voor appartementen, woningen en bedrijfspanden.
+- Thuisbatterijen: Sla uw zonne-energie op en profiteer maximaal, ook na het einde van de salderingsregeling in 2027. Advies, installatie en aansluiting.
 - Alarm- en camerasystemen: camerabewaking, alarmsystemen en toegangscontrole voor woningen en bedrijfspanden.
 - Videodeurbel installeren: Ring, eufy, Google Nest en andere merken monteren en aansluiten, bedraad of op accu, beltrafo plaatsen of vervangen, nieuwe deurbeldrading en storingsonderzoek. De klant kiest en levert de videodeurbel zelf.
 - Storingen verhelpen: aardlekschakelaar die afslaat, zekering die uitvalt, kortsluiting, stopcontact dat niet werkt.
@@ -51,5 +51,11 @@
 
 - Wat kost een perilex aansluiting: https://www.elektroklik.nl/blog/perilex-aansluiten-kosten/
 - Videodeurbel laten installeren, prijs berekenen: https://www.elektroklik.nl/videodeurbel-installeren/
+- Meterkasten en elektra: https://www.elektroklik.nl/meterkasten-en-elektra/
+- Alarm- en camerasystemen: https://www.elektroklik.nl/alarm-en-camerasystemen/
+- Thuisbatterijen: https://www.elektroklik.nl/thuisbatterij/
+- Salderingsregeling 2027: https://www.elektroklik.nl/blog/salderingsregeling-2027/
 - Alle diensten: https://www.elektroklik.nl/diensten/
+- Over ElektroKlik: https://www.elektroklik.nl/over-ons/
+- Offerte aanvragen: https://www.elektroklik.nl/offerte/
 - Contact: https://www.elektroklik.nl/contact/
