@@ -30,7 +30,7 @@
   <link rel="apple-touch-icon" href="../../logo.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Exo+2:wght@400;600;700;800;900&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../../style.css" />
+  <link rel="stylesheet" href="../../style.css?v=20261226" />
   <script type="application/ld+json">
 {"@context": "https://schema.org", "@graph": [{"@type": "Electrician", "@id": "https://www.elektroklik.nl/#bedrijf", "sameAs": ["https://www.facebook.com/people/ElektroKliknl/61563486633011/", "https://www.linkedin.com/in/elektro-klik-503481358/"], "name": "ElektroKlik", "url": "https://www.elektroklik.nl/", "email": "info@elektroklik.nl", "telephone": "+31850600572", "priceRange": "€€", "address": {"@type": "PostalAddress", "addressLocality": "Amersfoort", "addressRegion": "Utrecht", "addressCountry": "NL"}}, {"@type": "BlogPosting", "@id": "https://www.elektroklik.nl/blog/laadpaal-load-balancing/#artikel", "headline": "Load balancing bij een laadpaal: wat is het?", "description": "Lees hoe load balancing het laadvermogen aanpast aan uw stroomverbruik thuis, wat u ervoor nodig heeft en wat ElektroKlik standaard meelevert.", "author": {"@type": "Organization", "name": "ElektroKlik", "url": "https://www.elektroklik.nl/"}, "publisher": {"@id": "https://www.elektroklik.nl/#bedrijf"}, "datePublished": "2026-11-16", "dateModified": "2026-11-16", "mainEntityOfPage": "https://www.elektroklik.nl/blog/laadpaal-load-balancing/", "inLanguage": "nl-NL", "image": "https://www.elektroklik.nl/img/werk/laadpaal-hero.jpg"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.elektroklik.nl/"}, {"@type": "ListItem", "position": 2, "name": "Blog", "item": "https://www.elektroklik.nl/blog/"}, {"@type": "ListItem", "position": 3, "name": "Load balancing laadpaal", "item": "https://www.elektroklik.nl/blog/laadpaal-load-balancing/"}]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Heb ik load balancing nodig bij een 3-faseaansluiting?", "acceptedAnswer": {"@type": "Answer", "text": "Wij raden het altijd aan. Ook bij 3 x 25 A kan het totale verbruik tijdens het laden boven de capaciteit van uw aansluiting komen, zeker met een inductiekookplaat of warmtepomp. Bij ElektroKlik is het daarom standaard inbegrepen."}}, {"@type": "Question", "name": "Laadt mijn auto langzamer door load balancing?", "acceptedAnswer": {"@type": "Answer", "text": "Alleen op momenten dat u in huis veel stroom gebruikt. Zodra er weer ruimte is, laadt de auto op volle snelheid verder."}}, {"@type": "Question", "name": "Werkt load balancing zonder slimme meter?", "acceptedAnswer": {"@type": "Answer", "text": "De meest gebruikte oplossingen werken via de P1-poort van een slimme meter. Heeft u geen slimme meter, dan beoordelen wij vooraf welke oplossing mogelijk is."}}, {"@type": "Question", "name": "Wat kost load balancing?", "acceptedAnswer": {"@type": "Answer", "text": "Bij ElektroKlik niets extra: het is bij iedere laadpaal inbegrepen, inclusief de benodigde hardware."}}]}]}
   </script>
@@ -81,9 +81,17 @@
     <a class="logo" href="../../"><img src="../../logo-wit.webp" alt="ElektroKlik elektricien Amersfoort" class="site-logo-img" width="194" height="34"></a>
     <ul class="nav-links">
       <li><a href="../../" id="nav-home">Home</a></li>
-      <li><a href="../../laadpalen/" id="nav-laadpalen" class="nav-laadpalen">Laadpalen</a></li>
-      <li><a href="../../blog/perilex-aansluiten-kosten/" id="nav-perilex" class="nav-perilex">Perilex</a></li>
-      <li><a href="../../videodeurbel-installeren/" id="nav-deurbel" class="nav-deurbel">Videodeurbel</a></li>
+      <li class="nav-dd">
+        <button type="button" class="nav-dd-knop" aria-expanded="false" aria-controls="navDiensten">Diensten</button>
+        <ul class="nav-dd-menu" id="navDiensten">
+          <li><a href="../../laadpalen/" id="nav-laadpalen">Laadpalen</a></li>
+          <li><a href="../../blog/perilex-aansluiten-kosten/" id="nav-perilex">Perilex en kookgroep</a></li>
+          <li><a href="../../videodeurbel-installeren/" id="nav-deurbel">Videodeurbel</a></li>
+          <li><a href="../../meterkasten-en-elektra/" id="nav-meterkast">Meterkasten en elektra</a></li>
+          <li><a href="../../thuisbatterij/" id="nav-thuisbatterij">Thuisbatterij</a></li>
+          <li><a href="../../alarm-en-camerasystemen/" id="nav-alarm">Alarm- en camerasystemen</a></li>
+        </ul>
+      </li>
       <li><a href="../../over-ons/" id="nav-overons">Over Ons</a></li>
       <li><a href="../../contact/" id="nav-contact">Contact</a></li>
       <li><a href="../../blog/" id="nav-blog" class="active">Blog</a></li>
@@ -200,7 +208,7 @@
 
 <a class="whatsapp-btn" href="https://wa.me/31850600572" target="_blank" aria-label="WhatsApp ElektroKlik">💬</a>
 <div class="toast" id="toast"></div>
-<script src="../../script.js"></script>
+<script src="../../script.js?v=20261226"></script>
 <script src="../../consent.js" defer></script>
 </body>
 </html>

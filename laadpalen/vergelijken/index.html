@@ -22,7 +22,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Exo+2:wght@600;700;800;900&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../../style.css">
+  <link rel="stylesheet" href="../../style.css?v=20261226">
   <link rel="stylesheet" href="../../laadpalen/assets/shop.css">
   <!-- Google Consent Mode v2: standaard geen analytische/advertentiecookies tot de bezoeker toestemming geeft -->
   <script>
@@ -80,9 +80,17 @@
     <a class="logo" href="../../"><img src="../../logo-wit.webp" alt="ElektroKlik – naar de homepage" class="site-logo-img" width="194" height="34"></a>
     <ul class="nav-links">
       <li><a href="../../" class="">Home</a></li>
-      <li><a href="../../laadpalen/" class="nav-laadpalen active" aria-current="page">Laadpalen</a></li>
-      <li><a href="../../blog/perilex-aansluiten-kosten/" id="nav-perilex" class="nav-perilex">Perilex</a></li>
-      <li><a href="../../videodeurbel-installeren/" id="nav-deurbel" class="nav-deurbel">Videodeurbel</a></li>
+      <li class="nav-dd">
+        <button type="button" class="nav-dd-knop active" aria-expanded="false" aria-controls="navDiensten">Diensten</button>
+        <ul class="nav-dd-menu" id="navDiensten">
+          <li><a href="../../laadpalen/" id="nav-laadpalen" class="active" aria-current="page">Laadpalen</a></li>
+          <li><a href="../../blog/perilex-aansluiten-kosten/" id="nav-perilex">Perilex en kookgroep</a></li>
+          <li><a href="../../videodeurbel-installeren/" id="nav-deurbel">Videodeurbel</a></li>
+          <li><a href="../../meterkasten-en-elektra/" id="nav-meterkast">Meterkasten en elektra</a></li>
+          <li><a href="../../thuisbatterij/" id="nav-thuisbatterij">Thuisbatterij</a></li>
+          <li><a href="../../alarm-en-camerasystemen/" id="nav-alarm">Alarm- en camerasystemen</a></li>
+        </ul>
+      </li>
       <li><a href="../../over-ons/" class="">Over Ons</a></li>
       <li><a href="../../contact/" class="">Contact</a></li>
       <li><a href="../../blog/" class="">Blog</a></li>
@@ -140,7 +148,7 @@
 </footer>
 <a class="whatsapp-btn no-print" href="https://wa.me/31850600572" target="_blank" rel="noopener" aria-label="Stel uw vraag via WhatsApp">💬</a>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
-<script src="../../script.js"></script>
+<script src="../../script.js?v=20261226"></script>
 <script src="../../laadpalen/assets/pricing.js"></script>
 <script src="../../laadpalen/assets/shop.js"></script>
 <script src="../../consent.js" defer></script>

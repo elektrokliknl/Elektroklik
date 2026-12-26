@@ -34,7 +34,7 @@
   <link rel="apple-touch-icon" href="../logo.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Exo+2:wght@400;600;700;800;900&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../style.css" />
+  <link rel="stylesheet" href="../style.css?v=20261226" />
   <style>
     .dienst-hero { text-align: center; padding: 140px 2rem 80px; background: linear-gradient(180deg, var(--navy-mid), var(--navy)); border-bottom: 1px solid var(--border); }
     .dienst-hero .section-label { text-transform: uppercase; letter-spacing: 3px; color: var(--electric); font-weight: 900; font-size: .75rem; margin-bottom: 1rem; }
@@ -166,9 +166,17 @@
     <a class="logo" href="../"><img src="../logo-wit.webp" alt="ElektroKlik elektricien en elektrotechniek" class="site-logo-img" width="194" height="34"></a>
     <ul class="nav-links">
       <li><a href="../" id="nav-home">Home</a></li>
-      <li><a href="../laadpalen/" id="nav-laadpalen" class="nav-laadpalen">Laadpalen</a></li>
-      <li><a href="../blog/perilex-aansluiten-kosten/" id="nav-perilex" class="nav-perilex">Perilex</a></li>
-      <li><a href="../videodeurbel-installeren/" id="nav-deurbel" class="nav-deurbel">Videodeurbel</a></li>
+      <li class="nav-dd">
+        <button type="button" class="nav-dd-knop active" aria-expanded="false" aria-controls="navDiensten">Diensten</button>
+        <ul class="nav-dd-menu" id="navDiensten">
+          <li><a href="../laadpalen/" id="nav-laadpalen">Laadpalen</a></li>
+          <li><a href="../blog/perilex-aansluiten-kosten/" id="nav-perilex">Perilex en kookgroep</a></li>
+          <li><a href="../videodeurbel-installeren/" id="nav-deurbel">Videodeurbel</a></li>
+          <li><a href="../meterkasten-en-elektra/" id="nav-meterkast">Meterkasten en elektra</a></li>
+          <li><a href="../thuisbatterij/" id="nav-thuisbatterij">Thuisbatterij</a></li>
+          <li><a href="../alarm-en-camerasystemen/" id="nav-alarm" class="active" aria-current="page">Alarm- en camerasystemen</a></li>
+        </ul>
+      </li>
       <li><a href="../over-ons/" id="nav-overons">Over Ons</a></li>
       <li><a href="../contact/" id="nav-contact">Contact</a></li>
       <li><a href="../blog/" id="nav-blog">Blog</a></li>
@@ -323,7 +331,7 @@
 </footer>
 <a class="whatsapp-btn" href="https://wa.me/31850600572" target="_blank" aria-label="WhatsApp ElektroKlik">💬</a>
 <div class="toast" id="toast"></div>
-<script src="../script.js"></script>
+<script src="../script.js?v=20261226"></script>
 <script>
 function toggleFaq(btn) {
   const answer = btn.nextElementSibling;

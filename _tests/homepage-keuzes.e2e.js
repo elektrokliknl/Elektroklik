@@ -83,22 +83,30 @@ function paginas(dir, uit = []) {
   for (const u of lijst) {
     const html = fs.readFileSync(path.join(ROOT, u.slice(1), u.endsWith('/') || u === '/' ? 'index.html' : ''), 'utf8');
     if (!html.includes('class="nav-links"')) continue;
-    const nav = html.slice(html.indexOf('class="nav-links"'), html.indexOf('</ul>', html.indexOf('class="nav-links"')));
+    const nav = html.slice(html.indexOf('class="nav-links"'), html.indexOf('<button class="hamburger"', html.indexOf('class="nav-links"')));
     assert(/Laadpalen<\/a><\/li>\s*<li><a href="[^"]*blog\/perilex-aansluiten-kosten\/" id="nav-perilex"/.test(nav), 'Perilex naast Laadpalen: ' + u);
     assert(/<a href="[^"]*blog\/perilex-aansluiten-kosten\/" onclick="toggleMobileNav\(\)">Perilex en kookgroep<\/a>/.test(html), 'mobiel menu: ' + u);
     assert(/<h2 class="footer-kop">Diensten<\/h2>(<a [^>]*>Laadpalen<\/a>)?<a href="[^"]*blog\/perilex-aansluiten-kosten\/">Perilex en kookgroep<\/a>/.test(html), 'footer: ' + u);
-    // Menu: Diensten weg, Videodeurbel na Perilex, Blog als laatste vóór de offerteknop
+    // Menu op de computer: knop Diensten met alle zes diensten, Blog als laatste vóór de offerteknop
+    assert(/<button type="button" class="nav-dd-knop[^"]*" aria-expanded="false" aria-controls="navDiensten">Diensten<\/button>/.test(nav), 'Dienstenknop: ' + u);
     const ids = [...nav.matchAll(/<a [^>]*>([^<]+)<\/a>/g)].map(x => x[1]);
-    assert.deepStrictEqual(ids, ['Home', 'Laadpalen', 'Perilex', 'Videodeurbel', 'Over Ons', 'Contact', 'Blog', 'Offerte aanvragen'], 'menuvolgorde: ' + u);
-    assert(/id="nav-perilex"[^>]*>Perilex<\/a><\/li>\s*<li><a href="[^"]*videodeurbel-installeren\/" id="nav-deurbel"/.test(nav), 'Videodeurbel naast Perilex: ' + u);
+    assert.deepStrictEqual(ids, ['Home', 'Laadpalen', 'Perilex en kookgroep', 'Videodeurbel', 'Meterkasten en elektra', 'Thuisbatterij', 'Alarm- en camerasystemen', 'Over Ons', 'Contact', 'Blog', 'Offerte aanvragen'], 'menuvolgorde: ' + u);
+    assert(/id="nav-perilex"[^>]*>Perilex en kookgroep<\/a><\/li>\s*<li><a href="[^"]*videodeurbel-installeren\/" id="nav-deurbel"/.test(nav), 'Videodeurbel naast Perilex: ' + u);
     const mob = html.slice(html.indexOf('id="mobileNav"'), html.indexOf('</div>', html.indexOf('id="mobileNav"')));
     assert.deepStrictEqual([...mob.matchAll(/<a [^>]*>([^<]+)<\/a>/g)].map(x => x[1]), ['Home', 'Laadpalen', 'Perilex en kookgroep', 'Videodeurbel', 'Meterkasten en elektra', 'Thuisbatterij', 'Alarm- en camerasystemen', 'Over Ons', 'Contact', 'Blog', 'Offerte aanvragen'], 'mobiel menu: ' + u);
     assert(/Perilex en kookgroep<\/a><a href="[^"]*videodeurbel-installeren\/">Videodeurbel<\/a>/.test(html), 'footer videodeurbel: ' + u);
   }
   // Menulinks werken echt (relatieve paden) vanaf een diepe pagina
-  await p.goto(BASE + '/laadpalen/peblar-home/'); await p.click('#nav-perilex'); await p.waitForURL('**' + PERILEX);
+  await p.goto(BASE + '/laadpalen/peblar-home/');
+  assert(await p.$eval('#nav-perilex', a => !a.offsetParent), 'dienstenlijst eerst dicht');
+  await p.hover('.nav-dd-knop'); await p.click('#nav-perilex'); await p.waitForURL('**' + PERILEX);
   assert(await p.$eval('#nav-perilex', a => a.classList.contains('active')), 'Perilex actief op de Perilex-pagina');
-  await p.click('#nav-deurbel'); await p.waitForURL('**/videodeurbel-installeren/');
+  assert(await p.$eval('.nav-dd-knop', b => b.classList.contains('active')), 'Dienstenknop actief op een dienstpagina');
+  await p.mouse.move(5, 500); await p.click('.nav-dd-knop');
+  assert.strictEqual(await p.getAttribute('.nav-dd-knop', 'aria-expanded'), 'true', 'klikken opent de lijst');
+  await p.keyboard.press('Escape');
+  assert.strictEqual(await p.getAttribute('.nav-dd-knop', 'aria-expanded'), 'false', 'Escape sluit de lijst');
+  await p.click('.nav-dd-knop'); await p.click('#nav-deurbel'); await p.waitForURL('**/videodeurbel-installeren/');
   assert(await p.$eval('#nav-deurbel', a => a.classList.contains('active')), 'Videodeurbel actief op de videodeurbelpagina');
   assert(!(await p.$eval('#nav-blog', a => a.classList.contains('active'))), 'Blog niet tegelijk actief');
 
@@ -110,7 +118,7 @@ function paginas(dir, uit = []) {
   // 5) Menu breekt niet af op middelgrote schermen
   for (const w of [961, 1024, 1280]) {
     const c = await mk({ viewport: { width: w, height: 400 } }); const q = await c.newPage(); await q.goto(BASE + '/laadpalen/');
-    const tops = await q.$$eval('.nav-links a', l => l.map(a => Math.round(a.getBoundingClientRect().top / 10)));
+    const tops = await q.$$eval('.nav-links > li > a, .nav-dd-knop', l => l.map(a => Math.round((a.getBoundingClientRect().top + a.getBoundingClientRect().bottom) / 20)));
     assert(new Set(tops).size === 1, 'menu op één regel bij ' + w);
     assert(await q.evaluate(() => document.documentElement.scrollWidth <= innerWidth), 'geen zijscroll bij ' + w);
     await c.close();

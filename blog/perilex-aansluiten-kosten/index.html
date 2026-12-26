@@ -30,7 +30,7 @@
   <link rel="apple-touch-icon" href="../../logo.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Exo+2:wght@400;600;700;800;900&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../../style.css" />
+  <link rel="stylesheet" href="../../style.css?v=20261226" />
   <link rel="stylesheet" href="../../assets/kookgroep/configurator.css" />
   <script type="application/ld+json">
 {"@context": "https://schema.org", "@graph": [{"@type": "Electrician", "@id": "https://www.elektroklik.nl/#bedrijf", "sameAs": ["https://www.facebook.com/people/ElektroKliknl/61563486633011/", "https://www.linkedin.com/in/elektro-klik-503481358/"], "name": "ElektroKlik", "url": "https://www.elektroklik.nl/", "email": "info@elektroklik.nl", "telephone": "+31850600572", "priceRange": "€€", "address": {"@type": "PostalAddress", "addressLocality": "Amersfoort", "addressRegion": "Utrecht", "addressCountry": "NL"}}, {"@type": "BlogPosting", "@id": "https://www.elektroklik.nl/blog/perilex-aansluiten-kosten/#artikel", "headline": "Perilex aansluiten of kookgroep laten installeren", "description": "Fornuis aansluiten vanaf €60 met uw eigen stekker. Nieuwe kookgroep met Perilex vanaf €259. Kies uw situatie en bereken direct online uw prijs.", "author": {"@type": "Organization", "name": "ElektroKlik", "url": "https://www.elektroklik.nl/"}, "publisher": {"@id": "https://www.elektroklik.nl/#bedrijf"}, "datePublished": "2026-07-09", "dateModified": "2026-11-25", "mainEntityOfPage": "https://www.elektroklik.nl/blog/perilex-aansluiten-kosten/", "inLanguage": "nl-NL", "image": "https://www.elektroklik.nl/logo.png"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.elektroklik.nl/"}, {"@type": "ListItem", "position": 2, "name": "Blog", "item": "https://www.elektroklik.nl/blog/"}, {"@type": "ListItem", "position": 3, "name": "Perilex aansluiten kosten", "item": "https://www.elektroklik.nl/blog/perilex-aansluiten-kosten/"}]}]}
@@ -98,9 +98,17 @@
     <a class="logo" href="../../"><img src="../../logo-wit.webp" alt="ElektroKlik elektricien Amersfoort" class="site-logo-img" width="194" height="34"></a>
     <ul class="nav-links">
       <li><a href="../../" id="nav-home">Home</a></li>
-      <li><a href="../../laadpalen/" id="nav-laadpalen" class="nav-laadpalen">Laadpalen</a></li>
-      <li><a href="../../blog/perilex-aansluiten-kosten/" id="nav-perilex" class="nav-perilex active" aria-current="page">Perilex</a></li>
-      <li><a href="../../videodeurbel-installeren/" id="nav-deurbel" class="nav-deurbel">Videodeurbel</a></li>
+      <li class="nav-dd">
+        <button type="button" class="nav-dd-knop active" aria-expanded="false" aria-controls="navDiensten">Diensten</button>
+        <ul class="nav-dd-menu" id="navDiensten">
+          <li><a href="../../laadpalen/" id="nav-laadpalen">Laadpalen</a></li>
+          <li><a href="../../blog/perilex-aansluiten-kosten/" id="nav-perilex" class="active" aria-current="page">Perilex en kookgroep</a></li>
+          <li><a href="../../videodeurbel-installeren/" id="nav-deurbel">Videodeurbel</a></li>
+          <li><a href="../../meterkasten-en-elektra/" id="nav-meterkast">Meterkasten en elektra</a></li>
+          <li><a href="../../thuisbatterij/" id="nav-thuisbatterij">Thuisbatterij</a></li>
+          <li><a href="../../alarm-en-camerasystemen/" id="nav-alarm">Alarm- en camerasystemen</a></li>
+        </ul>
+      </li>
       <li><a href="../../over-ons/" id="nav-overons">Over Ons</a></li>
       <li><a href="../../contact/" id="nav-contact">Contact</a></li>
       <li><a href="../../blog/" id="nav-blog">Blog</a></li>
@@ -252,7 +260,7 @@
     window.addEventListener('scroll', zet, { passive: true });
   })();
 </script>
-<script src="../../script.js"></script>
+<script src="../../script.js?v=20261226"></script>
 <script src="../../consent.js" defer></script>
 </body>
 </html>

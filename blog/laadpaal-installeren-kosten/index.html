@@ -30,7 +30,7 @@
   <link rel="apple-touch-icon" href="../../logo.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Exo+2:wght@400;600;700;800;900&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../../style.css" />
+  <link rel="stylesheet" href="../../style.css?v=20261226" />
   <script type="application/ld+json">
 {"@context":"https://schema.org","@graph":[{"@type":"Electrician","@id":"https://www.elektroklik.nl/#bedrijf","sameAs": ["https://www.facebook.com/people/ElektroKliknl/61563486633011/", "https://www.linkedin.com/in/elektro-klik-503481358/"], "name":"ElektroKlik","url":"https://www.elektroklik.nl/","email":"info@elektroklik.nl","telephone":"+31850600572","priceRange":"€€","address":{"@type":"PostalAddress","addressLocality":"Amersfoort","addressRegion":"Utrecht","addressCountry":"NL"}},{"@type":"BlogPosting","@id":"https://www.elektroklik.nl/blog/laadpaal-installeren-kosten/#artikel","headline":"Wat kost een laadpaal laten installeren?","description":"Wat zit er in de standaardinstallatie van een laadpaal? Bekijk de prijzen per model en lees hoe de kabelroute en uw meterkast de kosten beïnvloeden.","author":{"@type":"Organization","name":"ElektroKlik","url":"https://www.elektroklik.nl/"},"publisher":{"@id":"https://www.elektroklik.nl/#bedrijf"},"datePublished":"2026-11-16","dateModified":"2026-11-16","mainEntityOfPage":"https://www.elektroklik.nl/blog/laadpaal-installeren-kosten/","inLanguage":"nl-NL","image":"https://www.elektroklik.nl/img/werk/laadpaal-hero.jpg"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://www.elektroklik.nl/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://www.elektroklik.nl/blog/"},{"@type":"ListItem","position":3,"name":"Laadpaal installeren kosten","item":"https://www.elektroklik.nl/blog/laadpaal-installeren-kosten/"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Wat kost de goedkoopste laadpaal inclusief installatie?","acceptedAnswer":{"@type":"Answer","text":"Bij ElektroKlik is dat de Peblar Home met een vaste laadkabel van 5 meter. Daarmee heeft u een laadpaal vanaf € 1.475 inclusief standaardinstallatie, load balancing en btw."}},{"@type":"Question","name":"Hoe werkt de betaling?","acceptedAnswer":{"@type":"Answer","text":"Na uw akkoord op de offerte betaalt u 30% aanbetaling. De rest betaalt u na de installatie."}},{"@type":"Question","name":"Zijn er voorrijkosten?","acceptedAnswer":{"@type":"Answer","text":"Nee. Binnen ons werkgebied, Amersfoort en tot circa 70 km daaromheen, zijn de voorrijkosten inbegrepen. Bekijk ons werkgebied."}},{"@type":"Question","name":"Waarom kost een laadpaal met MID-meter meer?","acceptedAnswer":{"@type":"Answer","text":"Een MID-gecertificeerde energiemeter meet uw laadstroom zo nauwkeurig dat u laadkosten zakelijk kunt laten verrekenen, bijvoorbeeld met uw werkgever of leasemaatschappij. Laadt u alleen privé, dan heeft u die meter niet nodig."}},{"@type":"Question","name":"Hoe lang duurt de installatie?","acceptedAnswer":{"@type":"Answer","text":"De installatie duurt gemiddeld 4 tot 8 uur. Bij graafwerk of een aanpassing van de meterkast kan het langer duren. U hoort dit vooraf van ons."}}]}]}
   </script>
@@ -87,9 +87,17 @@
     <a class="logo" href="../../"><img src="../../logo-wit.webp" alt="ElektroKlik elektricien Amersfoort" class="site-logo-img" width="194" height="34"></a>
     <ul class="nav-links">
       <li><a href="../../" id="nav-home">Home</a></li>
-      <li><a href="../../laadpalen/" id="nav-laadpalen" class="nav-laadpalen active">Laadpalen</a></li>
-      <li><a href="../../blog/perilex-aansluiten-kosten/" id="nav-perilex" class="nav-perilex">Perilex</a></li>
-      <li><a href="../../videodeurbel-installeren/" id="nav-deurbel" class="nav-deurbel">Videodeurbel</a></li>
+      <li class="nav-dd">
+        <button type="button" class="nav-dd-knop active" aria-expanded="false" aria-controls="navDiensten">Diensten</button>
+        <ul class="nav-dd-menu" id="navDiensten">
+          <li><a href="../../laadpalen/" id="nav-laadpalen" class="active">Laadpalen</a></li>
+          <li><a href="../../blog/perilex-aansluiten-kosten/" id="nav-perilex">Perilex en kookgroep</a></li>
+          <li><a href="../../videodeurbel-installeren/" id="nav-deurbel">Videodeurbel</a></li>
+          <li><a href="../../meterkasten-en-elektra/" id="nav-meterkast">Meterkasten en elektra</a></li>
+          <li><a href="../../thuisbatterij/" id="nav-thuisbatterij">Thuisbatterij</a></li>
+          <li><a href="../../alarm-en-camerasystemen/" id="nav-alarm">Alarm- en camerasystemen</a></li>
+        </ul>
+      </li>
       <li><a href="../../over-ons/" id="nav-overons">Over Ons</a></li>
       <li><a href="../../contact/" id="nav-contact">Contact</a></li>
       <li><a href="../../blog/" id="nav-blog">Blog</a></li>
@@ -231,7 +239,7 @@
 
 <a class="whatsapp-btn" href="https://wa.me/31850600572" target="_blank" aria-label="WhatsApp ElektroKlik">💬</a>
 <div class="toast" id="toast"></div>
-<script src="../../script.js"></script>
+<script src="../../script.js?v=20261226"></script>
 <script src="../../consent.js" defer></script>
 </body>
 </html>

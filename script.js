@@ -226,3 +226,18 @@ function resetContactForm() {
     ss.setItem('ek_kanaal', k.replace(/[^a-z0-9_.\-]/g, '').slice(0, 60));
   } catch (e) {}
 })();
+
+// Menu op de computer: uitklapmenu "Diensten" (klikken, toetsenbord en Escape)
+(function () {
+  function start() {
+    var dd = document.querySelector('.nav-dd');
+    if (!dd) return;
+    var knop = dd.querySelector('.nav-dd-knop');
+    function zet(open) { dd.classList.toggle('open', open); knop.setAttribute('aria-expanded', open ? 'true' : 'false'); }
+    knop.addEventListener('click', function (e) { e.stopPropagation(); zet(!dd.classList.contains('open')); });
+    document.addEventListener('click', function (e) { if (!dd.contains(e.target)) zet(false); });
+    dd.addEventListener('keydown', function (e) { if (e.key === 'Escape') { zet(false); knop.focus(); } });
+    dd.addEventListener('focusout', function (e) { if (!dd.contains(e.relatedTarget)) zet(false); });
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
+})();
