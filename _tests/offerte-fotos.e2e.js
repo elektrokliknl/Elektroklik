@@ -30,6 +30,8 @@ const FOTO = n => ({ name: 'meterkast' + n + '.png', mimeType: 'image/png', buff
   };
   const vulStap3 = async p => {
     await p.click('#hf-stap2 .hf-btn'); await p.waitForSelector('#hf-stap3:not(.hf-verborgen)');
+    // Op mobiel scrolt het formulier vloeiend naar boven; wacht tot de pagina stilstaat
+    await p.waitForFunction(() => new Promise(k => { const y = scrollY; setTimeout(() => k(scrollY === y), 250); }), null, { timeout: 5000 });
     await p.fill('#hf-naam', 'Test Klant'); await p.fill('#hf-email', 'test@voorbeeld.nl'); await p.fill('#hf-tel', '0612345678');
     await p.fill('#hf-postcode', '3811AB'); await p.fill('#hf-huisnummer', '1'); await p.fill('#hf-plaats', 'Amersfoort');
     await p.check('#hf-privacy', { force: true });

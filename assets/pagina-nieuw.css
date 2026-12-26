@@ -1,0 +1,109 @@
+/* ElektroKlik – lichte huisstijl (zoals de homepage en de videodeurbelpagina)
+   voor de offertepagina, meterkasten en thuisbatterij. */
+
+/* Kruimelpad */
+.hf-sectie-tekst .np-kruimel, .np-kruimel { font-size: .8rem; color: #64748b; margin: 0 0 .7rem; line-height: 1.4; }
+.np-kruimel a { color: #64748b; text-decoration: underline; text-underline-offset: 2px; }
+.np-kruimel a:hover { color: #0b7f75; }
+
+/* Label boven de kop, zoals op de homepage */
+.np-badge { display: inline-flex; align-items: center; gap: .5rem; padding: .35rem .85rem; margin-bottom: 1.1rem; border-radius: 999px; background: #fff; border: 1px solid #d5e9e5; color: #0b7f75; font-size: .74rem; font-weight: 800; letter-spacing: 1.5px; text-transform: uppercase; box-shadow: 0 2px 8px rgba(10,22,40,.04); }
+.np-badge::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: #14c4b4; }
+
+/* Vertrouwen: drie korte punten met lijnicoon */
+.np-trust { list-style: none; margin: 1.4rem 0 0; padding: 0; display: grid; gap: .7rem; }
+.np-trust li { display: flex; align-items: center; gap: .75rem; color: #0f1b2d; font-weight: 600; font-size: .95rem; }
+.np-ikoon { flex: none; display: grid; place-items: center; width: 40px; height: 40px; border-radius: 12px; background: #e7f6f3; color: #0b8f80; }
+.np-ikoon svg { width: 21px; height: 21px; }
+
+/* ===== Offertepagina ===== */
+.np-offerte { padding-top: 124px; min-height: 100vh; }
+.np-offerte h1 { font-size: clamp(2rem, 3.6vw, 2.9rem); font-weight: 900; letter-spacing: -1px; color: #0a1628; line-height: 1.1; margin-bottom: 1rem; text-wrap: balance; }
+.np-offerte h1 span { color: #0b8f80; }
+.np-offerte .hf-sectie-inner { align-items: start; }
+.np-offerte .hf-sectie-tekst { padding-top: 1.4rem; }
+.np-offerte .hf-sectie-bel { margin-top: 1.6rem; }
+
+@media (max-width: 900px) {
+  .np-offerte .hf-sectie-tekst { padding-top: 0; }
+}
+@media (max-width: 640px) {
+  .np-offerte { padding-top: 92px; }
+  .np-offerte h1 { font-size: 1.85rem; letter-spacing: -.5px; }
+  .np-offerte .hf-sectie-tekst > p { font-size: .96rem; }
+  .np-trust { margin-top: .9rem; display: flex; flex-wrap: wrap; gap: .45rem 1rem; }
+  .np-trust li { font-size: .84rem; gap: .45rem; }
+  .np-ikoon { width: 28px; height: 28px; border-radius: 8px; }
+  .np-ikoon svg { width: 16px; height: 16px; }
+  .np-offerte .hf-sectie-bel { margin-top: 1rem; }
+}
+
+/* ===== Dienstpagina's (meterkasten, thuisbatterij) ===== */
+/* Kruimelpad in de lichte bovenkant: links niet wit maken */
+body .np-hero .np-kruimel a:not([class]) { color: #64748b; }
+body .np-hero .np-kruimel a:not([class]):hover { color: #0b7f75; }
+.np-hero .np-kruimel { margin-bottom: 1rem; }
+
+/* Lijniconen in plaats van emoji */
+body.np-pagina .feature-card .icon.np-ikoon,
+body.np-pagina .trust-note .icon.np-ikoon { width: 48px; height: 48px; border-radius: 14px; font-size: 0; margin-bottom: 1.1rem; flex: none; }
+body.np-pagina .trust-note .icon.np-ikoon { margin-bottom: 0; }
+body.np-pagina .np-ikoon svg { width: 24px; height: 24px; }
+
+/* Kaarten zoals op de homepage en de videodeurbelpagina */
+body.np-pagina main .feature-card,
+body.np-pagina main .step-card,
+body.np-pagina main .trust-note { border: 1px solid #e3ecea; border-radius: 20px; box-shadow: 0 2px 6px rgba(10,22,40,.04); transition: transform .25s, box-shadow .25s; }
+body.np-pagina main .feature-card:hover { transform: translateY(-3px); box-shadow: 0 16px 36px rgba(10,22,40,.08); }
+body.np-pagina main .feature-card h3,
+body.np-pagina main .step-card h3 { color: #0a1628; font-weight: 800; }
+body.np-pagina main .feature-card p,
+body.np-pagina main .step-card p,
+body.np-pagina main .trust-note p { color: #475569; }
+
+/* Stapnummers in een mintgroen vlak */
+body.np-pagina .step-number { display: inline-grid; place-items: center; width: 48px; height: 48px; border-radius: 14px; background: #e7f6f3; color: #0b8f80; font-size: 1.05rem; font-weight: 800; margin-bottom: 1.1rem; }
+
+/* Koppen en labels */
+body.np-pagina main .section-label { color: #0a766c; }
+body.np-pagina main :is(.info-block, .section-header-center, .cta-band) h2 { color: #0a1628; }
+body.np-pagina main :is(.info-block, .section-header-center) h2 span { color: #0b8f80; }
+
+/* Afwisselende achtergrond in dezelfde lichte tinten als de homepage */
+body.np-pagina main > div[style*="navy-mid"] { background: #fff !important; border-color: #e6eeec !important; }
+
+/* Afsluitende oproep: lichte mintgroene band zoals het offerteblok op de homepage */
+body.np-pagina .cta-band { background: linear-gradient(180deg, #eaf6f3 0%, #f5f8fb 100%); border-color: #e6eeec; }
+body.np-pagina .cta-band p { color: #475569; }
+body.np-pagina .cta-band .btn-primary { background: #0b8f80; color: #fff; border-radius: 14px; box-shadow: 0 10px 24px rgba(11,143,128,.25); }
+body.np-pagina .cta-band .btn-primary:hover { background: #097a6d; box-shadow: 0 10px 24px rgba(11,143,128,.3); }
+body.np-pagina .cta-band .btn-secondary { background: #fff; color: #0a1628; border: 1.5px solid #cfe3df; border-radius: 14px; }
+body.np-pagina .cta-band .btn-secondary:hover { border-color: #0b8f80; color: #0b8f80; }
+body.np-pagina .internal-link { color: #0b7f75; background: #fff; border: 1px solid #cfe3df; border-radius: 999px; }
+body.np-pagina .internal-link:hover { background: #e7f6f3; border-color: #0b8f80; }
+
+/* Kop van dienstpagina's iets kleiner dan op de homepage */
+body .hero.hero-v3.np-hero h1 { font-size: clamp(2.2rem, 3.5vw, 3.1rem); }
+
+/* Meterkast: de voor-en-na-foto in het vierkante vak, op mobiel als enige foto */
+.np-beeld-mk .hp4-f2 { object-position: 50% 50%; }
+
+/* Twee foto's naast elkaar (thuisbatterij) */
+.hp4-beeld.np-beeld-2 { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-rows: minmax(0, 1fr); }
+.hp4-beeld.np-beeld-2 img { grid-row: auto; }
+.hp4-beeld.np-beeld-2 .hp4-f2 { margin-top: 48px; height: calc(100% - 48px); }
+
+@media (max-width: 640px) {
+  .np-hero .np-kruimel { margin-bottom: .6rem; }
+  .hp4-beeld.np-beeld-2 .hp4-f1 { display: none; }
+  .hp4-beeld.np-beeld-mk .hp4-f1 { display: none; }
+  .hp4-beeld.np-beeld-mk .hp4-f2 { display: block; aspect-ratio: 1 / 1; height: auto; }
+  body .hero.hero-v3.np-hero h1 { font-size: 1.9rem; }
+  .hp4-beeld.np-beeld-2 .hp4-f2 { display: block; margin-top: 0; height: auto; aspect-ratio: 4 / 3; object-position: 50% 60%; }
+  body.np-pagina .feature-card .icon.np-ikoon { width: 42px; height: 42px; margin-bottom: .9rem; }
+}
+
+/* Oproepblok in het artikel (thuisbatterij): mintgroen met een duidelijke witte knoptekst */
+body.np-pagina .artikel .cta-blok { background: linear-gradient(180deg, #eaf6f3 0%, #f5f8fb 100%); border: 1px solid #d5e9e5; border-radius: 20px; box-shadow: 0 2px 6px rgba(10,22,40,.04); }
+body.np-pagina .artikel .cta-blok .btn-primary { background: #0b8f80; color: #fff; border-radius: 14px; box-shadow: 0 10px 24px rgba(11,143,128,.25); }
+body.np-pagina .artikel .cta-blok .btn-primary:hover { background: #097a6d; }
