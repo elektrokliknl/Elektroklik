@@ -207,3 +207,14 @@ body.np-pagina .cta-band h2 span { color: #0b8f80; }
   .mk-veilig { grid-template-columns: 1fr; gap: 1rem; }
   .hp4-hero .mk-foto-tip { font-size: .85rem; }
 }
+
+/* Merklogo's: wit vlak, gelijke optische grootte */
+.mk-merk-logo { background: #fff; border-color: #e6eeec; }
+.mk-merk-logo img { display: block; width: auto; max-width: 85%; height: 36px; max-height: none; object-fit: contain; }
+.mk-merk-logo[data-merk="abb"] img { height: 32px; }
+.mk-merk-logo[data-merk="schneider-electric"] img { height: 44px; }
+@media (max-width: 640px) {
+  .mk-merk-logo img { height: 32px; }
+  .mk-merk-logo[data-merk="abb"] img { height: 28px; }
+  .mk-merk-logo[data-merk="schneider-electric"] img { height: 40px; }
+}
