@@ -218,3 +218,14 @@ body.np-pagina .cta-band h2 span { color: #0b8f80; }
   .mk-merk-logo[data-merk="abb"] img { height: 28px; }
   .mk-merk-logo[data-merk="schneider-electric"] img { height: 40px; }
 }
+
+/* Merkkaarten zonder uitleg: alleen logo en naam */
+.mk-merk { align-items: center; text-align: center; padding: 1.2rem 1.2rem 1rem; }
+.mk-merk .mk-merk-logo { width: 100%; height: 84px; margin-bottom: .8rem; border: 0; }
+body.np-pagina .mk-merk h3 { font-size: .95rem; margin: 0; color: #334155; font-weight: 700; }
+@media (max-width: 640px) {
+  .mk-merken { grid-template-columns: 1fr 1fr; gap: .8rem; }
+  .mk-merk { padding: .9rem .8rem .8rem; }
+  .mk-merk .mk-merk-logo { height: 64px; }
+  body.np-pagina .mk-merk h3 { font-size: .85rem; }
+}
