@@ -1477,11 +1477,20 @@
       groepenkast: 'Uw meterkast situatie',
       beveiliging: 'Uw beveiligingswens',
       verlichting: 'Uw verlichtingswens',
-      storing: 'Uw storing',
+      storing: 'Storing melden',
       anders: 'Omschrijf uw vraag in stap 3'
     };
     var t = document.getElementById('hf-stap3-titel');
     if (t && titels[dienst]) t.textContent = titels[dienst];
+    var sub = document.getElementById('hf-stap3-sub');
+    if (sub) sub.textContent = dienst === 'storing' ? 'Geef aan wat er aan de hand is, zodat wij uw storing beter kunnen beoordelen.' : 'Zo kunnen wij u beter helpen.';
+    hfKopLabel();
+  }
+
+  // Bovenste label: bij een storing geen "Gratis offerte", want storingsonderzoek is niet kosteloos
+  function hfKopLabel() {
+    var k = document.querySelector('#homeFunnel .hf-kop-label');
+    if (k) k.textContent = hfGetDienst() === 'storing' ? 'Storingsaanvraag' : 'Gratis offerte op maat';
   }
 
   function hfValideer(stap) {
@@ -1534,6 +1543,7 @@
       if (lbl) lbl.classList.add('geselecteerd');
       var m = document.getElementById('hf-spoed-melding');
       if (m) m.classList.toggle('hf-verborgen', r.value !== 'storing');
+      hfKopLabel();
     });
   });
 
