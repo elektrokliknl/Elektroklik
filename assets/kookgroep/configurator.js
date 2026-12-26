@@ -87,7 +87,7 @@
   function stapAansluiting() {
     var h = '<h3 class="kg-titel" tabindex="-1">Welke aansluiting heeft u nodig?</h3>' +
       pillen('woningFase', 'Welke aansluiting heeft uw woning?', [['1', '1-fase'], ['3', '3-fase'], ['onbekend', 'Weet ik niet']],
-        'Kijk in de meterkast: één smalle hoofdschakelaar betekent meestal 1-fase, een brede hoofdschakelaar over drie plekken betekent 3-fase.') +
+        'Aan de hoofdschakelaar is dit niet altijd te zien. Kijk naar de aansluitwaarde, vaak te vinden op uw energierekening: 1x35A of 1x40A is 1-fase, 3x25A is 3-fase. Twijfelt u? Kies dan ‘Weet ik niet’.') +
       kaarten('kookplaatType', 'Welke aansluiting heeft uw kookplaat nodig?', [
         { id: '1fase', titel: '1-fase kookaansluiting', tekst: 'Voor kleinere kookplaten, tot ongeveer 3,6 kW.', prijs: eur(C.compleet['1fase'].prijs) },
         { id: '2fase', titel: '2-fase kookgroep met Perilex', tekst: 'Voor de meeste inductiekookplaten met 4 zones. Kan ook bij een woning met 1-fase.', prijs: eur(C.compleet['2fase'].prijs) },

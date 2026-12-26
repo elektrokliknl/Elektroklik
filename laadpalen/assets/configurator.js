@@ -32,7 +32,7 @@
     { id: 'locatie', label: 'Foto van de gewenste laadpaallocatie (optioneel)', uitleg: 'Maak een foto van de muur, garage of andere plek waar u de laadpaal wilt laten installeren.' }
   ];
   var INFO = {
-    fase: 'Kijk op de hoofdschakelaar in uw meterkast. Staat daar bijvoorbeeld 1x35A, dan heeft u een 1-faseaansluiting. Staat er 3x25A, dan heeft u 3-fase. Twijfelt u? Kies dan ‘Weet ik niet’.',
+    fase: 'Kijk naar de aansluitwaarde, vaak te vinden op uw energierekening. Staat daar bijvoorbeeld 1x35A, dan heeft u een 1-faseaansluiting. Staat er 3x25A, dan heeft u 3-fase. Twijfelt u? Kies dan ‘Weet ik niet’.',
     slimmeMeter: 'Een slimme meter heeft een digitaal display en een P1-poort (een klein aansluitpunt, vaak achter een klepje). Via die P1-poort werkt de load balancing die bij uw laadpaal is inbegrepen.',
     kruipruimte: 'Een kruipruimte is de ruimte onder de begane grondvloer, vaak bereikbaar via een luik. Via de kruipruimte kan de kabel vaak onzichtbaar naar buiten worden gelegd.',
     graafwerk: 'Graafwerk is nodig als de kabel onder de grond moet lopen, bijvoorbeeld naar een montagepaal of door de tuin.',
