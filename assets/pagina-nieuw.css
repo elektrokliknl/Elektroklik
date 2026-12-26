@@ -229,3 +229,8 @@ body.np-pagina .mk-merk h3 { font-size: .95rem; margin: 0; color: #334155; font-
   .mk-merk .mk-merk-logo { height: 64px; }
   body.np-pagina .mk-merk h3 { font-size: .85rem; }
 }
+
+/* Merkkaarten: alleen het logo */
+.mk-merk { padding: 1rem; justify-content: center; }
+.mk-merk .mk-merk-logo { margin-bottom: 0; height: 88px; }
+@media (max-width: 640px) { .mk-merk { padding: .6rem; } .mk-merk .mk-merk-logo { height: 64px; } }
