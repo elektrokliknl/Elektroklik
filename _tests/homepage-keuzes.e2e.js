@@ -74,7 +74,7 @@ function paginas(dir, uit = []) {
   await p.goto(BASE + '/'); await p.click('.hp4-storing'); await p.waitForURL('**/offerte/?dienst=storing'); await p.waitForSelector('#hf-stap2:not(.hf-verborgen)');
   assert(await p.$eval('input[name=hf_dienst][value=storing]', i => i.checked), 'storing vooraf gekozen');
   assert(!(await p.$eval('#hf-vragen-storing', e => e.classList.contains('hf-verborgen'))), 'storingsuitleg zichtbaar');
-  await p.goto(BASE + '/offerte/?dienst=spoed'); await p.waitForSelector('#hf-stap2:not(.hf-verborgen)');
+  await p.goto(BASE + '/offerte/?dienst=spoed&gclid=TEST&utm_campaign=spoed_storingen'); await p.waitForURL('**/spoed-elektricien/?gclid=TEST&utm_campaign=spoed_storingen'); await p.waitForSelector('#hf-stap2:not(.hf-verborgen)');
   assert(await p.$eval('input[name=hf_dienst][value=storing]', i => i.checked), 'spoed: storing vooraf gekozen');
   assert(await p.$eval('input[name=hf_st_spoed][value="Zo snel mogelijk"]', i => i.checked), 'spoed: zo snel mogelijk vooraf gekozen');
   await p.goto(BASE + '/offerte/'); await p.waitForSelector('#hf-stap1:not(.hf-verborgen)');

@@ -112,6 +112,9 @@ def bouw():
     s = vervang(s, "var q = new URLSearchParams(location.search).get('dienst');",
                 "var q = new URLSearchParams(location.search).get('dienst') || 'spoed';")
     s = vervang(s, "pagina:'offertepagina'", "pagina:'spoedpagina'")
+    # Geen doorverwijzing naar zichzelf
+    s = vervang(s, "    if (q === 'spoed') { var _p = new URLSearchParams(location.search); _p.delete('dienst'); var _r = _p.toString(); location.replace('../spoed-elektricien/' + (_r ? '?' + _r : '') + location.hash); return; }\n", '')
+    s = vervang(s, "    // Het oude spoedadres gaat naar de eigen spoedpagina (met behoud van gclid, utm-gegevens en andere parameters)\n", '')
 
     # 5. Menu: Spoed is hier de actieve pagina
     s = vervang(s, '<a href="../spoed-elektricien/" id="nav-spoed">Spoed</a>',

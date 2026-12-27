@@ -1300,6 +1300,8 @@
   // Vooraf ingevuld vanaf een knop elders op de site, bijv. offerte/?dienst=meterkast
   (function(){
     var q = new URLSearchParams(location.search).get('dienst');
+    // Het oude spoedadres gaat naar de eigen spoedpagina (met behoud van gclid, utm-gegevens en andere parameters)
+    if (q === 'spoed') { var _p = new URLSearchParams(location.search); _p.delete('dienst'); var _r = _p.toString(); location.replace('../spoed-elektricien/' + (_r ? '?' + _r : '') + location.hash); return; }
     if (q !== 'meterkast' && q !== 'meterkast-uitbreiden' && q !== 'storing' && q !== 'spoed' && q !== 'groepenkast' && q !== 'thuisbatterij') return;
     function kies(naam, waarde){
       var r = document.querySelector('input[name="'+naam+'"][value="'+waarde+'"]');
