@@ -248,7 +248,7 @@ function resetContactForm() {
    gaat alleen de melding naar Google Analytics. */
 window.EK_ADS_CONVERSIES = {
   id: 'AW-18199719989',
-  storing: '',   // Storingsaanvraag (website)
+  storing: 'Cb8RCLn4_NUdELXgpuZD',   // Storingsaanvraag (website)
   telefoon: 'R0EmCOuN-dUdELXgpuZD',  // Klik op telefoonnummer (website)
   whatsapp: 'ZwI_CMG_gtYdELXgpuZD'   // Klik op WhatsApp (website)
 };
