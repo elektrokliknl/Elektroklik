@@ -28,7 +28,7 @@
   <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Exo+2:wght@400;600;700;800;900&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../style.css?v=20261226" />
+  <link rel="stylesheet" href="../style.css?v=20261227" />
   <link rel="stylesheet" href="../assets/pagina-nieuw.css" />
   <script type="application/ld+json">
 {"@context":"https://schema.org","@graph":[{"@type":"Electrician","@id":"https://www.elektroklik.nl/#bedrijf","sameAs": ["https://www.facebook.com/people/ElektroKliknl/61563486633011/", "https://www.linkedin.com/in/elektro-klik-503481358/"], "name":"ElektroKlik","url":"https://www.elektroklik.nl/","email":"info@elektroklik.nl","telephone":"+31850600572","priceRange":"€€","address":{"@type":"PostalAddress","addressLocality":"Amersfoort","addressRegion":"Utrecht","addressCountry":"NL"}},{"@type":"WebPage","@id":"https://www.elektroklik.nl/offerte/#webpage","url":"https://www.elektroklik.nl/offerte/","name":"Offerte elektricien aanvragen | ElektroKlik Amersfoort","inLanguage":"nl-NL","breadcrumb":{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://www.elektroklik.nl/"},{"@type":"ListItem","position":2,"name":"Offerte aanvragen","item":"https://www.elektroklik.nl/offerte/"}]}}]}
@@ -485,6 +485,7 @@
           <li><a href="../meterkasten-en-elektra/" id="nav-meterkast">Meterkasten en elektra</a></li>
           <li><a href="../thuisbatterij/" id="nav-thuisbatterij">Thuisbatterij</a></li>
           <li><a href="../alarm-en-camerasystemen/" id="nav-alarm">Alarm- en camerasystemen</a></li>
+          <li class="nav-dd-spoed"><a href="../offerte/?dienst=spoed" id="nav-spoed">Spoed</a></li>
         </ul>
       </li>
       <li><a href="../over-ons/" id="nav-overons">Over Ons</a></li>
@@ -504,6 +505,7 @@
   <a href="../meterkasten-en-elektra/" onclick="toggleMobileNav()">Meterkasten en elektra</a>
   <a href="../thuisbatterij/" onclick="toggleMobileNav()">Thuisbatterij</a>
   <a href="../alarm-en-camerasystemen/" onclick="toggleMobileNav()">Alarm- en camerasystemen</a>
+  <a href="../offerte/?dienst=spoed" onclick="toggleMobileNav()">Spoed</a>
   <a href="../over-ons/" onclick="toggleMobileNav()">Over Ons</a>
   <a href="../contact/" onclick="toggleMobileNav()">Contact</a>
   <a href="../blog/" onclick="toggleMobileNav()">Blog</a>
@@ -1275,7 +1277,7 @@
   // Vooraf ingevuld vanaf een knop elders op de site, bijv. offerte/?dienst=meterkast
   (function(){
     var q = new URLSearchParams(location.search).get('dienst');
-    if (q !== 'meterkast' && q !== 'meterkast-uitbreiden' && q !== 'storing' && q !== 'groepenkast' && q !== 'thuisbatterij') return;
+    if (q !== 'meterkast' && q !== 'meterkast-uitbreiden' && q !== 'storing' && q !== 'spoed' && q !== 'groepenkast' && q !== 'thuisbatterij') return;
     function kies(naam, waarde){
       var r = document.querySelector('input[name="'+naam+'"][value="'+waarde+'"]');
       if (!r) return;
@@ -1283,6 +1285,7 @@
       r.dispatchEvent(new Event('change', { bubbles: true }));
     }
     if (q === 'storing') { kies('hf_dienst', 'storing'); hfToon(2, true); return; }
+    if (q === 'spoed') { kies('hf_dienst', 'storing'); kies('hf_st_spoed', 'Zo snel mogelijk'); hfToon(2, true); return; }
     if (q === 'groepenkast') { kies('hf_dienst', 'groepenkast'); hfToon(2, true); return; }
     if (q === 'thuisbatterij') { kies('hf_dienst', 'thuisbatterij'); hfToon(2, true); return; }
     if (q === 'meterkast-uitbreiden') { kies('hf_dienst', 'groepenkast'); kies('hf_gk_werk', 'Uitbreiding'); hfToon(2, true); return; }

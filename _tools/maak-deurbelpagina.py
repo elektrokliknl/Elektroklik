@@ -301,7 +301,7 @@ pagina = '''<!DOCTYPE html>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Exo+2:wght@400;600;700;800;900&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../style.css?v=20261226" />
+  <link rel="stylesheet" href="../style.css?v=20261227" />
   <link rel="stylesheet" href="../assets/kookgroep/configurator.css" />
   <link rel="stylesheet" href="../assets/deurbel/configurator.css" />
   <link rel="stylesheet" href="../assets/deurbel/pagina.css" />

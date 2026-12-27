@@ -74,6 +74,9 @@ function paginas(dir, uit = []) {
   await p.goto(BASE + '/'); await p.click('.hp4-storing'); await p.waitForURL('**/offerte/?dienst=storing'); await p.waitForSelector('#hf-stap2:not(.hf-verborgen)');
   assert(await p.$eval('input[name=hf_dienst][value=storing]', i => i.checked), 'storing vooraf gekozen');
   assert(!(await p.$eval('#hf-vragen-storing', e => e.classList.contains('hf-verborgen'))), 'storingsuitleg zichtbaar');
+  await p.goto(BASE + '/offerte/?dienst=spoed'); await p.waitForSelector('#hf-stap2:not(.hf-verborgen)');
+  assert(await p.$eval('input[name=hf_dienst][value=storing]', i => i.checked), 'spoed: storing vooraf gekozen');
+  assert(await p.$eval('input[name=hf_st_spoed][value="Zo snel mogelijk"]', i => i.checked), 'spoed: zo snel mogelijk vooraf gekozen');
   await p.goto(BASE + '/offerte/'); await p.waitForSelector('#hf-stap1:not(.hf-verborgen)');
   assert(!(await p.$('input[name=hf_dienst]:checked')), 'zonder parameter niets vooraf gekozen');
 
@@ -90,10 +93,10 @@ function paginas(dir, uit = []) {
     // Menu op de computer: knop Diensten met alle zes diensten, Blog als laatste vóór de offerteknop
     assert(/<button type="button" class="nav-dd-knop[^"]*" aria-expanded="false" aria-controls="navDiensten">Diensten<\/button>/.test(nav), 'Dienstenknop: ' + u);
     const ids = [...nav.matchAll(/<a [^>]*>([^<]+)<\/a>/g)].map(x => x[1]);
-    assert.deepStrictEqual(ids, ['Home', 'Laadpalen', 'Perilex en kookgroep', 'Videodeurbel', 'Meterkasten en elektra', 'Thuisbatterij', 'Alarm- en camerasystemen', 'Over Ons', 'Contact', 'Blog', 'Offerte aanvragen'], 'menuvolgorde: ' + u);
+    assert.deepStrictEqual(ids, ['Home', 'Laadpalen', 'Perilex en kookgroep', 'Videodeurbel', 'Meterkasten en elektra', 'Thuisbatterij', 'Alarm- en camerasystemen', 'Spoed', 'Over Ons', 'Contact', 'Blog', 'Offerte aanvragen'], 'menuvolgorde: ' + u);
     assert(/id="nav-perilex"[^>]*>Perilex en kookgroep<\/a><\/li>\s*<li><a href="[^"]*videodeurbel-installeren\/" id="nav-deurbel"/.test(nav), 'Videodeurbel naast Perilex: ' + u);
     const mob = html.slice(html.indexOf('id="mobileNav"'), html.indexOf('</div>', html.indexOf('id="mobileNav"')));
-    assert.deepStrictEqual([...mob.matchAll(/<a [^>]*>([^<]+)<\/a>/g)].map(x => x[1]), ['Home', 'Laadpalen', 'Perilex en kookgroep', 'Videodeurbel', 'Meterkasten en elektra', 'Thuisbatterij', 'Alarm- en camerasystemen', 'Over Ons', 'Contact', 'Blog', 'Offerte aanvragen'], 'mobiel menu: ' + u);
+    assert.deepStrictEqual([...mob.matchAll(/<a [^>]*>([^<]+)<\/a>/g)].map(x => x[1]), ['Home', 'Laadpalen', 'Perilex en kookgroep', 'Videodeurbel', 'Meterkasten en elektra', 'Thuisbatterij', 'Alarm- en camerasystemen', 'Spoed', 'Over Ons', 'Contact', 'Blog', 'Offerte aanvragen'], 'mobiel menu: ' + u);
     assert(/Perilex en kookgroep<\/a><a href="[^"]*videodeurbel-installeren\/">Videodeurbel<\/a>/.test(html), 'footer videodeurbel: ' + u);
   }
   // Menulinks werken echt (relatieve paden) vanaf een diepe pagina
