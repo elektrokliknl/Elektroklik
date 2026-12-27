@@ -246,3 +246,9 @@ body.np-pagina .mk-merk h3 { font-size: .95rem; margin: 0; color: #334155; font-
 /* Prijsindicatie bij de kosten */
 .mk-indicatie { background: #eaf6f3; border-left: 3px solid #0b8f80; border-radius: 0 12px 12px 0; padding: .8rem 1rem; color: #334155 !important; }
 .mk-indicatie strong { color: #0a1628; }
+
+/* Offertepagina bij een storing: oranje accent op het label en het telefoonnummer */
+.np-badge.np-badge-storing { color: #c2410c; background: #fff3eb; border-color: #fed7aa; }
+.hf-sectie-bel-storing { font-weight: 700; color: #0f1b2d; }
+.hf-sectie-bel-storing a { color: #c2410c !important; }
+.np-badge.np-badge-storing::before { background: #f97316; }
