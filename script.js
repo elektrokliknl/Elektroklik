@@ -209,7 +209,7 @@ function resetContactForm() {
 (function () {
   try {
     var q = new URLSearchParams(location.search), ss = window.sessionStorage;
-    ['gclid', 'gbraid', 'wbraid', 'fbclid', 'utm_source', 'utm_medium', 'utm_campaign'].forEach(function (k) { if (q.get(k)) ss.setItem('ek_' + k, q.get(k).slice(0, 150)); });
+    ['gclid', 'gbraid', 'wbraid', 'fbclid', 'utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term', 'matchtype', 'device'].forEach(function (k) { if (q.get(k)) ss.setItem('ek_' + k, q.get(k).slice(0, 150)); });
     var nieuw = q.get('gclid') || q.get('gbraid') || q.get('wbraid') || q.get('fbclid') || q.get('utm_source');
     if (ss.getItem('ek_kanaal') && !nieuw) return;
     var bron = (q.get('utm_source') || '').toLowerCase(), medium = (q.get('utm_medium') || '').toLowerCase(), ref = '';
@@ -241,3 +241,51 @@ function resetContactForm() {
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
 })();
+
+/* Meting van aanvragen en contactklikken voor Google Ads en Google Analytics.
+   Er gaan geen namen, telefoonnummers, omschrijvingen of foto's naar Google; alleen het soort actie.
+   De labels komen uit Google Ads (Doelen > Conversies > actie > Tag instellen). Zolang een label leeg is,
+   gaat alleen de melding naar Google Analytics. */
+window.EK_ADS_CONVERSIES = {
+  id: 'AW-18199719989',
+  storing: '',   // Storingsaanvraag (website)
+  telefoon: '',  // Klik op telefoonnummer (website)
+  whatsapp: ''   // Klik op WhatsApp (website)
+};
+window.ekAdsConversie = function (soort, extra) {
+  var c = window.EK_ADS_CONVERSIES, label = c && c[soort];
+  if (!label || typeof window.gtag !== 'function') return;
+  var p = { send_to: c.id + '/' + label };
+  if (extra) for (var k in extra) p[k] = extra[k];
+  window.gtag('event', 'conversion', p);
+};
+/* Herkomst van deze sessie, voor in de aanvraag: kanaal, campagne, zoekwoord en apparaat */
+window.ekHerkomst = function () {
+  var o = {};
+  try {
+    ['kanaal', 'gclid', 'gbraid', 'wbraid', 'fbclid', 'utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term', 'matchtype', 'device'].forEach(function (k) {
+      var v = sessionStorage.getItem('ek_' + k); if (v) o[k] = v;
+    });
+  } catch (e) {}
+  return o;
+};
+window.ekHerkomstTekst = function () {
+  var h = window.ekHerkomst(), d = { m: 'telefoon', c: 'computer', t: 'tablet' }, regels = [];
+  var app = d[h.device] || (window.matchMedia && matchMedia('(max-width: 768px)').matches ? 'telefoon' : 'computer');
+  var kanaal = { google_ads: 'Google Ads', organisch_zoeken: 'Google of andere zoekmachine (onbetaald)', direct: 'Direct (adres getypt of bladwijzer)', meta: 'Facebook of Instagram', social: 'Social media' }[h.kanaal] || h.kanaal || 'Onbekend';
+  regels.push('Kanaal: ' + kanaal);
+  if (h.utm_campaign) regels.push('Campagne: ' + h.utm_campaign);
+  if (h.utm_content) regels.push('Advertentiegroep / advertentie: ' + h.utm_content);
+  if (h.utm_term) regels.push('Zoekwoord: ' + h.utm_term + (h.matchtype ? ' (' + ({ e: 'exact', p: 'woordgroep', b: 'breed' }[h.matchtype] || h.matchtype) + ')' : ''));
+  regels.push('Apparaat: ' + app);
+  return regels.join('\n');
+};
+document.addEventListener('click', function (e) {
+  var a = e.target.closest && e.target.closest('a[href^="tel:"], a[href*="wa.me/"]');
+  if (!a) return;
+  var href = a.getAttribute('href') || '';
+  var wa = href.indexOf('wa.me/') > -1;
+  if (!wa && href.replace(/[^0-9+]/g, '') !== '+31850600572') return; // 112 en 0800-9009 niet meten
+  if (typeof window.gtag === 'function') window.gtag('event', wa ? 'klik_whatsapp' : 'klik_telefoon', { pagina: location.pathname });
+  window.ekAdsConversie(wa ? 'whatsapp' : 'telefoon');
+}, true);

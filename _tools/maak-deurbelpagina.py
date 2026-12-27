@@ -341,7 +341,7 @@ pagina = '''<!DOCTYPE html>
     window.addEventListener('scroll', zet, { passive: true });
   })();
 </script>
-<script src="../script.js?v=20261226"></script>
+<script src="../script.js?v=20261228"></script>
 <script src="../consent.js" defer></script>
 </body>
 </html>

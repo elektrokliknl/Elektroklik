@@ -988,7 +988,7 @@
     });
   })();
 </script>
-<script src="../script.js?v=20261226"></script>
+<script src="../script.js?v=20261228"></script>
 <script src="../assets/offerte-fotos.js" defer></script>
 <script>
 (function(){
@@ -1257,6 +1257,7 @@
 
     var form = document.getElementById('homeFunnelForm');
     var data = new FormData(form);
+    if (window.ekHerkomstTekst) { data.append('Herkomst', ekHerkomstTekst()); try { data.append('Advertentie-ID’s', JSON.stringify(ekHerkomst())); } catch (e) {} }
     data.append('_subject', 'Offerte aanvraag homepage – ' + (document.getElementById('hf-naam').value || ''));
     data.append('Cookies', (function(){var v=null;try{v=localStorage.getItem('ek_consent_v1');}catch(e){}return v==='granted'?'Toegestaan (Google kon deze aanvraag meten)':(v==='denied'?'Geweigerd: alleen noodzakelijk (Google kon deze aanvraag niet meten)':'Geen keuze gemaakt (Google kon deze aanvraag niet meten)');})());
 
@@ -1269,7 +1270,13 @@
         var _kop = document.querySelector('.hf-kop'); if (_kop) _kop.style.display='none';
         var s = document.getElementById('hf-succes');
         if(s){ s.classList.remove('hf-verborgen'); s.scrollIntoView({behavior:'smooth',block:'center'}); }
-        if(typeof gtag==='function') gtag('event','generate_lead',{lead_type:'Offerteaanvraag'});
+        var _dienst = (document.querySelector('input[name="hf_dienst"]:checked') || {}).value || 'onbekend';
+        if(typeof gtag==='function') gtag('event','generate_lead',{lead_type:'Offerteaanvraag', dienst:_dienst});
+        if(_dienst==='storing'){
+          var _sp = (document.querySelector('input[name="hf_st_spoed"]:checked') || {}).value || 'niet ingevuld';
+          if(typeof gtag==='function') gtag('event','storingsaanvraag',{spoed:_sp, pagina:'offertepagina'});
+          if(window.ekAdsConversie) ekAdsConversie('storing', { transaction_id: 'st-' + Date.now().toString(36) + Math.random().toString(36).slice(2, 7) });
+        }
         if(typeof fbq==='function') fbq('track','Lead',{lead_type:'Homepage funnel'});
       } else {
         if(btn) btn.disabled=false;
