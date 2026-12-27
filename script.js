@@ -250,7 +250,7 @@ window.EK_ADS_CONVERSIES = {
   id: 'AW-18199719989',
   storing: '',   // Storingsaanvraag (website)
   telefoon: '',  // Klik op telefoonnummer (website)
-  whatsapp: ''   // Klik op WhatsApp (website)
+  whatsapp: 'ZwI_CMG_gtYdELXgpuZD'   // Klik op WhatsApp (website)
 };
 window.ekAdsConversie = function (soort, extra) {
   var c = window.EK_ADS_CONVERSIES, label = c && c[soort];
