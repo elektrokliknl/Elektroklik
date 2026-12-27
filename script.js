@@ -249,7 +249,7 @@ function resetContactForm() {
 window.EK_ADS_CONVERSIES = {
   id: 'AW-18199719989',
   storing: '',   // Storingsaanvraag (website)
-  telefoon: '',  // Klik op telefoonnummer (website)
+  telefoon: 'R0EmCOuN-dUdELXgpuZD',  // Klik op telefoonnummer (website)
   whatsapp: 'ZwI_CMG_gtYdELXgpuZD'   // Klik op WhatsApp (website)
 };
 window.ekAdsConversie = function (soort, extra) {
