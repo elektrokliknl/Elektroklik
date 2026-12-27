@@ -40,7 +40,7 @@ for (const f of paginas(ROOT)) {
 let n = 0;
 const t = (naam, f) => { f(); n++; };
 
-t('26 openbare, indexeerbare pagina’s', () => assert.strictEqual(indexeerbaar.length, 26, indexeerbaar.map(p => p.url).join('\n')));
+t('27 openbare, indexeerbare pagina’s', () => assert.strictEqual(indexeerbaar.length, 27, indexeerbaar.map(p => p.url).join('\n')));
 t('per pagina precies één titel, één omschrijving, één H1 en Open Graph', () => {
   for (const p of indexeerbaar) {
     assert.strictEqual(p.titels.length, 1, p.rel + ': titel'); assert(p.titels[0].trim(), p.rel + ': lege titel');
@@ -60,5 +60,9 @@ t('sitemap bevat precies de indexeerbare pagina’s', () => {
   const locs = [...sm.matchAll(/<loc>([^<]+)<\/loc>/g)].map(m => m[1]).sort();
   assert.deepStrictEqual(locs, indexeerbaar.map(p => p.url).sort());
   for (const u of uitgesloten) assert(!locs.includes(u), 'niet-indexeerbare pagina in sitemap: ' + u);
+});
+t('spoedpagina is bijgewerkt met de offertepagina (_tools/maak-spoedpagina.py)', () => {
+  const r = require('child_process').spawnSync('python3', [path.join(ROOT, '_tools/maak-spoedpagina.py'), '--check'], { encoding: 'utf8' });
+  assert.strictEqual(r.status, 0, r.stderr || r.stdout);
 });
 console.log(n + ' tests geslaagd');
