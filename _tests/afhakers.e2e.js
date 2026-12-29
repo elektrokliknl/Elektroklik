@@ -60,6 +60,7 @@ const veld = (post, naam) => { const m = post.match(new RegExp('name="' + naam.r
     for (const [k, v] of [['Soort aanvraag', 'Terugbelverzoek'], ['Naam', 'Jan Jansen'], ['Telefoon', '06 12345678'], ['Voorkeursmoment', 'middag'], ['Laadpaal', 'Easee Charge Max']]) assert.strictEqual(veld(post, k), v, k);
     assert(veld(post, '_subject').startsWith('Terugbelverzoek laadpaal – Jan Jansen'));
     assert(post.includes('Link naar de configuratie') && post.includes('Gekozen opties'));
+    assert(post.includes('name="Herkomst"') && post.includes('Kanaal: '), 'herkomst in terugbelverzoek');
     assert.strictEqual(await events(p, 'terugbelverzoek'), 1, 'GA4-event terugbelverzoek');
     if (OUT) { await p.screenshot({ path: OUT + '/af-terugbel.png', fullPage: true }); }
     console.log('terugbelverzoek ok'); assert(!st.errs.length, st.errs.join()); await ctx.close(); }
@@ -83,6 +84,7 @@ const veld = (post, naam) => { const m = post.match(new RegExp('name="' + naam.r
     assert(tp.link.includes('/laadpalen/samenstellen/?c='), 'link om de configuratie te heropenen');
     const post = st.fs[0];
     assert.strictEqual(veld(post, 'Soort aanvraag'), 'Prijs per e-mail (nog geen offerteaanvraag)');
+    assert(post.includes('name="Herkomst"') && post.includes('Kanaal: '), 'herkomst in prijs per e-mail'); assert(!JSON.stringify(ej).includes('Kanaal: '), 'herkomst niet naar de klant');
     assert.strictEqual(veld(post, 'E-mailadres klant'), 'klant@voorbeeld.nl'); assert.strictEqual(veld(post, 'Kenmerk'), tp.kenmerk);
     assert(!post.includes('name="Aanvraagnummer"') && !post.includes('name="Referentie"'), 'telt niet als offerteaanvraag in het beheer');
     assert.strictEqual(await events(p, 'prijs_per_email'), 1, 'GA4-event prijs_per_email');

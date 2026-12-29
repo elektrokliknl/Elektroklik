@@ -24,7 +24,7 @@ const totaal = async p => (await p.textContent('#summary .summary-total b')).rep
   // 1) Configurator: alle vier prijzen via de kabelkeuze
   {
     const { ctx, p, st } = await nieuw(b, { viewport: { width: 1280, height: 900 } });
-    await p.goto(BASE + '/laadpalen/samenstellen/');
+    await p.goto(BASE + '/laadpalen/samenstellen/?gclid=test123&utm_source=google&utm_medium=cpc&utm_campaign=laadpaal_installeren&utm_term=laadpaal%20installeren%20amersfoort&matchtype=e&device=m');
     await p.click('.consent-bar [data-c=denied]');
     assert(!(await p.isVisible('#q-kabelLengte')), 'geen kabelkeuze zonder Peblar');
     for (const [id, k5, k75] of [['peblar-home', '€1.475,-', '€1.535,-'], ['peblar-business', '€1.785,-', '€1.850,-']]) {
@@ -57,6 +57,8 @@ const totaal = async p => (await p.textContent('#summary .summary-total b')).rep
     await p.click('#q-moment input[value="zsm"] + span'); for (const [k, v] of Object.entries({ voornaam: 'Test', achternaam: 'Klant', email: 'test@voorbeeld.nl', telefoon: '06 12345678', postcode: '3811 AB', huisnummer: '12', straat: 'Teststraat', plaats: 'Amersfoort' })) await p.fill('#f-' + k, v);
     await p.check('#f-akkoord'); await p.click('#btnNext'); // aanvraag versturen
     await p.waitForSelector('#stepHost .notice-ok .ref');
+    // herkomst uit de advertentie staat leesbaar in de aanvraagmail
+    for (const t of ['name="Herkomst"', 'Kanaal: Google Ads', 'Campagne: laadpaal_installeren', 'Zoekwoord: laadpaal installeren amersfoort (exact)', 'Apparaat: telefoon']) assert(st.posted.includes(t), 'herkomst mist: ' + t);
     await p.click('#btnNext'); await p.waitForURL('**/bedankt/'); // afronden zonder foto's await p.waitForSelector('.ref');
     for (const veld of ['Peblar Business met vaste laadkabel 7,5 meter', 'Vaste laadkabel 7,5 meter', 'Dynamische load balancing', '1.940']) assert(st.posted.includes(veld), 'mist in aanvraag: ' + veld);
     assert((await p.textContent('#thanksBody')).includes('vaste laadkabel 7,5 meter'), 'bedankpagina toont kabellengte');

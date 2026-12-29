@@ -517,6 +517,8 @@
     }).catch(function (e) { console.error(e); toonVerzendFout(null); btn.disabled = false; btn.textContent = oud; });
   }
 
+  /* Kanaal, campagne, zoekwoord en apparaat (uit script.js), alleen voor de e-mail aan ElektroKlik */
+  function herkomstTekst() { return window.ekHerkomstTekst ? window.ekHerkomstTekst() : 'Onbekend'; }
   function bouwFormData(cfg, r, metBestanden) {
     var p = EKPricing.product(cfg, S.product);
     var offerte = r.route === 'offerte';
@@ -557,6 +559,7 @@
     add('Foto’s', 'Volgen eventueel in een aparte e-mail “Foto’s bij aanvraag ' + REF + '” (de klant kan ze na het versturen toevoegen, of later mailen of WhatsAppen)');
     add('Cookies', (function(){var v=null;try{v=localStorage.getItem('ek_consent_v1');}catch(e){}return v==='granted'?'Toegestaan (Google kon deze aanvraag meten)':(v==='denied'?'Geweigerd: alleen noodzakelijk (Google kon deze aanvraag niet meten)':'Geen keuze gemaakt (Google kon deze aanvraag niet meten)');})());
     add('Prijsconfiguratie versie', cfg.versie);
+    add('Herkomst', herkomstTekst());
     var ids = EK.clickIds(); if (Object.keys(ids).length) add('Advertentie-ID’s', JSON.stringify(ids));
     add('Configuratie (technisch)', JSON.stringify({ ref: REF, route: r.route, staat: S, totaal: r.totaal, regels: r.regels, intern: r.intern, versie: cfg.versie, klant: { naam: G.voornaam + ' ' + G.achternaam, email: G.email, telefoon: G.telefoon, adres: G.straat + ' ' + G.huisnummer + ', ' + G.postcode + ' ' + G.plaats, moment: momentLabel(G.moment) } }));
     if (metBestanden) FILES.forEach(function (f, i) { if (f.file) fd.append('upload', f.file, (REF + '-' + f.soort + '-' + (i + 1) + '-' + f.file.name).slice(0, 90)); });
@@ -700,7 +703,7 @@
     var naarEK = stuurNaarElektroKlik({ _subject: 'Prijs per e-mail aangevraagd – ' + email + ' – ' + km, _replyto: email, email: email, Kenmerk: km,
       'Soort aanvraag': 'Prijs per e-mail (nog geen offerteaanvraag)', 'E-mailadres klant': email, Laadpaal: p.naam,
       'Prijsindicatie incl. btw': EK.euro(r.totaal) + ' (waarvan btw ' + EK.euro(r.btw, 2) + ')', Prijsopbouw: opbouw, 'Gekozen opties': keuzes,
-      'Link naar de configuratie': link, Cookies: cookieTekst(), 'Advertentie-ID’s': JSON.stringify(EK.clickIds()), 'Prijsconfiguratie versie': C.versie });
+      'Link naar de configuratie': link, Cookies: cookieTekst(), Herkomst: herkomstTekst(), 'Advertentie-ID’s': JSON.stringify(EK.clickIds()), 'Prijsconfiguratie versie': C.versie });
     Promise.all([naarKlant.catch(function () { return false; }), naarEK.then(function () { return true; }, function () { return false; })]).then(function (uit) {
       var klantOk = uit[0], ekOk = uit[1];
       if (klantOk) {
@@ -725,7 +728,7 @@
     var knop = document.querySelector('[data-actie="terugbel-verstuur"]'); knop.disabled = true; knop.textContent = 'Bezig…'; $('tb-status').innerHTML = '';
     var p = EKPricing.product(C, S.product), r = p ? EKPricing.bereken(C, S) : null, km = kenmerk('TB');
     var velden = { _subject: 'Terugbelverzoek laadpaal – ' + naam + ' – ' + tel + ' – ' + mom.value, Kenmerk: km, 'Soort aanvraag': 'Terugbelverzoek', Naam: naam, Telefoon: tel,
-      Voorkeursmoment: mom.value, 'Stap in de configurator': stapKey, Cookies: cookieTekst(), 'Advertentie-ID’s': JSON.stringify(EK.clickIds()) };
+      Voorkeursmoment: mom.value, 'Stap in de configurator': stapKey, Cookies: cookieTekst(), Herkomst: herkomstTekst(), 'Advertentie-ID’s': JSON.stringify(EK.clickIds()) };
     if (p) { velden.Laadpaal = p.naam; velden['Gekozen opties'] = keuzeRegels().map(function (x) { return x[0] + ': ' + x[1]; }).join('\n');
       velden['Prijsindicatie incl. btw'] = r.route === 'offerte' ? 'Offerte op maat' : EK.euro(r.totaal); velden['Link naar de configuratie'] = deelLink(); }
     stuurNaarElektroKlik(velden).then(function () {
